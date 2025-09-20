@@ -1,5 +1,4 @@
 'use client'
-import Link from 'next/link'
 import { useState } from 'react'
 
 const ChevronDownIcon = () => (
@@ -27,8 +26,8 @@ const ChevronRightIcon = () => (
 )
 
 const Platform = () => {
-  const [openDropdown, setOpenDropdown] = useState(null)
-  const [currentSlide, setCurrentSlide] = useState({})
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const [currentSlide, setCurrentSlide] = useState<Record<string, number>>({})
 
   const webSeries = [
     {
@@ -165,15 +164,16 @@ const Platform = () => {
     }
   ]
 
-  const toggleDropdown = (id) => {
+  const toggleDropdown = (id: string) => {
     setOpenDropdown(openDropdown === id ? null : id)
     if (!currentSlide[id]) {
       setCurrentSlide(prev => ({ ...prev, [id]: 0 }))
     }
   }
 
-  const nextSlide = (seriesId) => {
+  const nextSlide = (seriesId: number) => {
     const series = webSeries.find(s => s.id === seriesId)
+    if (!series) return
     const maxSlide = Math.max(0, series.episodes.length - 2)
     setCurrentSlide(prev => ({
       ...prev,
@@ -181,7 +181,7 @@ const Platform = () => {
     }))
   }
 
-  const prevSlide = (seriesId) => {
+  const prevSlide = (seriesId: number) => {
     setCurrentSlide(prev => ({
       ...prev,
       [seriesId]: Math.max((prev[seriesId] || 0) - 1, 0)
@@ -203,14 +203,14 @@ const Platform = () => {
             {webSeries.map((series) => (
               <div key={series.id} className='bg-section/10 border border-section/20 rounded-xl overflow-hidden'>
                 <button
-                  onClick={() => toggleDropdown(series.id)}
+                  onClick={() => toggleDropdown(series.id.toString())}
                   className='w-full px-6 py-4 text-left flex items-center justify-between hover:bg-section/20 transition-colors'
                 >
                   <span className='text-white text-20 font-medium'>{series.title}</span>
-                  {openDropdown === series.id ? <ChevronUpIcon /> : <ChevronDownIcon />}
+                  {openDropdown === series.id.toString() ? <ChevronUpIcon /> : <ChevronDownIcon />}
                 </button>
                 
-                {openDropdown === series.id && (
+                {openDropdown === series.id.toString() && (
                   <div className='px-6 pb-6'>
                     <div className='relative'>
                       {/* Navigation Buttons */}
@@ -219,14 +219,14 @@ const Platform = () => {
                           <button
                             onClick={() => prevSlide(series.id)}
                             className='absolute left-2 top-1/2 transform -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 rounded-full p-2 transition-colors'
-                            disabled={(currentSlide[series.id] || 0) === 0}
+                            disabled={(currentSlide[series.id.toString()] || 0) === 0}
                           >
                             <ChevronLeftIcon />
                           </button>
                           <button
                             onClick={() => nextSlide(series.id)}
                             className='absolute right-2 top-1/2 transform -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 rounded-full p-2 transition-colors'
-                            disabled={(currentSlide[series.id] || 0) >= Math.max(0, series.episodes.length - 2)}
+                            disabled={(currentSlide[series.id.toString()] || 0) >= Math.max(0, series.episodes.length - 2)}
                           >
                             <ChevronRightIcon />
                           </button>
@@ -238,7 +238,7 @@ const Platform = () => {
                         <div 
                           className='flex transition-transform duration-300 ease-in-out'
                           style={{ 
-                            transform: `translateX(-${(currentSlide[series.id] || 0) * 50}%)` 
+                            transform: `translateX(-${(currentSlide[series.id.toString()] || 0) * 50}%)` 
                           }}
                         >
                           {series.episodes.map((episode, index) => (
@@ -275,7 +275,7 @@ const Platform = () => {
                               key={index}
                               onClick={() => setCurrentSlide(prev => ({ ...prev, [series.id]: index }))}
                               className={`w-2 h-2 rounded-full transition-colors ${
-                                (currentSlide[series.id] || 0) === index ? 'bg-primary' : 'bg-gray-500'
+                                (currentSlide[series.id.toString()] || 0) === index ? 'bg-primary' : 'bg-gray-500'
                               }`}
                             />
                           ))}

@@ -32,8 +32,8 @@ const ResetPassword = ({ token }: { token: string }) => {
             email: res.data.email,
           })
         }
-      } catch (error: any) {
-        toast.error(error?.response?.data)
+      } catch {
+        toast.error('An error occurred. Please try again.')
         router.push('/forgot-password')
       }
     }
@@ -71,8 +71,8 @@ const ResetPassword = ({ token }: { token: string }) => {
       }
 
       setLoader(false)
-    } catch (error: any) {
-      toast.error(error.response.data)
+    } catch {
+      toast.error('An error occurred. Please try again.')
       setLoader(false)
     }
   }

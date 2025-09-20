@@ -18,31 +18,6 @@ const Signin = () => {
   })
   const [loading, setLoading] = useState(false)
 
-  const loginUser = (e: any) => {
-    e.preventDefault()
-
-    setLoading(true)
-    signIn('credentials', { ...loginData, redirect: false })
-      .then((callback) => {
-        if (callback?.error) {
-          toast.error(callback?.error)
-          console.log(callback?.error)
-          setLoading(false)
-          return
-        }
-
-        if (callback?.ok && !callback?.error) {
-          toast.success('Login successful')
-          setLoading(false)
-          router.push('/')
-        }
-      })
-      .catch((err) => {
-        setLoading(false)
-        console.log(err.message)
-        toast.error(err.message)
-      })
-  }
 
   return (
     <>
@@ -58,7 +33,29 @@ const Signin = () => {
         </span>
       </span>
 
-      <form onSubmit={(e) => e.preventDefault()}>
+      <form onSubmit={(e) => {
+        e.preventDefault()
+        setLoading(true)
+        signIn('credentials', { ...loginData, redirect: false })
+          .then((callback) => {
+            if (callback?.error) {
+              toast.error(callback?.error)
+              console.log(callback?.error)
+              setLoading(false)
+              return
+            }
+
+            if (callback?.ok && !callback?.error) {
+              toast.success('Successfully logged in')
+              setLoading(false)
+              router.push('/')
+            }
+          })
+          .catch((error) => {
+            toast.error(error.message)
+            setLoading(false)
+          })
+      }}>
         <div className='mb-[22px]'>
           <input
             type='email'
@@ -81,7 +78,6 @@ const Signin = () => {
         </div>
         <div className='mb-9'>
           <button
-            onClick={loginUser}
             type='submit'
             className='bg-primary w-full py-3 rounded-lg text-18 font-medium border border-primary hover:text-primary hover:bg-transparent'>
             Sign In {loading && <Loader />}
