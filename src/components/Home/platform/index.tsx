@@ -1,17 +1,6 @@
 'use client'
 import { useState } from 'react'
 
-const ChevronDownIcon = () => (
-  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-  </svg>
-)
-
-const ChevronUpIcon = () => (
-  <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-  </svg>
-)
 
 const ChevronLeftIcon = () => (
   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -164,12 +153,6 @@ const Platform = () => {
     }
   ]
 
-  const toggleDropdown = (id: string) => {
-    setOpenDropdown(openDropdown === id ? null : id)
-    if (!currentSlide[id]) {
-      setCurrentSlide(prev => ({ ...prev, [id]: 0 }))
-    }
-  }
 
   const nextSlide = (seriesId: number) => {
     const series = webSeries.find(s => s.id === seriesId)
