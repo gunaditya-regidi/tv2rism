@@ -15,7 +15,6 @@ const ChevronRightIcon = () => (
 )
 
 const Platform = () => {
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [currentSlide, setCurrentSlide] = useState<Record<string, number>>({})
 
   const webSeries = [
