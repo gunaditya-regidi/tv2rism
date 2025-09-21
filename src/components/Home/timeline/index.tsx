@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 const TimeLine = () => {
 
   return (
-    <section className='md:pt-20 pt-2' id='development'>
+    <section className='md:pt-20 pt-2 pb-0' id='development'>
       <div className='container lg:px-16 px-4'>
         <div className='text-center'>
           <motion.div
@@ -24,52 +24,55 @@ const TimeLine = () => {
             whileInView={{ scale: 1, opacity: 1 }}
             initial={{ scale: 0.8, opacity: 0 }}
             transition={{ duration: 0.6 }}>
-            <div className='md:block hidden relative overflow-hidden'>
+            <div className='relative overflow-hidden mb-8'>
               <div>
                 <Image
                   src='/images/timeline/tim.png'
                   alt='image'
                   width={1220}
                   height={1000}
-                  className='w-80% mx-auto'
+                  className='w-full max-w-4xl mx-auto'
                 />
               </div>
-              <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute lg:top-20 top-16 left-1 w-64'>
-                <div className='text-left'>
-                  <h5 className='text-muted text-24 mb-2'>Concept & Scripting</h5>
-                  <p className='text-16 text-muted/60'>
-                  Collaborate to shape compelling &apos; storylines or brand narratives
-                  </p>
+              {/* Desktop overlay cards */}
+              <div className='hidden lg:block'>
+                <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute top-20 left-1 w-64'>
+                  <div className='text-left'>
+                    <h5 className='text-muted text-24 mb-2'>Concept & Scripting</h5>
+                    <p className='text-16 text-muted/60'>
+                    Collaborate to shape compelling &apos; storylines or brand narratives
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute lg:top-20 top-16 right-1 w-64'>
-                <div className='text-left'>
-                  <h5 className='text-muted text-24 mb-2'>Creative Refinement</h5>
-                  <p className='text-16 text-muted/60'>
-                  Improve visuals, scripts, direction with professional feedback
-                  </p>
+                <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute top-20 right-1 w-64'>
+                  <div className='text-left'>
+                    <h5 className='text-muted text-24 mb-2'>Creative Refinement</h5>
+                    <p className='text-16 text-muted/60'>
+                    Improve visuals, scripts, direction with professional feedback
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute lg:bottom-20 bottom-16 left-2 w-64'>
-                <div className='text-left'>
-                  <h5 className='text-muted text-24 mb-2'>Promotion & Analytics</h5>
-                  <p className='text-16 text-muted/60'>
-                  Use social media, reels, and insights to grow your audience
-                  </p>
+                <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute bottom-20 left-2 w-64'>
+                  <div className='text-left'>
+                    <h5 className='text-muted text-24 mb-2'>Promotion & Analytics</h5>
+                    <p className='text-16 text-muted/60'>
+                    Use social media, reels, and insights to grow your audience
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute lg:bottom-20 bottom-16 right-1 w-64'>
-                <div className='text-left'>
-                  <h5 className='text-muted text-24 mb-2'>
-                  Publishing & Launch
-                  </h5>
-                  <p className='text-16 text-muted/60'>
-                  Distribute via YouTube, local TV, OTT platforms, and more
-                  </p>
+                <div className='bg-white/5 rounded-xl p-4 backdrop-blur-sm absolute bottom-20 right-1 w-64'>
+                  <div className='text-left'>
+                    <h5 className='text-muted text-24 mb-2'>
+                    Publishing & Launch
+                    </h5>
+                    <p className='text-16 text-muted/60'>
+                    Distribute via YouTube, local TV, OTT platforms, and more
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-            <div className='grid sm:grid-cols-2 gap-8 md:hidden'>
+            <div className='grid sm:grid-cols-2 gap-8 lg:hidden'>
               {timelineData.map((item, index) => (
                 <div key={index} className='flex items-center gap-6'>
                   <div className='bg-light_grey/45 p-6 rounded-full'>

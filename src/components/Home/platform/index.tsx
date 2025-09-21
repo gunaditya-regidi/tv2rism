@@ -202,17 +202,43 @@ const Platform = () => {
           <div className='grid grid-cols-1 gap-6 max-w-4xl mx-auto mb-20'>
             {webSeries.map((series) => (
               <div key={series.id} className='bg-section/10 border border-section/20 rounded-xl overflow-hidden'>
-                <button
-                  onClick={() => toggleDropdown(series.id.toString())}
-                  className='w-full px-6 py-4 text-left flex items-center justify-between hover:bg-section/20 transition-colors'
-                >
+                {/* Series title header - no dropdown functionality */}
+                <div className='w-full px-6 py-4'>
                   <span className='text-white text-20 font-medium'>{series.title}</span>
-                  {openDropdown === series.id.toString() ? <ChevronUpIcon /> : <ChevronDownIcon />}
-                </button>
+                </div>
                 
-                {openDropdown === series.id.toString() && (
-                  <div className='px-6 pb-6'>
-                    <div className='relative'>
+                {/* Always show episodes - no conditional rendering */}
+                <div className='px-6 pb-6'>
+                  <div className='relative'>
+                    {/* Mobile: Show all episodes in a single column */}
+                    <div className='block md:hidden'>
+                      <div className='space-y-4'>
+                        {series.episodes.map((episode, index) => (
+                          <div key={index} className='bg-dark_grey/30 rounded-lg overflow-hidden'>
+                            <div className='aspect-video'>
+                              <iframe
+                                width="100%"
+                                height="100%"
+                                src={`https://www.youtube.com/embed/${episode.videoId}`}
+                                title={`${series.title} - ${episode.title}`}
+                                frameBorder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                                className='rounded-lg'
+                              ></iframe>
+                            </div>
+                            <div className='p-4'>
+                              <h4 className='text-white text-18 font-medium'>
+                                {episode.title}
+                              </h4>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Desktop: Show episodes in slider */}
+                    <div className='hidden md:block'>
                       {/* Navigation Buttons */}
                       {series.episodes.length > 2 && (
                         <>
@@ -283,12 +309,12 @@ const Platform = () => {
                       )}
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             ))}
           </div>
         </div>
-        <div className="bg-section/10 px-16 py-14 rounded-3xl border-2 border-section/20 grid grid-cols-12 items-center before:content-[''] before:absolute relative before:w-96 before:h-64 before:bg-start before:bg-no-repeat before:-bottom-11 overflow-hidden lg:before:right-48 before:-z-1 before:opacity-10 ">
+        <div className="bg-section/10 px-16 py-14 rounded-3xl border-2 border-section/20 grid grid-cols-12 items-center relative overflow-hidden">
           <div className='lg:col-span-8 col-span-12'>
             <h2 className='text-white sm:text-40 text-30 mb-6'>
             Watch More Engaging Content at <br/><span className='text-primary'><b>TV2RISM OTT APP</b></span>{' '}
@@ -303,13 +329,13 @@ const Platform = () => {
               <a
                 href="/TV2RISM OTT.apk"
                 download="TV2RISM OTT.apk"
-                className='text-darkmode bg-primary border border-primary py-3 px-5 rounded-lg sm:text-21 text-18 font-medium hover:bg-transparent hover:text-primary inline-block text-center'>
+                className='text-darkmode bg-primary text-white border border-primary py-3 px-5 rounded-lg sm:text-21 text-18 font-medium hover:bg-transparent hover:text-primary inline-block text-center'>
                 Download APK Here
               </a>
             </div>
           </div>
         </div>
-        <div className='bg-linear-to-br from-tealGreen to-charcoalGray sm:w-50 w-96 sm:h-50 h-96 rounded-full sm:-bottom-80 bottom-0 blur-400 z-0 absolute sm:-left-48 opacity-60'></div>
+        <div className='bg-linear-to-br from-tealGreen to-charcoalGray sm:w-50 w-96 sm:h-50 h-96 rounded-full sm:-bottom-80 bottom-0 blur-400 z-0 absolute sm:-left-48 opacity-30'></div>
       </div>
     </section>
   )

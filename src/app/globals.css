@@ -32,7 +32,7 @@
   --z-index-2: 2;
   --z-index-999: 999;
 
-  --color-primary: #99e39e;
+  --color-primary: #ff0054;
   --color-secondary: #1dc8cd;
   --color-midnight_text: #263238;
   --color-muted: #d8dbdb;
@@ -40,17 +40,17 @@
   --color-warning: #f7931a;
   --color-light_grey: #505050;
   --color-grey: #f5f7fa;
-  --color-dark_grey: #1e2229;
+  --color-dark_grey: #1a2332;
   --color-border: #e1e1e1;
   --color-success: #3cd278;
   --color-section: #737373;
-  --color-darkmode: #000510;
-  --color-darklight: #0c372a;
+  --color-darkmode: #0f1b2e;
+  --color-darklight: #1a2332;
   --color-dark_border: #959595;
   --color-tealGreen: #477e70;
   --color-charcoalGray: #666c78;
-  --color-deepSlate: #282c36;
-  --color-slateGray: #2f3543;
+  --color-deepSlate: #1a2332;
+  --color-slateGray: #1a2332;
 
   --text-14: 0.875rem;
   --text-14--line-height: 1.225rem;

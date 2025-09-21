@@ -59,7 +59,7 @@ const Hero = () => {
               <a
                 href="/TV2RISM OTT.apk"
                 download="TV2RISM OTT.apk"
-                className='bg-primary border border-primary rounded-lg text-21 font-medium hover:bg-transparent hover:text-primary text-darkmode py-2 px-7 z-50 inline-block text-center'
+                className='bg-primary border border-primary rounded-lg text-21 text-white font-medium hover:bg-transparent hover:text-primary text-darkmode py-2 px-7 z-50 inline-block text-center'
                >
                 Download APK Here
               </a>
@@ -88,14 +88,14 @@ const Hero = () => {
           </motion.div>
           <motion.div
             {...rightAnimation}
-            className='col-span-7 lg:block hidden'>
-            <div className='ml-20 -mr-64'>
+            className='col-span-12 lg:col-span-7'>
+            <div className='lg:ml-20 lg:-mr-64 mx-auto lg:mx-0'>
               <Image
                 src='/images/hero/banner-image.png'
                 alt='Banner'
                 width={800}
                 height={800}
-                className='w-full h-auto max-w-[800px]'
+                className='w-full h-auto max-w-[800px] mx-auto lg:mx-0'
               />
             </div>
           </motion.div>

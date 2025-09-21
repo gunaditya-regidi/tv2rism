@@ -9,7 +9,7 @@ const Perks = () => {
             Future <span className='text-primary'>Enhancements</span>
           </p>
           <h2 className='text-white sm:text-40 text-30 font-medium'>
-            Be the first to experience our TV2<span className='text-primary'>RISM</span> Academy!
+            Be the first to experience our <span className='text-primary'>TV2RISM</span> Academy!
           </h2>
           <div className='mt-16 border border-border/20 py-20 px-20 rounded-3xl sm:bg-perk bg-dark_grey/35 lg:bg-bottom bg-center bg-no-repeat relative'>
             <div className='grid lg:grid-cols-3 sm:grid-cols-2 gap-16'>
