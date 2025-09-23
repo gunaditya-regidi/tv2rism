@@ -20,6 +20,20 @@ const Platform = () => {
   const webSeries = [
     {
       id: 1,
+      title: 'AI Powered Songs',
+      episodes: [
+        { title: 'Chandanotsavam', videoId: 'fcLSGkrGAgg' },
+        { title: 'Jeeva Vaividyam', videoId: '2VB5JE8Io3M' },
+        { title: 'Meelo Nenu Anthem', videoId: 'RdyIOBxy4LQ' },
+        { title: 'Sannidhanam Anthem', videoId: 'DCD8yX0cXFQ' },
+        { title: 'Namo Vasavi', videoId: 'QD3z5FJvNlo' },
+        { title: 'Modakondamma Jathara', videoId: 'szffYtOWjHs' },
+        { title: 'VVIP Anthem', videoId: 'CzVHVOzGLzE' },
+        { title: 'Samajam Kosam Anthem', videoId: 'fP_clv_XVgw' }
+      ]
+    },
+    {
+      id: 2,
       title: 'Meelo Nenu - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: 'n8f29xq1JDA' },
@@ -43,7 +57,7 @@ const Platform = () => {
       ]
     },
     {
-      id: 2,
+      id: 3,
       title: 'Meelo Nenu - Season 2',
       episodes: [
         { title: 'Episode 1', videoId: '4hEhttAceF8' },
@@ -59,7 +73,7 @@ const Platform = () => {
       ]
     },
     {
-      id: 3,
+      id: 4,
       title: 'Samajam Kosam - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: 'CtBkLHjRXig' },
@@ -72,14 +86,14 @@ const Platform = () => {
       ]
     },
     {
-      id: 4,
+      id: 5,
       title: 'Samajam Kosam - Season 2',
       episodes: [
         { title: 'Episode 1', videoId: 'W835AAb2Gzk' },
       ]
     },
     {
-      id: 5,
+      id: 6,
       title: 'Sannidhanam - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: 'cK2zsye3nP8' },
@@ -92,7 +106,7 @@ const Platform = () => {
       ]
     },
     {
-      id: 6,
+      id: 7,
       title: 'Mana Town Lo - Season 1',
       episodes: [
         { title: 'Episode 2', videoId: '9dJrDKKpqWg' },
@@ -103,7 +117,7 @@ const Platform = () => {
       ]
     },
     {
-      id: 7,
+      id: 8,
       title: 'Vedika - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: '9PgyfKaHdS4' },
@@ -117,7 +131,7 @@ const Platform = () => {
       ]
     },
     {
-      id: 8,
+      id: 9,
       title: 'Siri Siri Muvva - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: 'BQjBKMjkv1M' },
@@ -127,7 +141,7 @@ const Platform = () => {
       ]
     },
     {
-      id: 9,
+      id: 10,
       title: 'Idhi Na Katha - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: 'HIcmHjfOYAo' },
@@ -137,14 +151,14 @@ const Platform = () => {
       ]
     },
     {
-      id: 10,
+      id: 11,
       title: 'VVIP - Season 1',
       episodes: [
         { title: 'Episode 1', videoId: 'c-WPhKsikkU' }
       ]
     },
     {
-      id: 11,
+      id: 12,
       title: 'Andham Hindolam',
       episodes: [
         { title: 'Episode 1', videoId: 'NMrqMKxIMdA' }
