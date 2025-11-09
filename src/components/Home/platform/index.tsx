@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-
+import LazyVideo from '@/components/Common/LazyVideo'
 
 const ChevronLeftIcon = () => (
   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -211,18 +211,10 @@ const Platform = () => {
                       <div className='space-y-4'>
                         {series.episodes.map((episode, index) => (
                           <div key={index} className='bg-dark_grey/30 rounded-lg overflow-hidden'>
-                            <div className='aspect-video'>
-                              <iframe
-                                width="100%"
-                                height="100%"
-                                src={`https://www.youtube.com/embed/${episode.videoId}`}
-                                title={`${series.title} - ${episode.title}`}
-                                frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                                className='rounded-lg'
-                              ></iframe>
-                            </div>
+                            <LazyVideo
+                              videoId={episode.videoId}
+                              title={`${series.title} - ${episode.title}`}
+                            />
                             <div className='p-4'>
                               <h4 className='text-white text-18 font-medium'>
                                 {episode.title}
@@ -266,18 +258,10 @@ const Platform = () => {
                           {series.episodes.map((episode, index) => (
                             <div key={index} className='w-1/2 flex-shrink-0 px-2'>
                               <div className='bg-dark_grey/30 rounded-lg overflow-hidden'>
-                                <div className='aspect-video'>
-                                  <iframe
-                                    width="100%"
-                                    height="100%"
-                                    src={`https://www.youtube.com/embed/${episode.videoId}`}
-                                    title={`${series.title} - ${episode.title}`}
-                                    frameBorder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowFullScreen
-                                    className='rounded-lg'
-                                  ></iframe>
-                                </div>
+                                <LazyVideo
+                                  videoId={episode.videoId}
+                                  title={`${series.title} - ${episode.title}`}
+                                />
                                 <div className='p-3'>
                                   <h4 className='text-white text-16 font-medium'>
                                     {episode.title}
