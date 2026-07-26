@@ -1,9 +1,11 @@
 import { HeaderItem } from "@/types/menu";
 
 export const headerData: HeaderItem[] = [
-  
-  { label: "Our Web Series", href: "/#portfolio" },
-  { label: "Our Approach", href: "/#development" },
-  { label: "Work with us", href: "/#work" },
-  { label: "Contact", href: "/#footer" },
+  { label: "AI & Tech Services", href: "/services" },
+  { label: "AI Labs", href: "/#ai-labs" },
+  { label: "Founder", href: "/#founder" },
+  { label: "TV2RISM OTT", href: "/ott" },
+  { label: "Brand Pillars", href: "/#architecture" },
+  { label: "Contact", href: "/contact" },
 ];
+

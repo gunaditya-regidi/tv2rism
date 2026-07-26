@@ -1,12 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { HeaderItem } from "../../../../types/menu";
 import { usePathname } from "next/navigation";
 
 const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
   const [submenuOpen, setSubmenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const path = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleMouseEnter = () => {
     if (item.submenu) {
       setSubmenuOpen(true);
@@ -16,6 +22,8 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
     setSubmenuOpen(false);
   };
 
+  const isActive = mounted && path === item.href;
+
   return (
     <div
       className="relative"
@@ -24,8 +32,8 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
     >
       <Link
         href={item.href}
-        className={`text-17 flex font-medium hover:text-primary capitalized  ${
-          path === item.href ? "text-primary " : " text-muted "
+        className={`text-17 flex font-medium hover:text-[#007AFF] capitalized transition-colors ${
+          isActive ? "text-[#007AFF]" : "text-[#8E8E93]"
         }`}
       >
         {item.label}
@@ -49,23 +57,26 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
       </Link>
       {submenuOpen && (
         <div
-          className={`absolute py-2 left-0 mt-0.5 w-60 bg-white dark:bg-darklight dark:text-white shadow-lg rounded-lg `}
+          className={`absolute py-2 left-0 mt-0.5 w-60 bg-[#1C1C1E] text-white shadow-lg rounded-lg border border-white/10`}
           data-aos="fade-up"
           data-aos-duration="500"
         >
-          {item.submenu?.map((subItem, index) => (
-            <Link
-              key={index}
-              href={subItem.href}
-              className={`block px-4 py-2   ${
-                path === subItem.href
-                  ? "bg-primary text-white"
-                  : "text-black dark:text-white hover:bg-primary"
-              }`}
-            >
-              {subItem.label}
-            </Link>
-          ))}
+          {item.submenu?.map((subItem, index) => {
+            const isSubActive = mounted && path === subItem.href;
+            return (
+              <Link
+                key={index}
+                href={subItem.href}
+                className={`block px-4 py-2 transition-colors ${
+                  isSubActive
+                    ? "bg-[#007AFF] text-white"
+                    : "text-white hover:bg-white/5"
+                }`}
+              >
+                {subItem.label}
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>

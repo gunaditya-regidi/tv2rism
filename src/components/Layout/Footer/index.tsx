@@ -7,110 +7,125 @@ import Logo from '../Header/Logo'
 
 const Footer: FC = () => {
   return (
-    <footer id="footer" className='pt-16 bg-darkmode'>
-      <div className='container px-4'>
-        <div className='grid grid-cols-1 sm:grid-cols-12 lg:gap-20 md:gap-6 sm:gap-12 gap-6  pb-16'>
-          <div className='lg:col-span-4 md:col-span-6 col-span-6'>
+    <footer id="footer" className="relative bg-slate-100 border-t border-slate-200 text-slate-700 pt-20 pb-10">
+      
+      {/* Decorative Wave Divider at Top */}
+      <div className="absolute top-0 left-0 right-0 h-4 overflow-hidden pointer-events-none transform -translate-y-[15px]">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-4 text-slate-100 fill-current">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+      </div>
+
+      <div className="container px-4 sm:px-6 mx-auto max-w-7xl relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-10 pb-16">
+          
+          {/* Brand Info & Socials */}
+          <div className="lg:col-span-4 sm:col-span-6 space-y-6">
             <Logo />
-            <div className='flex gap-6 items-center mt-8 relative z-1'>
-              <Link href='https://www.facebook.com/tv2rism' className='group'>
-                <Icon
-                  icon='fa6-brands:facebook-f'
-                  width='24'
-                  height='24'
-                  className='text-white group-hover:text-primary'
-                />
-              </Link>
-              <Link href='https://www.instagram.com/tv2rism' className='group'>
-                <Icon
-                  icon='fa6-brands:instagram'
-                  width='24'
-                  height='24'
-                  className='text-white group-hover:text-primary'
-                />
-              </Link>
-              <Link href='https://twitter.com/tv2rism' className='group'>
-                <Icon
-                  icon='fa6-brands:x-twitter'
-                  width='24'
-                  height='24'
-                  className='text-white group-hover:text-primary'
-                />
-              </Link>
-              <Link href='https://www.youtube.com/@tv2rismdigitalvideos' className='group'>
-                <Icon
-                  icon='fa6-brands:youtube'
-                  width='24'
-                  height='24'
-                  className='text-white group-hover:text-primary'
-                />
-              </Link>
-            </div>
+            <p className="text-sm text-slate-650 leading-relaxed max-w-md font-light">
+              TV2RISM — AI • Media • Technology. Powered by <strong className="text-sky-600 font-bold">Digital Videos AI Labs</strong> with 25+ years of enterprise innovation and media production excellence.
+            </p>
             
-            <div className='flex flex-col gap-4 sm:mt-20 mt-12'>
-            <h3 className='text-white text-24 font-medium sm:mt-20 mt-12'>
-              Contact Information
-            </h3>
-              {contactInfo.map((item, index) => (
-                <div key={index} className='flex items-center gap-3'>
-                  <Icon
-                    icon={item.icon}
-                    width='18'
-                    height='18'
-                    className='text-primary flex-shrink-0'
-                  />
-                  <Link
-                    href={item.href}
-                    className='text-white hover:text-primary text-16 whitespace-nowrap'>
-                    {item.value}
-                  </Link>
-                </div>
-              ))}
+            <div className="flex gap-3.5 items-center">
+              <Link href="https://www.facebook.com/tv2rism" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
+                <Icon icon="fa6-brands:facebook-f" width="18" height="18" />
+              </Link>
+              <Link href="https://www.instagram.com/tv2rism" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
+                <Icon icon="fa6-brands:instagram" width="18" height="18" />
+              </Link>
+              <Link href="https://twitter.com/tv2rism" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
+                <Icon icon="fa6-brands:x-twitter" width="18" height="18" />
+              </Link>
+              <Link href="https://www.youtube.com/@tv2rismdigitalvideos" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
+                <Icon icon="fa6-brands:youtube" width="18" height="18" />
+              </Link>
             </div>
           </div>
-          <div className='lg:col-span-2 md:col-span-3 col-span-6'>
-            <h4 className='text-white mb-4 font-medium text-24'>Links</h4>
-            <ul>
+
+          {/* Quick Navigation Links */}
+          <div className="lg:col-span-2 sm:col-span-6 space-y-4">
+            <h4 className="text-slate-900 font-extrabold text-base mb-4">Navigation</h4>
+            <ul className="space-y-3 text-sm">
               {headerData.map((item, index) => (
-                <li key={index} className='pb-4'>
-                  <Link
-                    href={item.href}
-                    className='text-white hover:text-primary text-17'>
-                    {item.label}
+                <li key={index}>
+                  <Link href={item.href} className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
+                    <Icon icon="tabler:chevron-right" className="w-3.5 h-3.5 text-sky-500" />
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* Services Portfolio Quick Routing */}
+          <div className="lg:col-span-3 sm:col-span-6 space-y-4">
+            <h4 className="text-slate-900 font-extrabold text-base mb-4">Services</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link href="/services/ai-solutions" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
+                  <Icon icon="tabler:brain" className="w-3.5 h-3.5 text-sky-500" />
+                  <span>Artificial Intelligence</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/software-dev" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
+                  <Icon icon="tabler:code" className="w-3.5 h-3.5 text-sky-500" />
+                  <span>Software Development</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/web-dev" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
+                  <Icon icon="tabler:world-code" className="w-3.5 h-3.5 text-sky-500" />
+                  <span>Website Development</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/media-production" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
+                  <Icon icon="tabler:video" className="w-3.5 h-3.5 text-sky-500" />
+                  <span>Media Production</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/event-tech" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
+                  <Icon icon="tabler:antenna" className="w-3.5 h-3.5 text-sky-500" />
+                  <span>Event Technology</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-          <div className='lg:col-span-4 md:col-span-4 col-span-6'>
-            <h3 className='text-white text-24 font-medium mb-4'>Our Address</h3>
-            <div className='relative w-full aspect-square rounded-lg overflow-hidden border border-dark_border/60'>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d215.235379057521!2d83.33095081150529!3d17.743803894860832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1758369758870!5m2!1sen!2sin"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0"
-                title="Google Maps Location"
-              />
+          {/* Contact Details & Official Map link */}
+          <div className="lg:col-span-3 sm:col-span-6 space-y-4">
+            <h4 className="text-slate-900 font-extrabold text-base mb-4">Contact Office</h4>
+            <div className="space-y-3">
+              {contactInfo.map((item, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-sky-600 flex-shrink-0">
+                    <Icon icon={item.icon} width="16" height="16" />
+                  </div>
+                  <Link href={item.href} className="text-slate-650 hover:text-sky-600 text-sm transition-colors font-medium">
+                    {item.value}
+                  </Link>
+                </div>
+              ))}
+            </div>
+            
+            <div className="pt-2">
+              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Headquarters</span>
+              <span className="text-xs text-slate-650 leading-relaxed font-light block">
+                Visakhapatnam, Andhra Pradesh, India
+              </span>
             </div>
           </div>
 
-          
         </div>
         
-        {/* Copyright Bottom Bar */}
-        <div className='border-t border-dark_border/60 py-6 mt-8'>
-          <div className='flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8'>
-            <h3 className='text-white text-10 font-medium'>
-              2025 Copyright | All Rights Reserved TV2RISM |</h3>
-            <Link className='text-white text-10 font-medium hover:text-primary' target='_blank' href="https://digitalvideosmsme.com/">Designed by Digital Videos MSME</Link>
-          </div>
+        {/* Bottom Bar */}
+        <div className="border-t border-slate-200 pt-6 text-center text-xs text-slate-500 flex flex-wrap items-center justify-between gap-4">
+          <p>© {new Date().getFullYear()} TV2RISM & Digital Videos AI Labs. All Rights Reserved.</p>
+          <Link target="_blank" href="https://digitalvideosmsme.com/" className="text-slate-500 hover:text-sky-600 transition-colors font-bold">
+            Powered by Digital Videos MSME (20+ Years Credibility)
+          </Link>
         </div>
       </div>
     </footer>

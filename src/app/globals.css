@@ -32,25 +32,25 @@
   --z-index-2: 2;
   --z-index-999: 999;
 
-  --color-primary: #ff0054;
-  --color-secondary: #1dc8cd;
-  --color-midnight_text: #263238;
-  --color-muted: #d8dbdb;
-  --color-error: #cf3127;
-  --color-warning: #f7931a;
-  --color-light_grey: #505050;
-  --color-grey: #f5f7fa;
-  --color-dark_grey: #1a2332;
-  --color-border: #e1e1e1;
-  --color-success: #3cd278;
-  --color-section: #737373;
-  --color-darkmode: #0f1b2e;
-  --color-darklight: #1a2332;
-  --color-dark_border: #959595;
-  --color-tealGreen: #477e70;
-  --color-charcoalGray: #666c78;
-  --color-deepSlate: #1a2332;
-  --color-slateGray: #1a2332;
+  --color-primary: #007AFF;
+  --color-secondary: #30B0C7;
+  --color-midnight_text: #1C1C1E;
+  --color-muted: #8E8E93;
+  --color-error: #FF3B30;
+  --color-warning: #FF9500;
+  --color-light_grey: #E5E5EA;
+  --color-grey: #F2F2F7;
+  --color-dark_grey: #D1D1D6;
+  --color-border: #E5E5EA;
+  --color-success: #34C759;
+  --color-section: #AEAEB2;
+  --color-darkmode: #F5F5F7;
+  --color-darklight: #FFFFFF;
+  --color-dark_border: #E5E5EA;
+  --color-tealGreen: #008080;
+  --color-charcoalGray: #3A3A3C;
+  --color-deepSlate: #F5F5F7;
+  --color-slateGray: #E5E5EA;
 
   --text-14: 0.875rem;
   --text-14--line-height: 1.225rem;
@@ -116,12 +116,57 @@
   }
 }
 
-html {
+html, body {
   scroll-behavior: smooth;
+  background: #000000 !important;
+  color: #FFFFFF;
 }
 
 section {
-  @apply bg-darkmode;
+  background: transparent !important;
+  color: #FFFFFF;
+}
+
+/* Solid iOS Dark Mode Widget Card */
+.glass-card {
+  background: #1C1C1E !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+@keyframes morph {
+  0% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 30% / 50% 60% 30% 60%;
+    transform: translate(20px, -20px) rotate(45deg);
+  }
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+}
+
+@keyframes morph-slow {
+  0% {
+    border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+  }
+  50% {
+    border-radius: 70% 30% 60% 40% / 40% 50% 60% 50%;
+    transform: translate(-10px, 30px) rotate(-45deg);
+  }
+  100% {
+    border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+  }
+}
+
+.animate-morph-blob {
+  animation: morph 12s ease-in-out infinite alternate;
+}
+
+.animate-morph-blob-slow {
+  animation: morph-slow 18s ease-in-out infinite alternate;
 }
 
 .blog-details p,
