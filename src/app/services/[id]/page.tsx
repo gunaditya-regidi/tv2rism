@@ -18,7 +18,6 @@ export default function ServiceDetailPage({ params }: PageProps) {
 
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitError, setSubmitError] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -60,7 +59,6 @@ export default function ServiceDetailPage({ params }: PageProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setSubmitError(false)
 
     try {
       await fetch(SHEETS_URL, {
