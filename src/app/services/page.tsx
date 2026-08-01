@@ -19,7 +19,7 @@ export default function ServicesPage() {
   }, [])
 
   return (
-    <main className="min-h-screen text-white bg-black selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-20 relative overflow-hidden">
+    <main className="min-h-screen text-white bg-transparent selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-20 relative overflow-hidden">
       {/* Background ambient halos */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#007AFF]/5 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-[#5856D6]/5 rounded-full blur-[180px] pointer-events-none" />

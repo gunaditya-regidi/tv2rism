@@ -61,7 +61,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen text-white bg-black selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-24 relative overflow-hidden">
+    <main className="min-h-screen text-white bg-transparent selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-24 relative overflow-hidden">
       
       {/* Background ambient accents */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#007AFF]/5 rounded-full blur-[160px] pointer-events-none" />

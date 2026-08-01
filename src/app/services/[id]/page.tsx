@@ -87,7 +87,7 @@ export default function ServiceDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen text-white bg-black selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-24 relative overflow-hidden">
+    <main className="min-h-screen text-white bg-transparent selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-24 relative overflow-hidden">
       
       {/* Ambient halos */}
       <div className="absolute top-[-10%] right-[-10%] w-[550px] h-[550px] bg-[#007AFF]/5 rounded-full blur-[180px] pointer-events-none" />

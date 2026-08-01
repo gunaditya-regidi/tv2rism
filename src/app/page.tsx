@@ -1,6 +1,5 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
 import * as THREE from 'three'
 import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
@@ -866,26 +865,7 @@ export default function Home() {
           {/* Cinematic Content Container Overlay */}
           <div className="cinematic-container">
             
-            {/* Custom Header */}
-            <div className="main-header">
-              <Link href="/" className="brand-link">
-                <div className="brand">TV2RISM</div>
-              </Link>
-              <nav className="header-nav">
-                <a href="#slide-1" className="nav-link">Software</a>
-                <span className="nav-dot"></span>
-                <a href="#slide-2" className="nav-link">Film</a>
-                <span className="nav-dot"></span>
-                <a href="#slide-3" className="nav-link">Marketing</a>
-                <span className="nav-dot"></span>
-                <a href="#slide-4" className="nav-link">OTT</a>
-              </nav>
-              <div className="header-actions">
-                <Link href="/contact" className="contact-btn">
-                  Contact <span className="btn-circle"></span>
-                </Link>
-              </div>
-            </div>
+
 
             {/* Editorial Text Slides */}
             {/* Slide 1: Software & SaaS */}

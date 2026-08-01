@@ -7,6 +7,8 @@ import ScrollToTop from '@/components/ScrollToTop'
 import Aoscompo from '@/utils/aos'
 import CursorFollower from '@/components/Layout/Cursor'
 
+import WebGLBackground from '@/components/Layout/WebGLBackground'
+
 const font = Plus_Jakarta_Sans({ subsets: ['latin'] })
 
 export default function RootLayout({
@@ -25,6 +27,7 @@ export default function RootLayout({
           enableSystem={true}
           defaultTheme='system'>
           <Aoscompo>
+            <WebGLBackground />
             <Header />
             <CursorFollower />
             {children}
