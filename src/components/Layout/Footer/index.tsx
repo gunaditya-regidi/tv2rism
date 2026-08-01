@@ -1,11 +1,16 @@
+'use client'
 import React, { FC } from 'react'
 import Link from 'next/link'
 import { headerData } from '../Header/Navigation/menuData'
 import { contactInfo } from '@/app/api/data'
 import { Icon } from '@iconify/react'
 import Logo from '../Header/Logo'
+import { usePathname } from 'next/navigation'
 
 const Footer: FC = () => {
+  const pathname = usePathname()
+  if (pathname === '/') return null
+
   return (
     <footer id="footer" className="relative bg-slate-100 border-t border-slate-200 text-slate-700 pt-20 pb-10">
       

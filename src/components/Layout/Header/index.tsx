@@ -7,7 +7,10 @@ import HeaderLink from '../Header/Navigation/HeaderLink'
 import MobileHeaderLink from '../Header/Navigation/MobileHeaderLink'
 import { Icon } from '@iconify/react'
 
+import { usePathname } from 'next/navigation'
+
 const Header: React.FC = () => {
+  const pathname = usePathname()
   const [navbarOpen, setNavbarOpen] = useState(false)
   const [sticky, setSticky] = useState(false)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
@@ -33,6 +36,8 @@ const Header: React.FC = () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
   }, [navbarOpen])
+
+  if (pathname === '/') return null
 
   return (
     <header

@@ -12,6 +12,7 @@
     "@iconify/icons-ion": "^1.2.10",
     "@iconify/react": "^5.2.1",
     "@types/animejs": "^3.1.13",
+    "@types/three": "^0.185.3",
     "animejs": "^4.5.0",
     "aos": "^2.3.4",
     "axios": "^1.8.4",
@@ -28,7 +29,8 @@
     "react-slick": "^0.30.3",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "slick-carousel": "^1.8.1"
+    "slick-carousel": "^1.8.1",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
