@@ -4,6 +4,16 @@ import Link from 'next/link'
 import * as THREE from 'three'
 import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
+// Import standard homepage sections to render below the WebGL intro
+import AILabs from '@/components/Home/AILabs'
+import ServicesBento from '@/components/Home/ServicesBento'
+import Founder from '@/components/Home/Founder'
+import OttFlagship from '@/components/Home/OttFlagship'
+import BrandArchitecture from '@/components/Home/BrandArchitecture'
+import Industries from '@/components/Home/Industries'
+import Perks from '@/components/Home/perks'
+import Work from '@/components/Home/work'
+
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
@@ -416,10 +426,15 @@ export default function Home() {
         const deltaTime = clock.getDelta()
         if (mixer) mixer.update(deltaTime)
 
-        // Target Scroll
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-        const scrollTop = window.scrollY
-        const targetScroll = maxScroll > 0 ? scrollTop / maxScroll : 0
+        // Calculate scroll progress STRICTLY within the WebGL intro section container
+        const webglIntro = document.querySelector('.webgl-intro-section')
+        let targetScroll = 0
+        if (webglIntro) {
+          const rect = webglIntro.getBoundingClientRect()
+          const scrollDistance = -rect.top
+          const maxScrollInside = rect.height - window.innerHeight
+          targetScroll = maxScrollInside > 0 ? Math.max(0, Math.min(1, scrollDistance / maxScrollInside)) : 0
+        }
 
         // Smooth Lerp scroll
         currentScroll += (targetScroll - currentScroll) * 0.025
@@ -550,9 +565,14 @@ export default function Home() {
       navLinks.forEach((link, index) => {
         link.addEventListener('click', (e) => {
           e.preventDefault()
-          const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-          const targetY = maxScroll * targetScrolls[index]
-          window.scrollTo({ top: targetY, behavior: 'smooth' })
+          const webglIntro = document.querySelector('.webgl-intro-section')
+          if (webglIntro) {
+            const rect = webglIntro.getBoundingClientRect()
+            const scrollTop = window.scrollY
+            const maxScrollInside = rect.height - window.innerHeight
+            const targetY = scrollTop + rect.top + (maxScrollInside * targetScrolls[index])
+            window.scrollTo({ top: targetY, behavior: 'smooth' })
+          }
         })
       })
     }
@@ -561,22 +581,42 @@ export default function Home() {
   }, [mounted])
 
   return (
-    <div ref={containerRef} className="laocoon-wrapper">
-      {/* Self-contained styling matching specifications */}
-      <style jsx>{`
+    <div ref={containerRef} className="homepage-wrapper">
+      <style jsx global>{`
+        /* Import custom display fonts */
         @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap');
+      `}</style>
 
-        .laocoon-wrapper {
+      {/* Self-contained styling scoped to the homepage components */}
+      <style jsx>{`
+        .homepage-wrapper {
           width: 100%;
-          min-height: 900vh;
           background-color: #000000;
-          font-family: 'Outfit', sans-serif;
-          color: #ffffff;
-          overflow-x: hidden;
-          cursor: none !important;
         }
 
-        .laocoon-wrapper * {
+        /* WebGL Intro Section: 500vh relative container */
+        .webgl-intro-section {
+          position: relative;
+          width: 100%;
+          height: 500vh;
+          background-color: #000000;
+          overflow: visible;
+        }
+
+        /* Sticky Wrapper: Sticks to top for first 400vh scrollable area */
+        .webgl-sticky-wrapper {
+          position: sticky;
+          top: 0;
+          width: 100%;
+          height: 100vh;
+          overflow: hidden;
+        }
+
+        /* Scoped cursor styling inside the WebGL intro only */
+        .webgl-intro-section {
+          cursor: none !important;
+        }
+        .webgl-intro-section * {
           cursor: none !important;
         }
 
@@ -589,6 +629,8 @@ export default function Home() {
           transform: translate(-50%, -50%);
           pointer-events: none;
           z-index: 9999;
+          opacity: 0;
+          transition: opacity 0.3s ease;
         }
         .cursor-outer {
           position: fixed; top: 0; left: 0;
@@ -598,12 +640,19 @@ export default function Home() {
           transform: translate(-50%, -50%);
           pointer-events: none;
           z-index: 9998;
-          transition: width 0.3s, height 0.3s, background 0.3s;
+          opacity: 0;
+          transition: width 0.3s, height 0.3s, background 0.3s, opacity 0.3s ease;
         }
 
-        /* Fixed Overlay UI Layer */
+        /* Show custom cursor only when hovering the WebGL section */
+        .webgl-intro-section:hover .cursor-inner,
+        .webgl-intro-section:hover .cursor-outer {
+          opacity: 1;
+        }
+
+        /* Fixed Overlay UI Layer inside sticky box */
         .cinematic-container {
-          position: fixed;
+          position: absolute;
           top: 0; left: 0;
           width: 100%; height: 100%;
           z-index: 10;
@@ -764,14 +813,14 @@ export default function Home() {
         .story-dash-fill { width: 100%; height: 0%; background: #ffffff; border-radius: 2px; transition: height 0.1s ease-out; }
 
         .grid-horizontal-line {
-          position: fixed; top: 70px; left: 0; right: 0;
+          position: absolute; top: 70px; left: 0; right: 0;
           width: 100%; height: 1px;
           background: rgba(255, 255, 255, 0.12);
           z-index: 5; pointer-events: none;
         }
         .grid-lines {
-          position: fixed; top: 0; left: 40px; right: 40px;
-          width: calc(100% - 80px); height: 100vh;
+          position: absolute; top: 0; left: 40px; right: 40px;
+          width: calc(100% - 80px); height: 100%;
           display: flex; justify-content: space-between;
           z-index: 5; pointer-events: none;
         }
@@ -779,7 +828,7 @@ export default function Home() {
           position: relative; width: 1px; height: 100%;
           background: rgba(255, 255, 255, 0.12);
         }
-        .grid-line:nth-child(3) { margin-top: 70px; height: calc(100vh - 70px); }
+        .grid-line:nth-child(3) { margin-top: 70px; height: calc(100% - 70px); }
         .grid-dot {
           position: absolute; left: 50%;
           transform: translate(-50%, -50%);
@@ -790,115 +839,138 @@ export default function Home() {
         }
 
         #webgl {
-          position: fixed;
+          position: absolute;
           top: 0; left: 0;
           width: 100%; height: 100%;
           z-index: 1;
           outline: none;
         }
 
-        /* Hide standard ScrollToTop and header elements if they leaked */
-        #scroll-to-top { display: none !important; }
+        /* Scoped container for standard homepage sections underneath the WebGL intro */
+        .homepage-content-sections {
+          position: relative;
+          z-index: 20;
+          background-color: #F5F5F5;
+          color: #1C1C1E;
+          min-height: 100vh;
+        }
       `}</style>
 
-      {/* Custom concentric ring cursor */}
-      <div className="cursor-inner"></div>
-      <div className="cursor-outer"></div>
+      {/* 1. WebGL Scroll-driven Intro Section */}
+      <section className="webgl-intro-section">
+        <div className="webgl-sticky-wrapper">
+          {/* Custom concentric ring cursor */}
+          <div className="cursor-inner"></div>
+          <div className="cursor-outer"></div>
 
-      {/* Cinematic Content Container Overlay */}
-      <div className="cinematic-container">
-        
-        {/* Custom Header */}
-        <div className="main-header">
-          <Link href="/" className="brand-link">
-            <div className="brand">TV2RISM</div>
-          </Link>
-          <nav className="header-nav">
-            <a href="#slide-1" className="nav-link">Software</a>
-            <span className="nav-dot"></span>
-            <a href="#slide-2" className="nav-link">Film</a>
-            <span className="nav-dot"></span>
-            <a href="#slide-3" className="nav-link">Marketing</a>
-            <span className="nav-dot"></span>
-            <a href="#slide-4" className="nav-link">OTT</a>
-          </nav>
-          <div className="header-actions">
-            <Link href="/contact" className="contact-btn">
-              Contact <span className="btn-circle"></span>
-            </Link>
+          {/* Cinematic Content Container Overlay */}
+          <div className="cinematic-container">
+            
+            {/* Custom Header */}
+            <div className="main-header">
+              <Link href="/" className="brand-link">
+                <div className="brand">TV2RISM</div>
+              </Link>
+              <nav className="header-nav">
+                <a href="#slide-1" className="nav-link">Software</a>
+                <span className="nav-dot"></span>
+                <a href="#slide-2" className="nav-link">Film</a>
+                <span className="nav-dot"></span>
+                <a href="#slide-3" className="nav-link">Marketing</a>
+                <span className="nav-dot"></span>
+                <a href="#slide-4" className="nav-link">OTT</a>
+              </nav>
+              <div className="header-actions">
+                <Link href="/contact" className="contact-btn">
+                  Contact <span className="btn-circle"></span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Editorial Text Slides */}
+            {/* Slide 1: Software & SaaS */}
+            <div className="slide active" id="slide-1">
+              <h2 className="slide-title">Software <br/>& SaaS</h2>
+              <div className="desc-row">
+                <p className="slide-desc col-1">
+                  Building custom generative AI pipelines and agentic workflows. We bridge the gap between complex research and production-grade enterprise software.
+                </p>
+                <p className="slide-desc col-2">
+                  From RAG architectures that synthesize unstructured corporate knowledge into actionable intelligence, to scalable backend SaaS platforms.
+                </p>
+              </div>
+            </div>
+
+            {/* Slide 2: Cinematic Film Production */}
+            <div className="slide" id="slide-2">
+              <h2 className="slide-title">Film & <br/>Media</h2>
+              <p className="slide-desc">
+                Complete high-impact film production suite — scripting, cinematic direction, 4K/8K cinematography, Dolby Atmos audio, and VFX post-production.
+              </p>
+            </div>
+
+            {/* Slide 3: Performance Marketing */}
+            <div className="slide" id="slide-3">
+              <h2 className="slide-title">Growth Engine</h2>
+              <p className="slide-desc">
+                ROI-driven digital marketing campaigns, Search Engine Optimization (SEO), high-conversion web layouts, and automated audience acquisition.
+              </p>
+            </div>
+
+            {/* Slide 4: TV2RISM OTT Network */}
+            <div className="slide" id="slide-4">
+              <h2 className="slide-title">OTT <br/>Platform</h2>
+              <p className="slide-desc">
+                Reimaging entertainment and cultural content distribution. We build, host, and license custom OTT network solutions with adaptive HLS pipelines.
+              </p>
+            </div>
+
           </div>
-        </div>
 
-        {/* Editorial Text Slides */}
-        {/* Slide 1: Software & SaaS */}
-        <div className="slide active" id="slide-1">
-          <h2 className="slide-title">Software <br/>& SaaS</h2>
-          <div className="desc-row">
-            <p className="slide-desc col-1">
-              Building custom generative AI pipelines and agentic workflows. We bridge the gap between complex research and production-grade enterprise software.
-            </p>
-            <p className="slide-desc col-2">
-              From RAG architectures that synthesize unstructured corporate knowledge into actionable intelligence, to scalable backend SaaS platforms.
-            </p>
+          {/* Editorial Concepts mask for Slide 2 */}
+          <div className="slide-image-mask" id="slide-2-img">
+            <img 
+              src="https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6/1.png" 
+              alt="Editorial Concept" 
+              width="500"
+              height="500"
+            />
           </div>
-        </div>
 
-        {/* Slide 2: Cinematic Film Production */}
-        <div className="slide" id="slide-2">
-          <h2 className="slide-title">Film & <br/>Media</h2>
-          <p className="slide-desc">
-            Complete high-impact film production suite — scripting, cinematic direction, 4K/8K cinematography, Dolby Atmos audio, and VFX post-production.
-          </p>
-        </div>
-
-        {/* Slide 3: Performance Marketing */}
-        <div className="slide" id="slide-3">
-          <h2 className="slide-title">Growth Engine</h2>
-          <p className="slide-desc">
-            ROI-driven digital marketing campaigns, Search Engine Optimization (SEO), high-conversion web layouts, and automated audience acquisition.
-          </p>
-        </div>
-
-        {/* Slide 4: TV2RISM OTT Network */}
-        <div className="slide" id="slide-4">
-          <h2 className="slide-title">OTT <br/>Platform</h2>
-          <p className="slide-desc">
-            Reimaging entertainment and cultural content distribution. We build, host, and license custom OTT network solutions with adaptive HLS pipelines.
-          </p>
-        </div>
-
-      </div>
-
-      {/* Editorial Concepts mask for Slide 2 */}
-      <div className="slide-image-mask" id="slide-2-img">
-        <img 
-          src="https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6/1.png" 
-          alt="Editorial Concept" 
-          width="500"
-          height="500"
-        />
-      </div>
-
-      {/* Vertical Grid Overlay & Progress Dashes */}
-      <div className="grid-horizontal-line"></div>
-      <div className="grid-lines">
-        <div className="grid-line"><div className="grid-dot"></div></div>
-        <div className="grid-line"><div className="grid-dot"></div></div>
-        <div className="grid-line"><div className="grid-dot"></div></div>
-        <div className="grid-line"><div className="grid-dot"></div></div>
-        <div className="grid-line story-progress-container">
-          <div className="grid-dot"></div>
-          <div className="story-dashes">
-            <div className="story-dash"><div className="story-dash-fill" id="dash-fill-1"></div></div>
-            <div className="story-dash"><div className="story-dash-fill" id="dash-fill-2"></div></div>
-            <div className="story-dash"><div className="story-dash-fill" id="dash-fill-3"></div></div>
-            <div className="story-dash"><div className="story-dash-fill" id="dash-fill-4"></div></div>
+          {/* Vertical Grid Overlay & Progress Dashes */}
+          <div className="grid-horizontal-line"></div>
+          <div className="grid-lines">
+            <div className="grid-line"><div className="grid-dot"></div></div>
+            <div className="grid-line"><div className="grid-dot"></div></div>
+            <div className="grid-line"><div className="grid-dot"></div></div>
+            <div className="grid-line"><div className="grid-dot"></div></div>
+            <div className="grid-line story-progress-container">
+              <div className="grid-dot"></div>
+              <div className="story-dashes">
+                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-1"></div></div>
+                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-2"></div></div>
+                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-3"></div></div>
+                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-4"></div></div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* WebGL Canvas */}
-      <canvas id="webgl"></canvas>
+          {/* WebGL Canvas */}
+          <canvas id="webgl"></canvas>
+        </div>
+      </section>
+
+      {/* 2. Standard Homepage Content Sections underneath the WebGL intro */}
+      <main className="homepage-content-sections">
+        <AILabs />
+        <ServicesBento />
+        <Founder />
+        <OttFlagship />
+        <BrandArchitecture />
+        <Industries />
+        <Perks />
+        <Work />
+      </main>
     </div>
   )
 }

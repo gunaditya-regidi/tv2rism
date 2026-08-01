@@ -12,11 +12,13 @@ import { usePathname } from 'next/navigation'
 const Header: React.FC = () => {
   const pathname = usePathname()
   const [navbarOpen, setNavbarOpen] = useState(false)
+  const [visibleOnHome, setVisibleOnHome] = useState(false)
   const [sticky, setSticky] = useState(false)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   const handleScroll = () => {
     setSticky(window.scrollY >= 40)
+    setVisibleOnHome(window.scrollY >= window.innerHeight * 4)
   }
 
   useEffect(() => {
@@ -29,6 +31,9 @@ const Header: React.FC = () => {
       }
     }
 
+    // Call handleScroll initially to set correct state
+    handleScroll()
+
     window.addEventListener('scroll', handleScroll)
     document.addEventListener('mousedown', handleClickOutside)
     return () => {
@@ -37,7 +42,7 @@ const Header: React.FC = () => {
     }
   }, [navbarOpen])
 
-  if (pathname === '/') return null
+  if (pathname === '/' && !visibleOnHome) return null
 
   return (
     <header
