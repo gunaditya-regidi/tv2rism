@@ -563,7 +563,7 @@ export default function Home() {
   return (
     <div ref={containerRef} className="laocoon-wrapper">
       {/* Self-contained styling matching specifications */}
-      <style jsx global>{`
+      <style jsx>{`
         @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap');
 
         .laocoon-wrapper {
