@@ -362,7 +362,7 @@ const Header: React.FC = () => {
         <div className="topbar-container">
           <div className="topbar-info-item">
             <Icon icon="tabler:map-pin" className="w-3.5 h-3.5 text-[#8f4e15]" />
-            <span>Hyderabad &amp; Global Hubs</span>
+            <span>Andhra Pradesh</span>
           </div>
           <span className="topbar-center-heading">
             <span>Digital Videos AI Labs</span>
@@ -373,7 +373,7 @@ const Header: React.FC = () => {
           </span>
           <div className="topbar-info-item">
             <Icon icon="tabler:mail" className="w-3.5 h-3.5 text-[#8f4e15]" />
-            <span>contact@tv2rism.com</span>
+            <span>talentcomputers2013@gmail.com</span>
           </div>
         </div>
       </div>
@@ -392,10 +392,7 @@ const Header: React.FC = () => {
               style={{ height: '38px', width: 'auto' }}
               priority
             />
-            <div className="brand-text-wrap">
-              <span className="brand-name">TV2RISM</span>
-              <span className="brand-sub">AI Labs &amp; Studios</span>
-            </div>
+
           </Link>
 
           {/* Desktop Navigation Links */}

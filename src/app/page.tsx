@@ -1,12 +1,31 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import { servicesData, aiLabStats, industriesData } from '@/app/api/data'
 
 export default function Home() {
-  const [selectedCategory, setSelectedCategory] = useState('ai-solutions')
-  const [selectedScope, setSelectedScope] = useState('enterprise')
+  const [slotGroup, setSlotGroup] = useState(0)
+
+  const bookingSlots = [
+    [
+      { label: 'AI Solutions', desc: 'Agentic AI & RAG Platforms', icon: 'tabler:cpu', href: '/services/ai-solutions' },
+      { label: 'Film Making', desc: '4K/8K Cinematography & VFX', icon: 'tabler:movie', href: '/services/film-making' },
+      { label: 'Digital Marketing', desc: 'Performance Marketing & SEO', icon: 'tabler:speakerphone', href: '/services/digital-marketing' },
+    ],
+    [
+      { label: 'Event Technology', desc: 'Live Broadcast & LED Stages', icon: 'tabler:antenna', href: '/services/event-tech' },
+      { label: 'Software Dev', desc: 'Enterprise SaaS & Web Apps', icon: 'tabler:code', href: '/services/software-dev' },
+      { label: 'OTT Network', desc: 'TV2RISM Streaming Platform', icon: 'tabler:device-tv', href: '/ott' },
+    ],
+  ]
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlotGroup(prev => (prev + 1) % 2)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [])
 
   const mediaPartners = [
     { name: 'RED DIGITAL CINEMA', icon: 'tabler:camera-movie' },
@@ -294,6 +313,8 @@ export default function Home() {
           border-radius: 14px;
           transition: all 0.2s ease;
           flex: 1;
+          text-decoration: none;
+          color: inherit;
         }
 
         .booking-field:hover, .booking-field.active-field {
@@ -1224,54 +1245,30 @@ export default function Home() {
       <div className="booking-card-wrapper">
         <div className="booking-bar-card">
           <div className="booking-field-group">
-            
-            {/* Field 1: Service Category */}
-            <div 
-              className={`booking-field ${selectedCategory === 'ai-solutions' ? 'active-field' : ''}`} 
-              onClick={() => setSelectedCategory('ai-solutions')}
-              title="Click to select AI Solutions"
-            >
-              <Icon icon="tabler:cpu" className="booking-field-icon" />
-              <div className="booking-field-texts">
-                <span className="booking-field-label">Domain Expertise</span>
-                <span className="booking-field-val">{selectedCategory === 'ai-solutions' ? 'AI Labs & SaaS (Selected)' : 'AI Labs & SaaS Platforms'}</span>
-              </div>
-            </div>
 
-            <div className="booking-divider"></div>
+            {bookingSlots[slotGroup].map((slot, idx) => (
+              <React.Fragment key={`${slotGroup}-${idx}`}>
+                {idx > 0 && <div className="booking-divider"></div>}
+                <Link href={slot.href} className="booking-field" title={`Go to ${slot.label}`}>
+                  <Icon icon={slot.icon} className="booking-field-icon" />
+                  <div className="booking-field-texts">
+                    <span className="booking-field-label">{slot.label}</span>
+                    <span className="booking-field-val">{slot.desc}</span>
+                  </div>
+                </Link>
+              </React.Fragment>
+            ))}
 
-            {/* Field 2: Film & Media */}
-            <div 
-              className={`booking-field ${selectedCategory === 'film-making' ? 'active-field' : ''}`} 
-              onClick={() => setSelectedCategory('film-making')}
-              title="Click to select Film Making"
-            >
-              <Icon icon="tabler:movie" className="booking-field-icon" />
-              <div className="booking-field-texts">
-                <span className="booking-field-label">Media &amp; Film</span>
-                <span className="booking-field-val">{selectedCategory === 'film-making' ? '4K/8K Film & VFX (Selected)' : '4K/8K Cinematography & VFX'}</span>
-              </div>
-            </div>
-
-            <div className="booking-divider"></div>
-
-            {/* Field 3: Scope */}
-            <div 
-              className={`booking-field ${selectedScope === 'enterprise' ? 'active-field' : ''}`} 
-              onClick={() => setSelectedScope(selectedScope === 'enterprise' ? 'custom' : 'enterprise')}
-              title="Toggle Project Scope"
-            >
-              <Icon icon="tabler:briefcase" className="booking-field-icon" />
-              <div className="booking-field-texts">
-                <span className="booking-field-label">Project Scope</span>
-                <span className="booking-field-val">{selectedScope === 'enterprise' ? 'Enterprise & Public Summits' : 'Custom Tailored Project'}</span>
-              </div>
+            {/* Group indicator dots */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', padding: '0 8px', opacity: 0.6 }}>
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: slotGroup === 0 ? '#caa051' : '#8f4e15', display: 'block', transition: 'background 0.3s' }} />
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: slotGroup === 1 ? '#caa051' : '#8f4e15', display: 'block', transition: 'background 0.3s' }} />
             </div>
 
           </div>
 
           {/* Action CTA */}
-          <Link href={`/contact?service=${selectedCategory}&scope=${selectedScope}`} className="btn-search-resorts">
+          <Link href="/contact" className="btn-search-resorts">
             <Icon icon="tabler:send" />
             <span>Quick Inquire</span>
           </Link>
