@@ -79,8 +79,6 @@ export default function Home() {
   return (
     <div className="tapasya-homepage">
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Marcellus&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
         :root {
           --topbar-bg: #fae4c1;
           --navbar-bg: #682902;

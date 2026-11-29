@@ -52,10 +52,6 @@ const Header: React.FC = () => {
 
   return (
     <header className={`site-header ${sticky ? 'sticky-scrolled' : ''}`}>
-      <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
-      `}</style>
-
       <style jsx>{`
         .site-header {
           width: 100%;
