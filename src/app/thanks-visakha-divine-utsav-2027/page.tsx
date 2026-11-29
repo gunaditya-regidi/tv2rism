@@ -18,10 +18,52 @@ export default function ThanksVisakhaDivineUtsavPage() {
 
   const galleryImages = [
     {
+      src: '/images/divine-utsav/ttd-maha-lakshmi-deepapooja-vuda-park.jpg',
+      titleEn: 'Brochure Launch at TTD Maha Lakshmi Deepapooja (VUDA Park)',
+      titleTe: 'టీటీడీ మహాలక్ష్మి దీపపూజ వేదికపై బ్రోచర్ ఆవిష్కరణ (వుడా పార్క్, విశాఖ)',
+      category: 'launch'
+    },
+    {
+      src: '/images/press-new/nigha-aajtak-ap-award-2025-chandrababu-naidu.jpg',
+      titleEn: 'AP State Tourism Award 2025 Presented by Hon’ble CM Nara Chandrababu Naidu',
+      titleTe: 'ముఖ్యమంత్రి శ్రీ నారా చంద్రబాబు నాయుడు గారి చేతుల మీదుగా రాష్ట్ర పర్యాటక పురస్కారం 2025',
+      category: 'awards'
+    },
+    {
       src: '/images/divine-utsav/satti-ramakrishna-reddy-launch-banner.jpg',
       titleEn: 'Brochure Grand Inauguration by Sri Satti Rama Krishna Reddy & Dr. Mani Bhushan',
       titleTe: 'శ్రీ సత్తి రామకృష్ణ రెడ్డి & డా. మణి భూషణ్ చేతుల మీదుగా బ్రోచర్ ఆవిష్కరణ',
       category: 'launch'
+    },
+    {
+      src: '/images/press-new/greater-today-daspalla-raghavendra-rao.jpg',
+      titleEn: 'Poster Release by Hotel Daspalla MD Raghavendra Rao & Dr. Mani Bhushan',
+      titleTe: 'హోటల్ దసపల్లా ఎండీ రాఘవేంద్రరావు చేతుల మీదుగా పోస్టర్ విడుదల',
+      category: 'press'
+    },
+    {
+      src: '/images/press-new/sudinam-sarada-peetham-swaroopanandendra.jpg',
+      titleEn: 'Brochure Launch by Sarada Peetham Pontiff Swaroopanandendra Saraswati',
+      titleTe: 'శ్రీ శారదాపీఠం అధిపతి శ్రీ స్వరూపానందేంద్ర సరస్వతి చేతుల మీదుగా ఆవిష్కరణ',
+      category: 'launch'
+    },
+    {
+      src: '/images/press-new/visakha-today-4th-anniversary.jpg',
+      titleEn: 'Visakha Today: 4th Anniversary Celebrations at Hotel Daspalla',
+      titleTe: 'విశాఖ టుడే: ఘనంగా 4వ వార్షికోత్సవ వేడుకలు (దసపల్లా వేదిక)',
+      category: 'press'
+    },
+    {
+      src: '/images/celebration-new/i-love-tv2rism-5th-anniversary.jpg',
+      titleEn: '5th Anniversary Celebrations: "I ❤️ TV2RISM" Milestone Convocation',
+      titleTe: '5వ వార్షికోత్సవ వేడుక: "ఐ లవ్ టీవీ2రిజం" ప్రస్థానం',
+      category: 'launch'
+    },
+    {
+      src: '/images/celebration-new/brahma-kumaris-award-stage.jpg',
+      titleEn: 'Stage Felicitation Ceremony with Brahma Kumaris Leadership',
+      titleTe: 'బ్రహ్మకుమారీస్ ప్రముఖుల సమక్షంలో పురస్కార ప్రదానం',
+      category: 'awards'
     },
     {
       src: '/images/divine-utsav/satti-ramakrishna-reddy-launch-photo.jpg',
@@ -160,40 +202,40 @@ export default function ThanksVisakhaDivineUtsavPage() {
       <section className="utsav-hero-section">
         <div className="utsav-container">
 
-          {/* 1. IMAGE & VIDEO SECTION FIRST (Per User Request) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto mb-10">
-            {/* Left: Official Stage Banner Image */}
-            <div className="lg:col-span-7">
+          {/* 1. IMAGE & VIDEO SECTION FIRST (2/3 Left Image 2x Bigger, 1/3 Right Vertical Video) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full max-w-[1400px] mx-auto mb-14">
+            {/* Left: Official Stage Banner Image (Fills complete 2/3 = col-span-8, 2x bigger) */}
+            <div className="lg:col-span-8 w-full">
               <div
-                className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#caa051] cursor-pointer group bg-[#3b1500]"
+                className="relative w-full rounded-3xl overflow-hidden shadow-[0_30px_70px_rgba(70,25,3,0.45)] border-4 border-[#caa051] cursor-pointer group bg-[#250d03]"
                 onClick={() => setSelectedImage('/images/divine-utsav/awards-stage-banner.jpg')}
               >
                 <Image
                   src="/images/divine-utsav/awards-stage-banner.jpg"
                   alt="National Seva Samman Award 2027 Official Stage Banner"
-                  width={1100}
-                  height={600}
-                  className="w-full h-auto transition-transform duration-300 group-hover:scale-105"
+                  width={2400}
+                  height={1350}
+                  className="w-full h-auto min-h-[420px] sm:min-h-[520px] lg:min-h-[620px] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   priority
                 />
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="bg-[#fed777] text-[#381306] font-bold px-4 py-2 rounded-full text-sm flex items-center gap-2 shadow-lg">
-                    <Icon icon="tabler:zoom-in" />
-                    Enlarge Stage Banner
+                  <span className="bg-[#fed777] text-[#381306] font-extrabold px-6 py-3 rounded-full text-base flex items-center gap-2 shadow-2xl border-2 border-white">
+                    <Icon icon="tabler:zoom-in" className="text-xl" />
+                    Enlarge Official Stage Banner
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right: Vertical Video Player (9:16 Reel Format) */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="w-full max-w-[320px] rounded-3xl overflow-hidden border-4 border-[#caa051] shadow-2xl bg-black relative">
-                <div className="bg-gradient-to-r from-[#7a2c03] to-[#461701] text-[#fed777] text-xs font-bold py-2.5 px-4 flex items-center justify-between border-b border-[#caa051]/40">
+            {/* Right: Vertical Video Player (Fills 1/3 = col-span-4, 9:16 Reel Format) */}
+            <div className="lg:col-span-4 w-full flex flex-col items-center">
+              <div className="w-full max-w-[380px] lg:max-w-[420px] rounded-3xl overflow-hidden border-4 border-[#caa051] shadow-[0_30px_70px_rgba(70,25,3,0.45)] bg-black relative">
+                <div className="bg-gradient-to-r from-[#7a2c03] to-[#461701] text-[#fed777] text-xs font-bold py-3 px-4 flex items-center justify-between border-b border-[#caa051]/40">
                   <span className="flex items-center gap-1.5">
                     <Icon icon="tabler:device-mobile" className="text-base text-[#fed777]" />
                     <span>Official Video Reel (9:16)</span>
                   </span>
-                  <span className="text-[10px] bg-[#caa051]/25 text-[#fed777] px-2 py-0.5 rounded-full border border-[#caa051]/40">HD</span>
+                  <span className="text-[10px] bg-[#caa051]/25 text-[#fed777] px-2.5 py-0.5 rounded-full border border-[#caa051]/40 font-bold">HD</span>
                 </div>
                 <div className="relative aspect-[9/16] w-full bg-black flex items-center justify-center">
                   <video
@@ -206,7 +248,7 @@ export default function ThanksVisakhaDivineUtsavPage() {
                   </video>
                 </div>
               </div>
-              <span className="text-xs text-[#7e4719] mt-2 font-medium flex items-center gap-1">
+              <span className="text-xs sm:text-sm text-[#7e4719] mt-3 font-bold flex items-center gap-1.5 bg-[#fdfaf3] px-4 py-1.5 rounded-full border border-[#ebd8be] shadow-sm">
                 <Icon icon="tabler:sparkles" className="text-[#caa051]" />
                 <span>Watch Official Celebration Reel • వీడియో చూడండి</span>
               </span>
@@ -222,12 +264,22 @@ export default function ThanksVisakhaDivineUtsavPage() {
 
             <h1 className="utsav-main-title font-serif">
               {lang !== 'te' && (
-                <span className="block text-[#361300] font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight">
+                <span 
+                  className="block text-[#361300] font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight"
+                  style={{
+                    textShadow: '2px 4px 14px rgba(60, 20, 2, 0.40), 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 28px rgba(254, 215, 119, 0.45)'
+                  }}
+                >
                   Thanks Visakha Divine Utsav 2027
                 </span>
               )}
               {lang !== 'en' && (
-                <span className="block text-[#a54a06] font-bold text-2xl sm:text-4xl lg:text-5xl mt-2 leading-snug">
+                <span 
+                  className="block text-[#963c02] font-bold text-2xl sm:text-4xl lg:text-5xl mt-2 leading-snug"
+                  style={{
+                    textShadow: '2px 4px 14px rgba(60, 20, 2, 0.35), 0 2px 6px rgba(0, 0, 0, 0.20), 0 0 24px rgba(254, 215, 119, 0.40)'
+                  }}
+                >
                   థాంక్స్ విశాఖ డివైన్ ఉత్సవ్ – 2027
                 </span>
               )}
@@ -245,7 +297,7 @@ export default function ThanksVisakhaDivineUtsavPage() {
             </div>
 
             {/* Event Key Highlights Bar */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6 max-w-3xl mx-auto text-left">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6 max-w-4xl mx-auto text-left">
               <div className="utsav-info-card">
                 <Icon icon="tabler:calendar-event" className="utsav-card-icon" />
                 <div>
@@ -256,20 +308,20 @@ export default function ThanksVisakhaDivineUtsavPage() {
               </div>
 
               <div className="utsav-info-card">
-                <Icon icon="tabler:clock-hour-4" className="utsav-card-icon" />
+                <Icon icon="tabler:trophy" className="utsav-card-icon" />
                 <div>
-                  <span className="text-xs text-[#8f4e15] font-bold uppercase block">Deadline / గడువు</span>
-                  <strong className="text-sm text-[#381306]">25 Dec 2026</strong>
-                  <span className="text-[11px] text-[#6e4e37] block">Nominations Close</span>
+                  <span className="text-xs text-[#8f4e15] font-bold uppercase block">Nomination / నామినేషన్</span>
+                  <strong className="text-sm text-[#802502]">₹4,999/- Only</strong>
+                  <span className="text-[11px] text-[#6e4e37] block">Deadline: 25 Dec 2026</span>
                 </div>
               </div>
 
               <div className="utsav-info-card">
-                <Icon icon="tabler:map-pin" className="utsav-card-icon" />
+                <Icon icon="tabler:ticket" className="utsav-card-icon" />
                 <div>
-                  <span className="text-xs text-[#8f4e15] font-bold uppercase block">Venue / వేదిక</span>
-                  <strong className="text-sm text-[#381306]">Visakhapatnam</strong>
-                  <span className="text-[11px] text-[#6e4e37] block">APTDC / Grand Venue</span>
+                  <span className="text-xs text-[#8f4e15] font-bold uppercase block">VIP Pass / వి.ఐ.పి పాస్</span>
+                  <strong className="text-sm text-[#802502]">₹999/- Only</strong>
+                  <span className="text-[11px] text-[#6e4e37] block">Admits One (Jan 1)</span>
                 </div>
               </div>
 
@@ -278,16 +330,21 @@ export default function ThanksVisakhaDivineUtsavPage() {
                 <div>
                   <span className="text-xs text-[#8f4e15] font-bold uppercase block">Contact / సంప్రదించండి</span>
                   <strong className="text-sm text-[#381306]">9848418582</strong>
-                  <span className="text-[11px] text-[#6e4e37] block">Dr. Mani Bhushan (8-Time Awardee)</span>
+                  <span className="text-[11px] text-[#6e4e37] block">Dr. Mani Bhushan</span>
                 </div>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 mt-6">
               <a href="#nominate-form" className="btn-utsav-primary">
                 <Icon icon="tabler:trophy" className="text-xl" />
-                <span>{lang === 'te' ? 'అవార్డు నామినేషన్ పంపండి' : 'Nominate for Award'}</span>
+                <span>{lang === 'te' ? 'అవార్డు నామినేషన్ (₹4,999/-)' : 'Nominate for Award (₹4,999/-)'}</span>
+              </a>
+
+              <a href="#nominate-form" className="btn-utsav-secondary" style={{ background: '#fdf2db', borderColor: '#caa051' }}>
+                <Icon icon="tabler:ticket" className="text-xl text-[#b87c0a]" />
+                <span>{lang === 'te' ? 'వి.ఐ.పి పాస్ బుకింగ్ (₹999/- మాత్రమే)' : 'VIP Entry Pass (₹999/- Only)'}</span>
               </a>
 
               <a href="#stall-booking" className="btn-utsav-secondary">
@@ -296,7 +353,7 @@ export default function ThanksVisakhaDivineUtsavPage() {
               </a>
 
               <a
-                href="https://wa.me/919848418582?text=Hello%20TV2RISM%20AI,%20I%20am%20interested%20in%20Thanks%20Visakha%20Divine%20Utsav%202027%20and%20National%20Seva%20Samman%20Award."
+                href="https://wa.me/919848418582?text=Hello%20TV2RISM%20AI,%20I%20am%20interested%20in%20Thanks%20Visakha%20Divine%20Utsav%202027,%20National%20Seva%20Samman%20Award%20(Rs.4999)%20and%20VIP%20Pass%20(Rs.999)."
                 target="_blank"
                 rel="noreferrer"
                 className="btn-utsav-whatsapp"
@@ -378,12 +435,16 @@ export default function ThanksVisakhaDivineUtsavPage() {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap gap-4">
-                <div className="bg-[#f5e4cb] px-4 py-2.5 rounded-lg border border-[#dfbe8e]">
+              <div className="mt-6 flex flex-wrap gap-3">
+                <div className="bg-[#faecd7] px-4 py-2.5 rounded-xl border-2 border-[#caa051] shadow-sm">
+                  <span className="block text-xs uppercase font-extrabold text-[#7e3f05]">Nomination Fee / నమోదు రుసుము</span>
+                  <span className="text-base font-black text-[#802502]">₹4,999/- Only</span>
+                </div>
+                <div className="bg-[#f5e4cb] px-4 py-2.5 rounded-xl border border-[#dfbe8e]">
                   <span className="block text-xs uppercase font-bold text-[#7e3f05]">Eligibility / అర్హులు</span>
                   <span className="text-sm font-semibold text-[#3a1804]">Social Workers, Artists, Youth, Innovators</span>
                 </div>
-                <div className="bg-[#f5e4cb] px-4 py-2.5 rounded-lg border border-[#dfbe8e]">
+                <div className="bg-[#f5e4cb] px-4 py-2.5 rounded-xl border border-[#dfbe8e]">
                   <span className="block text-xs uppercase font-bold text-[#7e3f05]">Organizer / నిర్వాహకులు</span>
                   <span className="text-sm font-semibold text-[#3a1804]">Dr. Mani Bhushan (TV2RISM AI)</span>
                 </div>
@@ -843,10 +904,10 @@ export default function ThanksVisakhaDivineUtsavPage() {
                       onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-[#d6b788] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#caa051]"
                     >
-                      <option value="award_nomination">National Seva Samman Award 2027 Nomination</option>
+                      <option value="award_nomination">National Seva Samman Award 2027 Nomination (₹4,999/-)</option>
+                      <option value="vvip_pass">VIP Entry Pass (₹999/- Only)</option>
                       <option value="stall_booking">Grand Local Brands Festival Stall (₹4,999/-)</option>
                       <option value="event_sponsor">Event Associate Sponsor (₹1,00,000/-)</option>
-                      <option value="vvip_pass">VVIP Entry Pass Request</option>
                     </select>
                   </div>
 
@@ -925,7 +986,7 @@ export default function ThanksVisakhaDivineUtsavPage() {
         }
 
         .utsav-container {
-          max-width: 1240px;
+          max-width: 1400px;
           margin: 0 auto;
           padding: 0 20px;
         }
@@ -936,9 +997,17 @@ export default function ThanksVisakhaDivineUtsavPage() {
         }
 
         .utsav-hero-section {
-          background: radial-gradient(circle at 50% 20%, #fcf4e8 0%, #f6e6cf 60%, #ebd3b4 100%);
+          position: relative;
+          background: linear-gradient(180deg, rgba(255, 248, 238, 0.35) 0%, rgba(253, 242, 225, 0.30) 50%, rgba(245, 228, 200, 0.55) 100%),
+                      url('/images/backgrounds/bg-gala-awards-fireworks.jpg') center/cover no-repeat;
+          background-size: cover;
+          background-position: center;
           padding: 48px 0 64px 0;
           border-bottom: 2px solid #caa051;
+        }
+
+        .utsav-main-title {
+          text-shadow: 2px 4px 14px rgba(60, 20, 2, 0.40), 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 25px rgba(254, 215, 119, 0.45);
         }
 
         .utsav-badge-ribbon {

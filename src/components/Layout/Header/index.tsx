@@ -51,10 +51,11 @@ const Header: React.FC = () => {
   const navItems = [
     { label: 'Home', href: '/' },
     { label: 'Divine Utsav 2027', href: '/thanks-visakha-divine-utsav-2027' },
-    { label: 'AI & Software', href: '/#services' },
-    { label: 'Film & Media', href: '/#capabilities' },
-    { label: 'Digital Marketing', href: '/services/digital-marketing' },
+    { label: 'Explore India', href: '/#explore-india' },
+    { label: 'Tourism Videos', href: '/#tourism-videos' },
     { label: 'TV2RISM OTT', href: '/ott' },
+    { label: 'AI Labs', href: '/#services' },
+    { label: 'Archives', href: '/#archives' },
     { label: 'About Us', href: '/#about' },
     { label: 'Contact', href: '/contact' },
   ]
@@ -98,16 +99,23 @@ const Header: React.FC = () => {
         <div className="navbar-container">
           
           {/* Brand Logo & Title */}
-          <Link href="/" className="navbar-brand-logo">
+          <Link href="/" className="navbar-brand-logo" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+            <Image
+              src="/images/logo/tv2rism-ai-golden-crest-logo.png"
+              alt="TV2RISM AI Crest"
+              width={40}
+              height={40}
+              style={{ height: '36px', width: 'auto', borderRadius: '6px' }}
+              priority
+            />
             <Image
               src="/images/logo/logo.png"
               alt="TV2RISM Logo"
-              width={140}
-              height={44}
-              style={{ height: '38px', width: 'auto' }}
+              width={130}
+              height={40}
+              style={{ height: '32px', width: 'auto' }}
               priority
             />
-
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -119,6 +127,13 @@ const Header: React.FC = () => {
                   <Link 
                     href={item.href} 
                     className={`nav-link ${isActive ? 'active-tab' : ''}`}
+                    style={{
+                      color: isActive ? '#fed777' : '#ffffff',
+                      backgroundColor: isActive ? 'rgba(254, 215, 119, 0.16)' : 'transparent',
+                      border: isActive ? '1.5px solid #fed777' : '1.5px solid transparent',
+                      fontWeight: isActive ? 700 : 600,
+                      boxShadow: isActive ? '0 0 12px rgba(254, 215, 119, 0.35)' : 'none',
+                    }}
                     onClick={() => {
                       if (item.href.includes('#')) {
                         setCurrentHash(item.href.substring(item.href.indexOf('#')))
@@ -172,6 +187,12 @@ const Header: React.FC = () => {
                 <Link
                   href={item.href}
                   className={`drawer-link ${isActive ? 'active-tab' : ''}`}
+                  style={{
+                    color: isActive ? '#fed777' : '#ffffff',
+                    backgroundColor: isActive ? 'rgba(254, 215, 119, 0.16)' : 'transparent',
+                    border: isActive ? '1px solid #fed777' : '1px solid transparent',
+                    fontWeight: isActive ? 700 : 500,
+                  }}
                   onClick={() => {
                     setMenuOpen(false)
                     if (item.href.includes('#')) {

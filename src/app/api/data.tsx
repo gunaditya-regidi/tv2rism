@@ -447,6 +447,17 @@ export interface WebSeriesItem {
 
 export const webSeries: WebSeriesItem[] = [
   {
+    id: 0,
+    title: 'DIGITAL VIDEOS, TV2RISM, VTTF - Official Showcase',
+    description: 'The definitive showcase of TV2RISM AI & Digital Videos: Your single stop for branding, tourism promotion, cinematic drone filmmaking, and regional cultural storytelling.',
+    genre: ['Tourism', 'Originals', 'Branding', 'Cinematography'],
+    year: '2024-2027',
+    featured: true,
+    episodes: [
+      { title: 'Official Digital Videos Showcase', videoId: 'Dqzejzxim9I' }
+    ]
+  },
+  {
     id: 1,
     title: 'AI Powered Songs',
     description: 'Cutting-edge AI-generated devotional and cultural songs powered by Digital Videos AI Labs. A groundbreaking fusion of artificial intelligence and the timeless richness of Telugu tradition.',

@@ -29,14 +29,14 @@ export default function ScrollToTop() {
   }, []);
 
   return (
-    <div className="fixed bottom-8 right-8 z-999">
+    <div className="fixed bottom-28 right-6 z-40">
       {isVisible && (
         <div
           onClick={scrollToTop}
           aria-label="scroll to top"
-          className="back-to-top flex h-10 w-10 cursor-pointer items-center justify-center rounded-md bg-[#102C46] text-white shadow-md transition duration-300 ease-in-out hover:bg-dark"
+          className="back-to-top flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#381306] border border-[#fed777] text-[#fed777] shadow-lg transition duration-300 ease-in-out hover:bg-[#802502] hover:scale-110"
         >
-          <span className="mt-[6px] h-3 w-3 rotate-45 border-l border-t border-white"></span>
+          <span className="mt-[4px] h-3 w-3 rotate-45 border-l-2 border-t-2 border-[#fed777]"></span>
         </div>
       )}
     </div>
