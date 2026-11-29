@@ -58,30 +58,46 @@ const Header: React.FC = () => {
           position: sticky;
           top: 0;
           z-index: 1000;
-          box-shadow: 0 4px 20px rgba(50, 20, 5, 0.16);
-          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           transition: all 0.3s ease;
         }
 
-        /* 1. Top Bar (Champagne Sand Strip) */
+        /* 1. Top Bar (Warm Champagne Sand Strip) */
         .header-topbar {
-          background: linear-gradient(180deg, #fce9cd 0%, #fae2be 100%);
-          height: 28px;
-          min-height: 28px;
+          background: linear-gradient(180deg, #fdf1de 0%, #fae2be 100%);
+          height: 34px;
+          min-height: 34px;
           display: flex;
           align-items: center;
-          justify-content: center;
-          text-align: center;
-          padding: 0 16px;
+          padding: 0 24px;
           border-bottom: 1px solid #ebd1aa;
+        }
+
+        .topbar-container {
+          max-width: 1320px;
+          margin: 0 auto;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .topbar-info-item {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.76rem;
+          font-weight: 600;
+          color: #4a2107;
+          letter-spacing: 0.25px;
         }
 
         .topbar-center-heading {
           font-size: 0.76rem;
-          font-weight: 600;
-          color: #4a2107;
-          letter-spacing: 0.45px;
-          white-space: nowrap;
+          font-weight: 700;
+          color: #381502;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
           display: flex;
           align-items: center;
           gap: 8px;
@@ -92,19 +108,20 @@ const Header: React.FC = () => {
           font-size: 0.6rem;
         }
 
-        /* 2. Main Navigation Bar (Rich Terracotta Mahogany #682902) */
+        /* 2. Main Navigation Bar (Rich Deep Mahogany Teak) */
         .header-navbar {
-          background: #682902;
-          background: linear-gradient(90deg, 
-            #fae2be 0%, 
-            #f5d5ac 6%, 
-            #caa051 11%, 
-            #8f4e15 14%, 
-            #682902 17%, 
-            #682902 100%
-          );
-          padding: 10px 0;
-          transition: padding 0.3s ease;
+          background: linear-gradient(180deg, #4b1a01 0%, #3a1300 100%);
+          border-bottom: 2px solid #caa051;
+          box-shadow: 0 4px 20px rgba(40, 14, 2, 0.28);
+          padding: 12px 0;
+          transition: all 0.25s ease;
+        }
+
+        .site-header.sticky-scrolled .header-navbar {
+          padding: 8px 0;
+          background: rgba(56, 19, 1, 0.96);
+          backdrop-filter: blur(12px);
+          box-shadow: 0 6px 24px rgba(30, 10, 1, 0.4);
         }
 
         .navbar-container {
@@ -114,7 +131,7 @@ const Header: React.FC = () => {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 20px;
+          gap: 24px;
         }
 
         /* Brand Logo */
@@ -123,6 +140,7 @@ const Header: React.FC = () => {
           align-items: center;
           gap: 12px;
           text-decoration: none;
+          flex-shrink: 0;
         }
 
         .brand-text-wrap {
@@ -131,20 +149,24 @@ const Header: React.FC = () => {
         }
 
         .brand-name {
-          font-family: 'Cinzel', 'Marcellus', serif;
-          font-size: 1.35rem;
+          font-family: var(--font-cinzel), 'Cinzel', serif;
+          font-size: 1.45rem;
           font-weight: 700;
-          color: #381306;
+          color: #fed777;
           letter-spacing: 2px;
           line-height: 1;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
         }
 
         .brand-sub {
-          font-size: 0.65rem;
-          font-weight: 700;
-          color: #682902;
-          letter-spacing: 1.5px;
+          font-family: var(--font-body), sans-serif;
+          font-size: 0.68rem;
+          font-weight: 600;
+          color: #faefe1;
+          letter-spacing: 1.8px;
           text-transform: uppercase;
+          opacity: 0.85;
+          margin-top: 3px;
         }
 
         /* Main Menu */
@@ -165,26 +187,27 @@ const Header: React.FC = () => {
         .nav-link {
           color: #faefe1;
           text-decoration: none;
-          font-size: 0.90rem;
+          font-size: 0.92rem;
           font-weight: 600;
-          padding: 7px 14px;
+          padding: 8px 16px;
           border-radius: 50px;
-          transition: all 0.22s ease-in-out;
+          transition: all 0.2s ease-in-out;
           white-space: nowrap;
+          letter-spacing: 0.2px;
         }
 
         .nav-link:hover {
           color: #fed777;
-          background: rgba(125, 53, 5, 0.45);
+          background: rgba(254, 215, 119, 0.12);
         }
 
         /* Active Gold Pill Tab */
         .nav-item.active .nav-link,
         .nav-link.active-tab {
           background-color: #f9ce63 !important;
-          color: #431b02 !important;
+          color: #3b1400 !important;
           font-weight: 700 !important;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+          box-shadow: 0 3px 12px rgba(249, 206, 99, 0.35);
         }
 
         /* Action Buttons */
@@ -192,31 +215,32 @@ const Header: React.FC = () => {
           display: flex;
           align-items: center;
           gap: 12px;
+          flex-shrink: 0;
         }
 
         .btn-header-cta {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: linear-gradient(180deg, #b05c04 0%, #823800 100%);
+          background: linear-gradient(180deg, #c77809 0%, #904201 100%);
           color: #ffffff;
-          font-size: 0.88rem;
+          font-size: 0.90rem;
           font-weight: 700;
-          padding: 8px 22px;
+          padding: 9px 24px;
           border-radius: 50px;
-          border: 1.5px solid #d59a22;
-          box-shadow: 0 4px 14px rgba(125, 53, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          border: 1.5px solid #fed777;
+          box-shadow: 0 4px 14px rgba(144, 66, 1, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
           cursor: pointer;
           text-decoration: none;
-          transition: all 0.25s ease-in-out;
+          transition: all 0.22s ease-in-out;
           white-space: nowrap;
         }
 
         .btn-header-cta:hover {
-          background: linear-gradient(180deg, #c36806 0%, #944101 100%);
+          background: linear-gradient(180deg, #db850c 0%, #a44d03 100%);
           transform: translateY(-1px);
-          box-shadow: 0 6px 18px rgba(125, 53, 0, 0.45);
-          color: #fff9f0;
+          box-shadow: 0 6px 18px rgba(144, 66, 1, 0.5);
+          color: #ffffff;
         }
 
         /* Mobile Hamburger */
@@ -314,6 +338,15 @@ const Header: React.FC = () => {
           font-weight: 700;
         }
 
+        @media (max-width: 900px) {
+          .topbar-info-item {
+            display: none;
+          }
+          .topbar-container {
+            justify-content: center;
+          }
+        }
+
         @media (max-width: 1080px) {
           .nav-menu, .header-actions {
             display: none;
@@ -326,13 +359,23 @@ const Header: React.FC = () => {
 
       {/* 1. Top Bar */}
       <div className="header-topbar">
-        <span className="topbar-center-heading">
-          <span>Digital Videos AI Labs</span>
-          <span className="topbar-bullet">•</span>
-          <span>TV2RISM Group</span>
-          <span className="topbar-bullet">•</span>
-          <span>25+ Years of Media, Film &amp; AI Technology Excellence</span>
-        </span>
+        <div className="topbar-container">
+          <div className="topbar-info-item">
+            <Icon icon="tabler:map-pin" className="w-3.5 h-3.5 text-[#8f4e15]" />
+            <span>Hyderabad &amp; Global Hubs</span>
+          </div>
+          <span className="topbar-center-heading">
+            <span>Digital Videos AI Labs</span>
+            <span className="topbar-bullet">•</span>
+            <span>TV2RISM Group</span>
+            <span className="topbar-bullet">•</span>
+            <span>25+ Years of Excellence</span>
+          </span>
+          <div className="topbar-info-item">
+            <Icon icon="tabler:mail" className="w-3.5 h-3.5 text-[#8f4e15]" />
+            <span>contact@tv2rism.com</span>
+          </div>
+        </div>
       </div>
 
       {/* 2. Main Navbar */}

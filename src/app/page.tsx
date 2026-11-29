@@ -106,17 +106,20 @@ export default function Home() {
         /* ==========================================================================
            1. HERO BANNER SECTION (Exact Tapasya Heritage Grand Aesthetic)
            ========================================================================== */
+        /* ==========================================================================
+           1. HERO BANNER SECTION (Exact Tapasya Heritage Grand Aesthetic)
+           ========================================================================== */
         .hero-section {
           position: relative;
           width: 100%;
           min-height: 520px;
-          background: linear-gradient(180deg, #fae4c1 0%, #fdf5e8 45%, #f7eedf 100%);
+          background: linear-gradient(180deg, #fae4c1 0%, #fdf5e8 50%, #f7eedf 100%);
           display: flex;
           flex-direction: column;
           justify-content: center;
           align-items: center;
-          padding-top: 65px;
-          padding-bottom: 75px;
+          padding-top: 75px;
+          padding-bottom: 70px;
           overflow: visible;
         }
 
@@ -126,8 +129,8 @@ export default function Home() {
           top: 0;
           left: 0;
           right: 0;
-          height: 85%;
-          background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.35) 60%, transparent 100%);
+          height: 100%;
+          background: radial-gradient(ellipse 75% 65% at 50% 32%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.4) 60%, transparent 100%);
           pointer-events: none;
           z-index: 1;
         }
@@ -136,46 +139,43 @@ export default function Home() {
           position: relative;
           z-index: 2;
           text-align: center;
-          max-width: 820px;
-          padding: 0 20px;
+          max-width: 1040px;
+          padding: 0 24px;
           margin: 0 auto;
         }
 
         .hero-line-discover {
-          font-family: 'Playfair Display', Georgia, serif;
+          font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
           font-style: italic;
-          font-size: 1.95rem;
+          font-size: clamp(2.3rem, 4.2vw, 3.4rem);
           font-weight: 600;
-          color: #381306;
-          letter-spacing: 0.2px;
+          color: #2b0f02;
+          letter-spacing: 0.3px;
           line-height: 1.2;
-          margin-bottom: 2px;
+          margin-bottom: 6px;
           display: block;
-          text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
         }
 
         .hero-title-main {
-          font-family: 'Playfair Display', Georgia, serif;
+          font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
           font-style: italic;
           font-weight: 700;
-          font-size: 2.75rem;
-          color: #381306;
-          line-height: 1.15;
-          letter-spacing: 0.3px;
-          text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
-          margin: 0;
+          font-size: clamp(3.4rem, 6.8vw, 5.2rem);
+          color: #200700;
+          line-height: 1.1;
+          letter-spacing: -0.5px;
+          margin: 6px 0;
         }
 
         .hero-title-sub {
-          font-family: 'Playfair Display', Georgia, serif;
+          font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
           font-style: italic;
           font-weight: 600;
-          font-size: 2.25rem;
-          color: #381306;
-          line-height: 1.2;
+          font-size: clamp(2.5rem, 4.8vw, 3.8rem);
+          color: #331203;
+          line-height: 1.15;
           letter-spacing: 0.2px;
-          margin-top: 2px;
-          text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+          margin-top: 4px;
         }
 
         /* Lotus Flourish Divider */
@@ -183,143 +183,98 @@ export default function Home() {
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 12px;
-          margin: 12px auto 14px auto;
-          max-width: 240px;
+          gap: 14px;
+          margin: 18px auto 20px auto;
+          max-width: 280px;
         }
 
         .flourish-line {
           flex: 1;
           height: 1.5px;
-          background: linear-gradient(90deg, rgba(143, 78, 21, 0) 0%, #a25b1d 50%, #8f4e15 100%);
+          background: linear-gradient(90deg, rgba(143, 78, 21, 0) 0%, #caa051 60%, #8f4e15 100%);
         }
 
         .flourish-line.right {
-          background: linear-gradient(90deg, #8f4e15 0%, #a25b1d 50%, rgba(143, 78, 21, 0) 100%);
+          background: linear-gradient(90deg, #8f4e15 0%, #caa051 40%, rgba(143, 78, 21, 0) 100%);
         }
 
         .flourish-lotus-svg {
-          width: 28px;
-          height: 20px;
+          width: 32px;
+          height: 22px;
           fill: #8f4e15;
           flex-shrink: 0;
         }
 
         /* Subtitle Feature Bullets */
         .hero-features {
-          font-size: 0.95rem;
+          font-size: 1.08rem;
           font-weight: 600;
-          color: #2b1206;
-          letter-spacing: 0.3px;
-          margin-bottom: 22px;
+          color: #2b1103;
+          letter-spacing: 0.4px;
+          margin-bottom: 26px;
           display: flex;
           align-items: center;
           justify-content: center;
           flex-wrap: wrap;
-          gap: 8px 14px;
-          text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+          gap: 10px 18px;
         }
 
         .hero-bullet {
-          color: #8f4e15;
-          font-size: 0.8rem;
+          color: #c77b10;
+          font-size: 0.85rem;
         }
 
         /* Gold Gradient CTA Button */
         .hero-btn-experience {
           display: inline-flex;
           align-items: center;
-          gap: 9px;
-          background: linear-gradient(180deg, #b05c04 0%, #823800 100%);
+          gap: 10px;
+          background: linear-gradient(180deg, #b86205 0%, #893d01 100%);
           color: #ffffff;
-          font-size: 0.95rem;
+          font-size: 1.02rem;
           font-weight: 700;
-          padding: 11px 28px;
+          padding: 13px 34px;
           border-radius: 50px;
-          border: 1.5px solid #d59a22;
-          box-shadow: 0 4px 15px rgba(125, 53, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          border: 1.5px solid #fed777;
+          box-shadow: 0 4px 16px rgba(125, 53, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
           cursor: pointer;
           transition: all 0.25s ease-in-out;
           text-decoration: none;
         }
 
         .hero-btn-experience:hover {
-          background: linear-gradient(180deg, #c36806 0%, #944101 100%);
+          background: linear-gradient(180deg, #cb7107 0%, #9c4602 100%);
           transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(125, 53, 0, 0.45);
-          color: #fff9f0;
+          box-shadow: 0 8px 22px rgba(125, 53, 0, 0.48);
+          color: #ffffff;
         }
 
         /* ==========================================================================
-           2. MEDIA MARQUEE SECTION (Directly under Hero)
+           2. QUICK SERVICE SELECTOR / INQUIRER (Sitting ABOVE Marquee)
            ========================================================================== */
-        .media-marquee-wrap {
-          width: 100%;
-          background: #582101;
-          background: linear-gradient(90deg, #501d01 0%, #682902 50%, #501d01 100%);
-          border-top: 1.5px solid #caa051;
-          border-bottom: 1.5px solid #caa051;
-          padding: 12px 0;
-          overflow: hidden;
+        .booking-card-wrapper {
           position: relative;
-          z-index: 5;
-        }
-
-        .marquee-inner {
+          z-index: 20;
+          width: 100%;
+          padding: 0 24px;
+          margin-top: -38px;
+          margin-bottom: 28px;
           display: flex;
-          align-items: center;
-          gap: 36px;
-        }
-
-        .marquee-item {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          color: #faefe1;
-          font-size: 0.85rem;
-          font-weight: 700;
-          letter-spacing: 1.5px;
-          text-transform: uppercase;
-          white-space: nowrap;
-          padding: 4px 16px;
-          background: rgba(255, 255, 255, 0.06);
-          border-radius: 50px;
-          border: 1px solid rgba(240, 197, 109, 0.25);
-        }
-
-        .marquee-icon {
-          color: #fed777;
-          font-size: 1.1rem;
-        }
-
-        .marquee-dot {
-          color: #caa051;
-          font-size: 0.65rem;
-        }
-
-        /* ==========================================================================
-           3. FLOATING QUICK SERVICE SELECTOR (50/50 Card)
-           ========================================================================== */
-        .floating-booking-wrapper {
-          position: relative;
-          z-index: 25;
-          width: 100%;
-          margin-top: -34px;
-          margin-bottom: -34px;
+          justify-content: center;
         }
 
         .booking-bar-card {
           background: #fdfaf3;
           border: 1.5px solid #ebd8be;
           border-radius: 50px;
-          box-shadow: 0 14px 35px rgba(60, 24, 5, 0.16);
+          box-shadow: 0 16px 40px rgba(60, 24, 5, 0.15);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 8px 12px 8px 26px;
-          gap: 12px;
+          padding: 10px 14px 10px 28px;
+          gap: 16px;
           max-width: 1180px;
-          margin: 0 auto;
+          width: 100%;
         }
 
         .booking-field-group {
@@ -335,18 +290,19 @@ export default function Home() {
           align-items: center;
           gap: 12px;
           cursor: pointer;
-          padding: 6px 12px;
-          border-radius: 12px;
-          transition: background-color 0.2s;
+          padding: 8px 16px;
+          border-radius: 14px;
+          transition: all 0.2s ease;
+          flex: 1;
         }
 
-        .booking-field:hover {
-          background-color: rgba(202, 160, 81, 0.12);
+        .booking-field:hover, .booking-field.active-field {
+          background-color: rgba(202, 160, 81, 0.16);
         }
 
         .booking-field-icon {
-          font-size: 1.35rem;
-          color: #682902;
+          font-size: 1.45rem;
+          color: #7b3203;
           flex-shrink: 0;
         }
 
@@ -356,7 +312,7 @@ export default function Home() {
         }
 
         .booking-field-label {
-          font-size: 0.90rem;
+          font-size: 0.92rem;
           font-weight: 700;
           color: #381501;
           line-height: 1.2;
@@ -380,11 +336,11 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          background: linear-gradient(180deg, #6c2b03 0%, #521e01 100%);
+          background: linear-gradient(180deg, #6c2b03 0%, #4e1c01 100%);
           color: #ffffff;
           font-weight: 700;
-          font-size: 0.94rem;
-          padding: 13px 28px;
+          font-size: 0.95rem;
+          padding: 13px 30px;
           border-radius: 50px;
           border: 1px solid #945322;
           box-shadow: 0 4px 14px rgba(70, 25, 4, 0.3);
@@ -395,10 +351,56 @@ export default function Home() {
         }
 
         .btn-search-resorts:hover {
-          background: linear-gradient(180deg, #7e3305 0%, #602301 100%);
-          box-shadow: 0 6px 18px rgba(70, 25, 4, 0.4);
+          background: linear-gradient(180deg, #813404 0%, #5d2201 100%);
+          box-shadow: 0 6px 18px rgba(70, 25, 4, 0.45);
           transform: translateY(-1px);
           color: #ffeed3;
+        }
+
+        /* ==========================================================================
+           3. MEDIA MARQUEE SECTION (Directly under Booking Card)
+           ========================================================================== */
+        .media-marquee-wrap {
+          width: 100%;
+          background: linear-gradient(90deg, #481901 0%, #5a2202 50%, #481901 100%);
+          border-top: 1.5px solid #caa051;
+          border-bottom: 1.5px solid #caa051;
+          padding: 13px 0;
+          overflow: hidden;
+          position: relative;
+          z-index: 5;
+        }
+
+        .marquee-inner {
+          display: flex;
+          align-items: center;
+          gap: 36px;
+        }
+
+        .marquee-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          color: #faefe1;
+          font-size: 0.85rem;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          white-space: nowrap;
+          padding: 5px 18px;
+          background: rgba(255, 255, 255, 0.08);
+          border-radius: 50px;
+          border: 1px solid rgba(240, 197, 109, 0.3);
+        }
+
+        .marquee-icon {
+          color: #fed777;
+          font-size: 1.15rem;
+        }
+
+        .marquee-dot {
+          color: #caa051;
+          font-size: 0.65rem;
         }
 
         /* ==========================================================================
@@ -1131,22 +1133,51 @@ export default function Home() {
           }
         }
 
-        @media (max-width: 768px) {
-          .hero-title-main { font-size: 2.1rem; }
-          .hero-title-sub { font-size: 1.7rem; }
-          .hero-line-discover { font-size: 1.5rem; }
-          .about-grid { flex-direction: column; }
-          .resorts-cards-row, .circuits-cards-grid { grid-template-columns: 1fr; }
+        @media (max-width: 1024px) {
           .booking-bar-card {
             flex-direction: column;
-            border-radius: 24px;
-            padding: 16px;
+            border-radius: 28px;
+            padding: 20px;
           }
-          .booking-field-group { flex-direction: column; width: 100%; }
-          .booking-divider { display: none; }
+          .booking-field-group {
+            flex-direction: column;
+            width: 100%;
+            gap: 10px;
+          }
+          .booking-field {
+            width: 100%;
+            padding: 10px 16px;
+          }
+          .booking-divider {
+            display: none;
+          }
+          .btn-search-resorts {
+            width: 100%;
+            justify-content: center;
+          }
+          .booking-card-wrapper {
+            margin-top: -24px;
+            margin-bottom: 24px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-title-main { font-size: 2.6rem; }
+          .hero-title-sub { font-size: 2.1rem; }
+          .hero-line-discover { font-size: 1.8rem; }
+          .about-grid { flex-direction: column; }
+          .resorts-cards-row, .circuits-cards-grid { grid-template-columns: 1fr; }
           .membership-perks-row { flex-wrap: wrap; justify-content: center; gap: 16px; }
           .perk-divider { display: none; }
           .founder-card { grid-template-columns: 1fr; text-align: center; padding: 24px; }
+        }
+
+        @media (max-width: 480px) {
+          .hero-title-main { font-size: 2.1rem; }
+          .hero-title-sub { font-size: 1.7rem; }
+          .hero-line-discover { font-size: 1.45rem; }
+          .hero-section { padding-top: 55px; padding-bottom: 45px; }
+          .booking-card-wrapper { margin-top: -16px; padding: 0 16px; }
         }
       `}</style>
 
@@ -1188,24 +1219,9 @@ export default function Home() {
       </section>
 
       {/* ==========================================================================
-         2. MEDIA MARQUEE SECTION (Directly under Hero)
+         2. QUICK SERVICE SELECTOR (Positioned directly ABOVE Media Marquee)
          ========================================================================== */}
-      <div className="media-marquee-wrap">
-        <div className="animate-marquee marquee-inner">
-          {mediaPartners.concat(mediaPartners).map((partner, index) => (
-            <div key={index} className="marquee-item">
-              <Icon icon={partner.icon} className="marquee-icon" />
-              <span>{partner.name}</span>
-              <span className="marquee-dot">◆</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ==========================================================================
-         3. FLOATING QUICK SERVICE SELECTOR (50/50 Card)
-         ========================================================================== */}
-      <div className="floating-booking-wrapper">
+      <div className="booking-card-wrapper">
         <div className="booking-bar-card">
           <div className="booking-field-group">
             
@@ -1259,6 +1275,21 @@ export default function Home() {
             <Icon icon="tabler:send" />
             <span>Quick Inquire</span>
           </Link>
+        </div>
+      </div>
+
+      {/* ==========================================================================
+         3. MEDIA MARQUEE SECTION (Directly under Booking Card)
+         ========================================================================== */}
+      <div className="media-marquee-wrap">
+        <div className="animate-marquee marquee-inner">
+          {mediaPartners.concat(mediaPartners).map((partner, index) => (
+            <div key={index} className="marquee-item">
+              <Icon icon={partner.icon} className="marquee-icon" />
+              <span>{partner.name}</span>
+              <span className="marquee-dot">◆</span>
+            </div>
+          ))}
         </div>
       </div>
 
