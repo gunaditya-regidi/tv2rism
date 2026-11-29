@@ -9,7 +9,15 @@ const Header: React.FC = () => {
   const pathname = usePathname()
   const [sticky, setSticky] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [currentHash, setCurrentHash] = useState('')
   const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const updateHash = () => setCurrentHash(window.location.hash)
+    updateHash()
+    window.addEventListener('hashchange', updateHash)
+    return () => window.removeEventListener('hashchange', updateHash)
+  }, [])
 
   const handleScroll = () => {
     setSticky(window.scrollY >= 30)
@@ -49,6 +57,17 @@ const Header: React.FC = () => {
     { label: 'About Us', href: '/#about' },
     { label: 'Contact', href: '/contact' },
   ]
+
+  const isItemActive = (href: string) => {
+    if (href.includes('#')) {
+      const hash = href.substring(href.indexOf('#'))
+      return pathname === '/' && currentHash === hash
+    }
+    if (href === '/') {
+      return pathname === '/' && (!currentHash || currentHash === '#')
+    }
+    return pathname?.startsWith(href)
+  }
 
   return (
     <header className={`site-header ${sticky ? 'sticky-scrolled' : ''}`}>
@@ -185,29 +204,32 @@ const Header: React.FC = () => {
         }
 
         .nav-link {
-          color: #faefe1;
+          color: #ffffff !important;
           text-decoration: none;
-          font-size: 0.92rem;
+          font-size: 0.94rem;
           font-weight: 600;
           padding: 8px 16px;
           border-radius: 50px;
-          transition: all 0.2s ease-in-out;
+          border: 1.5px solid transparent;
+          transition: all 0.22s ease-in-out;
           white-space: nowrap;
-          letter-spacing: 0.2px;
+          letter-spacing: 0.25px;
+          display: inline-block;
         }
 
         .nav-link:hover {
-          color: #fed777;
+          color: #fed777 !important;
           background: rgba(254, 215, 119, 0.12);
         }
 
-        /* Active Gold Pill Tab */
+        /* Active / Selected Tab: Text in Yellowish Gold */
         .nav-item.active .nav-link,
         .nav-link.active-tab {
-          background-color: #f9ce63 !important;
-          color: #3b1400 !important;
+          color: #fcd561 !important;
+          background-color: rgba(252, 213, 97, 0.16) !important;
+          border: 1.5px solid #fcd561 !important;
           font-weight: 700 !important;
-          box-shadow: 0 3px 12px rgba(249, 206, 99, 0.35);
+          box-shadow: 0 0 14px rgba(252, 213, 97, 0.32);
         }
 
         /* Action Buttons */
@@ -322,19 +344,21 @@ const Header: React.FC = () => {
         }
 
         .drawer-link {
-          color: #faefe1;
+          color: #ffffff !important;
           font-size: 0.98rem;
           font-weight: 600;
           text-decoration: none;
           padding: 10px 16px;
           border-radius: 8px;
+          border: 1px solid transparent;
           transition: all 0.2s;
           display: block;
         }
 
         .drawer-link:hover, .drawer-link.active-tab {
-          background: #f9ce63;
-          color: #431b02;
+          background: rgba(252, 213, 97, 0.16) !important;
+          color: #fcd561 !important;
+          border: 1px solid #fcd561 !important;
           font-weight: 700;
         }
 
@@ -398,10 +422,20 @@ const Header: React.FC = () => {
           {/* Desktop Navigation Links */}
           <ul className="nav-menu">
             {navItems.map((item, idx) => {
-              const isActive = (pathname === '/' && item.href === '/') || (item.href !== '/' && pathname?.startsWith(item.href))
+              const isActive = isItemActive(item.href)
               return (
                 <li key={idx} className={`nav-item ${isActive ? 'active' : ''}`}>
-                  <Link href={item.href} className={`nav-link ${isActive ? 'active-tab' : ''}`}>
+                  <Link 
+                    href={item.href} 
+                    className={`nav-link ${isActive ? 'active-tab' : ''}`}
+                    onClick={() => {
+                      if (item.href.includes('#')) {
+                        setCurrentHash(item.href.substring(item.href.indexOf('#')))
+                      } else {
+                        setCurrentHash('')
+                      }
+                    }}
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -441,13 +475,20 @@ const Header: React.FC = () => {
         </div>
         <ul className="drawer-menu">
           {navItems.map((item, idx) => {
-            const isActive = (pathname === '/' && item.href === '/') || (item.href !== '/' && pathname?.startsWith(item.href))
+            const isActive = isItemActive(item.href)
             return (
               <li key={idx}>
                 <Link
                   href={item.href}
                   className={`drawer-link ${isActive ? 'active-tab' : ''}`}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setMenuOpen(false)
+                    if (item.href.includes('#')) {
+                      setCurrentHash(item.href.substring(item.href.indexOf('#')))
+                    } else {
+                      setCurrentHash('')
+                    }
+                  }}
                 >
                   {item.label}
                 </Link>
