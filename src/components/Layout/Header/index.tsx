@@ -50,6 +50,7 @@ const Header: React.FC = () => {
 
   const navItems = [
     { label: 'Home', href: '/' },
+    { label: 'Divine Utsav 2027', href: '/thanks-visakha-divine-utsav-2027' },
     { label: 'AI & Software', href: '/#services' },
     { label: 'Film & Media', href: '/#capabilities' },
     { label: 'Digital Marketing', href: '/services/digital-marketing' },

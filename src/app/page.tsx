@@ -1710,6 +1710,38 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ==========================================================================
+         FLOATING ACTION BUTTON: THANKS VISAKHA DIVINE UTSAV 2027
+         ========================================================================== */}
+      <aside aria-label="Thanks Visakha Divine Utsav 2027 Announcement">
+        <Link 
+          href="/thanks-visakha-divine-utsav-2027"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-3.5 px-4 py-3 rounded-full bg-gradient-to-r from-[#7a2c03] via-[#b34805] to-[#7a2c03] text-white border-2 border-[#fed777] shadow-[0_8px_30px_rgba(122,44,3,0.55)] hover:scale-105 active:scale-95 transition-all duration-300 group"
+          title="Thanks Visakha Divine Utsav 2027 - National Seva Samman Award"
+        >
+          <div className="w-10 h-10 rounded-full bg-[#fed777] text-[#421701] flex items-center justify-center flex-shrink-0 shadow-inner group-hover:rotate-12 transition-transform">
+            <Icon icon="tabler:trophy" className="w-6 h-6" />
+          </div>
+
+          <div className="flex flex-col text-left pr-2">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-[#fed777] flex items-center gap-1">
+              <span>★ 8th Anniversary</span>
+              <span className="opacity-70">• 1 Jan 2027</span>
+            </span>
+            <span className="text-xs sm:text-sm font-serif font-extrabold text-white leading-tight">
+              Thanks Visakha Divine Utsav 2027
+            </span>
+            <span className="text-[10px] text-[#faefe1] opacity-90 hidden sm:inline">
+              National Seva Samman Award &amp; Local Brands Festival
+            </span>
+          </div>
+
+          <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 group-hover:bg-white/25 transition-colors">
+            <Icon icon="tabler:arrow-right" className="w-4 h-4 text-[#fed777]" />
+          </div>
+        </Link>
+      </aside>
+
     </div>
   )
 }
