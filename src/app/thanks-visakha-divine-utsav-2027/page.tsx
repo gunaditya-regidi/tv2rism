@@ -18,22 +18,34 @@ export default function ThanksVisakhaDivineUtsavPage() {
 
   const galleryImages = [
     {
+      src: '/images/divine-utsav/satti-ramakrishna-reddy-launch-banner.jpg',
+      titleEn: 'Brochure Grand Inauguration by Sri Satti Rama Krishna Reddy & Dr. Mani Bhushan',
+      titleTe: 'శ్రీ సత్తి రామకృష్ణ రెడ్డి & డా. మణి భూషణ్ చేతుల మీదుగా బ్రోచర్ ఆవిష్కరణ',
+      category: 'launch'
+    },
+    {
+      src: '/images/divine-utsav/satti-ramakrishna-reddy-launch-photo.jpg',
+      titleEn: 'Brochure Inauguration Ceremony with Sri Satti Rama Krishna Reddy',
+      titleTe: 'శ్రీ సత్తి రామకృష్ణ రెడ్డి (మాజీ ఛైర్మన్, వేర్‌హౌస్ కార్పొరేషన్) సమక్షంలో వేడుక',
+      category: 'launch'
+    },
+    {
       src: '/images/divine-utsav/awards-stage-banner.jpg',
       titleEn: 'National Seva Samman Award 2027 - Official Stage Banner',
       titleTe: 'నేషనల్ సేవా సమ్మాన్ అవార్డ్స్ 2027 - అధికారిక స్టేజ్ బ్యానర్',
       category: 'awards'
     },
     {
-      src: '/images/divine-utsav/brochure-anniversary-milestones.jpg',
-      titleEn: '8th Anniversary Celebrations & 2019-2027 Milestones',
-      titleTe: '8వ వార్షికోత్సవ వేడుకలు & 2019-2027 ప్రస్థానం బ్రోచర్',
-      category: 'brochure'
-    },
-    {
       src: '/images/divine-utsav/dr-srujana-devi-miss-universe-india.jpg',
       titleEn: 'Dr. Srujana Devi (Miss Universe India Winner) with Dr. Mani Bhushan',
       titleTe: 'మిస్ యూనివర్స్ ఇండియా విజేత డా. సృజన దేవి & డా. మణి భూషణ్ ఆహ్వానం',
       category: 'guests'
+    },
+    {
+      src: '/images/divine-utsav/brochure-anniversary-milestones.jpg',
+      titleEn: '8th Anniversary Celebrations & 2019-2027 Milestones Brochure',
+      titleTe: '8వ వార్షికోత్సవ వేడుకలు & 2019-2027 ప్రస్థానం బ్రోచర్',
+      category: 'brochure'
     },
     {
       src: '/images/divine-utsav/local-brands-festival-banner.jpg',
@@ -57,12 +69,6 @@ export default function ThanksVisakhaDivineUtsavPage() {
       src: '/images/divine-utsav/admin-office-brochure-launch-photo.jpg',
       titleEn: 'Brochure Launch Ceremony at TV2RISM AI Admin Office, MVP Colony',
       titleTe: 'టీవీ2రిజం అడ్మిన్ ఆఫీస్, MVP కాలనీలో బ్రోచర్ ఆవిష్కరణ వేడుక',
-      category: 'launch'
-    },
-    {
-      src: '/images/divine-utsav/ttd-maha-lakshmi-deepapooja-launch.jpg',
-      titleEn: 'Brochure Launch at TTD Maha Lakshmi Deepapooja, VUDA Park',
-      titleTe: 'వుడా పార్క్ టీటీడీ మహాలక్ష్మి దీపపూజ వేదికపై బ్రోచర్ ఆవిష్కరణ',
       category: 'launch'
     },
     {
@@ -94,12 +100,6 @@ export default function ThanksVisakhaDivineUtsavPage() {
       titleEn: 'Be a Proud Event Sponsor (Associate Sponsor ₹1,00,000/-)',
       titleTe: 'ఈవెంట్ స్పాన్సర్‌షిప్ వివరాలు (అసోసియేట్ స్పాన్సర్ ₹1,00,000/-)',
       category: 'sponsor'
-    },
-    {
-      src: '/images/divine-utsav/aptdc-official-venue-letter.jpg',
-      titleEn: 'Official APTDC Venue Partnership Letter at Hotel Haritha, MVP Colony',
-      titleTe: 'ఏపీటీడీసీ హోటల్ హరిత వేదిక అధికారిక వినతిపత్రం',
-      category: 'press'
     }
   ]
 
@@ -252,17 +252,57 @@ export default function ThanksVisakhaDivineUtsavPage() {
             </div>
           </div>
 
-          {/* Big Featured Video / Stage Banner */}
-          <div className="mt-12 rounded-2xl overflow-hidden border-2 border-[#caa051] shadow-2xl bg-black">
-            <video
-              controls
-              playsInline
-              poster="/images/divine-utsav/awards-stage-banner.jpg"
-              className="w-full max-h-[580px] object-cover"
-            >
-              <source src="/images/divine-utsav/divine-utsav-video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+          {/* Stage Banner & Vertical Reel Showcase */}
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
+            {/* Left: Official Stage Banner Image */}
+            <div className="lg:col-span-7">
+              <div
+                className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#caa051] cursor-pointer group bg-[#3b1500]"
+                onClick={() => setSelectedImage('/images/divine-utsav/awards-stage-banner.jpg')}
+              >
+                <Image
+                  src="/images/divine-utsav/awards-stage-banner.jpg"
+                  alt="National Seva Samman Award 2027 Official Stage Banner"
+                  width={1100}
+                  height={600}
+                  className="w-full h-auto transition-transform duration-300 group-hover:scale-105"
+                  priority
+                />
+                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="bg-[#fed777] text-[#381306] font-bold px-4 py-2 rounded-full text-sm flex items-center gap-2 shadow-lg">
+                    <Icon icon="tabler:zoom-in" />
+                    Enlarge Stage Banner
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Vertical Video Player (9:16 Reel Format) */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="w-full max-w-[320px] rounded-3xl overflow-hidden border-4 border-[#caa051] shadow-2xl bg-black relative">
+                <div className="bg-gradient-to-r from-[#7a2c03] to-[#461701] text-[#fed777] text-xs font-bold py-2.5 px-4 flex items-center justify-between border-b border-[#caa051]/40">
+                  <span className="flex items-center gap-1.5">
+                    <Icon icon="tabler:device-mobile" className="text-base text-[#fed777]" />
+                    <span>Official Video Reel (9:16)</span>
+                  </span>
+                  <span className="text-[10px] bg-[#caa051]/25 text-[#fed777] px-2 py-0.5 rounded-full border border-[#caa051]/40">HD</span>
+                </div>
+                <div className="relative aspect-[9/16] w-full bg-black flex items-center justify-center">
+                  <video
+                    controls
+                    playsInline
+                    className="w-full h-full object-cover"
+                  >
+                    <source src="/images/divine-utsav/divine-utsav-video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+              <span className="text-xs text-[#7e4719] mt-2 font-medium flex items-center gap-1">
+                <Icon icon="tabler:sparkles" className="text-[#caa051]" />
+                <span>Watch Official Celebration Reel • వీడియో చూడండి</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -508,10 +548,10 @@ export default function ThanksVisakhaDivineUtsavPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Guest 1: Dr. Mani Bhushan */}
             <div className="utsav-guest-card">
-              <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
+              <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
                 <Image
                   src="/images/divine-utsav/dr-srujana-devi-miss-universe-india.jpg"
                   alt="Dr. Mani Bhushan"
@@ -524,13 +564,13 @@ export default function ThanksVisakhaDivineUtsavPage() {
                 Founder &amp; Director – TV2RISM AI
               </span>
               <p className="text-xs text-[#5c371d] leading-relaxed">
-                Visionary, Film Director, 8 Times AP State Tourism Awardee, and passionate ambassador dedicated to global tourism and cultural empowerment.
+                Visionary, Film Director, 8 Times AP State Tourism Awardee, and passionate promoter dedicated to world-class tourism innovation and culture.
               </p>
             </div>
 
             {/* Guest 2: Dr. Srujana Devi */}
             <div className="utsav-guest-card">
-              <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
+              <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
                 <Image
                   src="/images/divine-utsav/dr-srujana-devi-miss-universe-india.jpg"
                   alt="Dr. Srujana Devi"
@@ -547,9 +587,28 @@ export default function ThanksVisakhaDivineUtsavPage() {
               </p>
             </div>
 
-            {/* Guest 3: Stephanie Renee dos Santos */}
+            {/* Guest 3: Sri Satti Rama Krishna Reddy */}
             <div className="utsav-guest-card">
-              <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
+              <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
+                <Image
+                  src="/images/divine-utsav/satti-ramakrishna-reddy-launch-photo.jpg"
+                  alt="Sri Satti Rama Krishna Reddy"
+                  fill
+                  className="object-cover object-left"
+                />
+              </div>
+              <h3 className="text-lg font-serif font-bold text-[#381306]">Sri Satti Rama Krishna Reddy</h3>
+              <span className="text-xs font-semibold text-[#8f4e15] uppercase tracking-wider block mb-2">
+                Ex-Chairman, AP Warehouse Corporation
+              </span>
+              <p className="text-xs text-[#5c371d] leading-relaxed">
+                Chief Patron who presided over the grand brochure inauguration, extending full blessing and leadership support to the divine festival.
+              </p>
+            </div>
+
+            {/* Guest 4: Stephanie Renee dos Santos */}
+            <div className="utsav-guest-card">
+              <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#caa051] mx-auto mb-4 relative shadow-md">
                 <Image
                   src="/images/divine-utsav/stephanie-launch-invitation.jpg"
                   alt="Stephanie Renee dos Santos"
@@ -570,18 +629,18 @@ export default function ThanksVisakhaDivineUtsavPage() {
           {/* Additional Dignitaries Ribbon */}
           <div className="mt-8 bg-[#fdfaf3] p-5 rounded-2xl border border-[#eed4b6] shadow-sm flex flex-wrap items-center justify-around gap-4 text-center">
             <div>
-              <strong className="text-sm text-[#381306] block font-serif">Sri Satti Ramakrishna Reddy</strong>
-              <span className="text-xs text-[#7e4719]">Former Chairman, AP Warehouse Corporation</span>
+              <strong className="text-sm text-[#381306] block font-serif">District Tourism &amp; APTDC Officials</strong>
+              <span className="text-xs text-[#7e4719]">Government Tourism Leadership &amp; Patronage</span>
             </div>
             <div className="h-8 w-px bg-[#eed4b6] hidden md:block"></div>
             <div>
-              <strong className="text-sm text-[#381306] block font-serif">AP Tourism &amp; APTDC Officials</strong>
-              <span className="text-xs text-[#7e4719]">Divisional Tourism &amp; Government Dignitaries</span>
+              <strong className="text-sm text-[#381306] block font-serif">Visakhapatnam District Authorities</strong>
+              <span className="text-xs text-[#7e4719]">Administrative &amp; Community Support</span>
             </div>
             <div className="h-8 w-px bg-[#eed4b6] hidden md:block"></div>
             <div>
-              <strong className="text-sm text-[#381306] block font-serif">Dr. Hema Rao &amp; Veeru Mama</strong>
-              <span className="text-xs text-[#7e4719]">TTD Maha Lakshmi Deepapooja, VUDA Park</span>
+              <strong className="text-sm text-[#381306] block font-serif">Cultural &amp; Media Leaders</strong>
+              <span className="text-xs text-[#7e4719]">Film Directors, Editors, Artists &amp; Well-wishers</span>
             </div>
           </div>
         </div>
