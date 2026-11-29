@@ -116,16 +116,56 @@
   }
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Marcellus&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Tapasya Heritage Color Palette */
+  --topbar-bg: #fae4c1;
+  --topbar-border: #ebd1aa;
+  --topbar-text: #411f0a;
+  --navbar-bg: #682902;
+  --navbar-bg-dark: #582101;
+  --navbar-border-gold: #cfa358;
+  --nav-link-color: #faefe1;
+  --nav-btn-gold: #f9ce63;
+  --nav-btn-gold-hover: #ffda78;
+  --nav-btn-text: #431b02;
+  --footer-bg: #5a2606;
+  --footer-gold-heading: #fed777;
+  --footer-gold-accent: #caa051;
+  --footer-text-cream: #faefe1;
+  --font-heading: 'Marcellus', 'Cinzel', Georgia, serif;
+  --font-brand: 'Cinzel', 'Marcellus', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
 html, body {
   scroll-behavior: smooth;
-  background: #000000 !important;
-  color: #FFFFFF;
+  background: #f7eedf !important;
+  color: #381306;
+  font-family: var(--font-body);
 }
 
 section {
-  background: transparent !important;
-  color: #FFFFFF;
+  background: transparent;
+  color: inherit;
 }
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 
 /* Solid iOS Dark Mode Widget Card */
 .glass-card {

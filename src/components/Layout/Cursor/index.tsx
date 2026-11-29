@@ -50,10 +50,10 @@ export default function CursorFollower() {
         transform: `translate3d(${position.x - (hovered ? 24 : 12)}px, ${position.y - (hovered ? 24 : 12)}px, 0)`,
         width: hovered ? '48px' : '24px',
         height: hovered ? '48px' : '24px',
-        backgroundColor: hovered ? 'rgba(0, 122, 255, 0.08)' : 'transparent',
-        borderColor: hovered ? 'rgba(0, 122, 255, 0.5)' : 'rgba(0, 122, 255, 0.25)',
+        backgroundColor: hovered ? 'rgba(249, 206, 99, 0.12)' : 'transparent',
+        borderColor: hovered ? 'rgba(202, 160, 81, 0.8)' : 'rgba(143, 78, 21, 0.35)',
       }}
-      className="fixed top-0 left-0 rounded-full border-2 pointer-events-none z-999 transition-all duration-300 ease-out"
+      className="fixed top-0 left-0 rounded-full border-1.5 pointer-events-none z-999 transition-all duration-300 ease-out"
     />
   )
 }

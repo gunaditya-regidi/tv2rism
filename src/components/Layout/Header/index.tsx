@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Icon } from '@iconify/react'
 
@@ -11,7 +12,7 @@ const Header: React.FC = () => {
   const menuRef = useRef<HTMLDivElement>(null)
 
   const handleScroll = () => {
-    setSticky(window.scrollY >= 40)
+    setSticky(window.scrollY >= 30)
   }
 
   useEffect(() => {
@@ -36,187 +37,232 @@ const Header: React.FC = () => {
     }
   }, [menuOpen])
 
-  // Do not render the header on OTT pages
+  // Hide header on OTT standalone view
   if (pathname?.startsWith('/ott')) return null
 
-  const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    setMenuOpen(false)
-    if (pathname === '/') {
-      e.preventDefault()
-      const webglIntro = document.querySelector('.webgl-intro-section')
-      if (webglIntro) {
-        const rect = webglIntro.getBoundingClientRect()
-        const scrollTop = window.scrollY
-        const maxScrollInside = rect.height - window.innerHeight
-        
-        let scrollFraction = 0
-        if (targetId === '#slide-1') scrollFraction = 0.0
-        else if (targetId === '#slide-2') scrollFraction = 0.34
-        else if (targetId === '#slide-3') scrollFraction = 0.62
-        else if (targetId === '#slide-4') scrollFraction = 0.94
-
-        const targetY = scrollTop + rect.top + (maxScrollInside * scrollFraction)
-        window.scrollTo({ top: targetY, behavior: 'smooth' })
-      }
-    }
-  }
+  const navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'AI & Software', href: '/#services' },
+    { label: 'Film & Media', href: '/#capabilities' },
+    { label: 'Digital Marketing', href: '/services/digital-marketing' },
+    { label: 'TV2RISM OTT', href: '/ott' },
+    { label: 'About Us', href: '/#about' },
+    { label: 'Contact', href: '/contact' },
+  ]
 
   return (
-    <header className={`global-header ${sticky ? 'sticky-active' : ''}`}>
+    <header className={`site-header ${sticky ? 'sticky-scrolled' : ''}`}>
       <style jsx global>{`
-        /* Global font setup for Header */
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Marcellus&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
       `}</style>
 
       <style jsx>{`
-        .global-header {
-          position: fixed;
+        .site-header {
+          width: 100%;
+          position: sticky;
           top: 0;
-          left: 0;
-          width: 100%;
-          z-index: 999;
-          transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-                      backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-                      border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                      padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-          padding: 24px 60px;
-          box-sizing: border-box;
-          font-family: 'Outfit', sans-serif;
-          background-color: transparent;
-          border-bottom: 1px solid transparent;
+          z-index: 1000;
+          box-shadow: 0 4px 20px rgba(50, 20, 5, 0.16);
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          transition: all 0.3s ease;
         }
 
-        .global-header.sticky-active {
-          background-color: rgba(0, 0, 0, 0.65);
-          backdrop-filter: blur(16px);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          padding: 16px 60px;
-        }
-
-        .header-container {
+        /* 1. Top Bar (Champagne Sand Strip) */
+        .header-topbar {
+          background: linear-gradient(180deg, #fce9cd 0%, #fae2be 100%);
+          height: 28px;
+          min-height: 28px;
           display: flex;
-          justify-content: space-between;
           align-items: center;
-          width: 100%;
-          max-width: 100%;
-          margin: 0 auto;
+          justify-content: center;
+          text-align: center;
+          padding: 0 16px;
+          border-bottom: 1px solid #ebd1aa;
         }
 
-        .brand-link {
-          text-decoration: none;
-          color: #ffffff;
-        }
-
-        .brand {
-          font-size: 14px;
+        .topbar-center-heading {
+          font-size: 0.76rem;
           font-weight: 600;
-          letter-spacing: 5px;
+          color: #4a2107;
+          letter-spacing: 0.45px;
+          white-space: nowrap;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .topbar-bullet {
+          color: #8f4e15;
+          font-size: 0.6rem;
+        }
+
+        /* 2. Main Navigation Bar (Rich Terracotta Mahogany #682902) */
+        .header-navbar {
+          background: #682902;
+          background: linear-gradient(90deg, 
+            #fae2be 0%, 
+            #f5d5ac 6%, 
+            #caa051 11%, 
+            #8f4e15 14%, 
+            #682902 17%, 
+            #682902 100%
+          );
+          padding: 10px 0;
+          transition: padding 0.3s ease;
+        }
+
+        .navbar-container {
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 24px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+        }
+
+        /* Brand Logo */
+        .navbar-brand-logo {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          text-decoration: none;
+        }
+
+        .brand-text-wrap {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .brand-name {
+          font-family: 'Cinzel', 'Marcellus', serif;
+          font-size: 1.35rem;
+          font-weight: 700;
+          color: #381306;
+          letter-spacing: 2px;
+          line-height: 1;
+        }
+
+        .brand-sub {
+          font-size: 0.65rem;
+          font-weight: 700;
+          color: #682902;
+          letter-spacing: 1.5px;
           text-transform: uppercase;
         }
 
-        .header-nav {
+        /* Main Menu */
+        .nav-menu {
           display: flex;
           align-items: center;
-          gap: 24px;
+          gap: 6px;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .nav-item {
+          display: flex;
+          align-items: center;
         }
 
         .nav-link {
-          color: #ffffff;
+          color: #faefe1;
           text-decoration: none;
-          font-size: 10px;
-          text-transform: uppercase;
-          letter-spacing: 2px;
-          font-weight: 500;
-          transition: opacity 0.3s ease;
-          opacity: 0.8;
+          font-size: 0.90rem;
+          font-weight: 600;
+          padding: 7px 14px;
+          border-radius: 50px;
+          transition: all 0.22s ease-in-out;
+          white-space: nowrap;
         }
 
         .nav-link:hover {
-          opacity: 1;
+          color: #fed777;
+          background: rgba(125, 53, 5, 0.45);
         }
 
-        .nav-dot {
-          width: 3px;
-          height: 3px;
-          background: rgba(255, 255, 255, 0.2);
-          border-radius: 50%;
+        /* Active Gold Pill Tab */
+        .nav-item.active .nav-link,
+        .nav-link.active-tab {
+          background-color: #f9ce63 !important;
+          color: #431b02 !important;
+          font-weight: 700 !important;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
 
+        /* Action Buttons */
         .header-actions {
           display: flex;
           align-items: center;
+          gap: 12px;
         }
 
-        .contact-btn {
+        .btn-header-cta {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 10px 24px;
-          background: #ffffff;
-          color: #000000;
+          background: linear-gradient(180deg, #b05c04 0%, #823800 100%);
+          color: #ffffff;
+          font-size: 0.88rem;
+          font-weight: 700;
+          padding: 8px 22px;
+          border-radius: 50px;
+          border: 1.5px solid #d59a22;
+          box-shadow: 0 4px 14px rgba(125, 53, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          cursor: pointer;
           text-decoration: none;
-          font-size: 10px;
-          text-transform: uppercase;
-          letter-spacing: 1px;
-          font-weight: 600;
-          border-radius: 20px;
-          transition: transform 0.3s, background-color 0.3s;
+          transition: all 0.25s ease-in-out;
+          white-space: nowrap;
         }
 
-        .contact-btn:hover {
-          transform: scale(1.05);
-          background-color: #f0f0f0;
+        .btn-header-cta:hover {
+          background: linear-gradient(180deg, #c36806 0%, #944101 100%);
+          transform: translateY(-1px);
+          box-shadow: 0 6px 18px rgba(125, 53, 0, 0.45);
+          color: #fff9f0;
         }
 
-        .btn-circle {
-          display: inline-block;
-          width: 6px;
-          height: 6px;
-          border: 1px solid #000000;
-          border-radius: 50%;
-          background: transparent;
-        }
-
-        /* Hamburger menu styling */
-        .menu-toggle {
+        /* Mobile Hamburger */
+        .mobile-nav-toggle {
           display: none;
           background: transparent;
           border: none;
-          color: #ffffff;
+          color: #faefe1;
+          font-size: 1.6rem;
           cursor: pointer;
-          padding: 8px;
+          padding: 6px;
         }
 
-        /* Drawer Overlay */
+        /* Mobile Slide Drawer */
         .drawer-overlay {
           position: fixed;
           top: 0;
           left: 0;
           width: 100vw;
           height: 100vh;
-          background: rgba(0, 0, 0, 0.5);
-          z-index: 1000;
+          background: rgba(30, 10, 2, 0.65);
           backdrop-filter: blur(4px);
+          z-index: 1001;
         }
 
-        /* Sliding Drawer */
         .mobile-drawer {
           position: fixed;
           top: 0;
           right: 0;
+          width: 290px;
           height: 100vh;
-          width: 280px;
-          background: rgba(10, 10, 10, 0.95);
-          backdrop-filter: blur(20px);
-          z-index: 1001;
-          box-sizing: border-box;
-          padding: 40px 24px;
+          background: #481c02;
+          background: linear-gradient(180deg, #582101 0%, #381306 100%);
+          border-left: 2px solid #caa051;
+          box-shadow: -8px 0 25px rgba(0, 0, 0, 0.5);
+          z-index: 1002;
+          padding: 28px 22px;
           display: flex;
           flex-direction: column;
-          gap: 40px;
-          border-left: 1px solid rgba(255, 255, 255, 0.08);
+          gap: 28px;
           transform: translateX(100%);
-          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .mobile-drawer.open {
@@ -225,106 +271,165 @@ const Header: React.FC = () => {
 
         .drawer-header {
           display: flex;
-          justify-content: space-between;
           align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(202, 160, 81, 0.3);
+          padding-bottom: 14px;
         }
 
-        .close-btn {
+        .drawer-brand {
+          font-family: 'Cinzel', serif;
+          font-size: 1.25rem;
+          color: #fed777;
+          font-weight: 700;
+          letter-spacing: 1px;
+        }
+
+        .drawer-close-btn {
           background: transparent;
           border: none;
-          color: #ffffff;
+          color: #faefe1;
           cursor: pointer;
-          font-size: 20px;
+          font-size: 1.5rem;
         }
 
-        .drawer-nav {
+        .drawer-menu {
           display: flex;
           flex-direction: column;
-          gap: 24px;
+          gap: 12px;
+          list-style: none;
+          padding: 0;
         }
 
-        .drawer-nav-link {
-          color: #ffffff;
+        .drawer-link {
+          color: #faefe1;
+          font-size: 0.98rem;
+          font-weight: 600;
           text-decoration: none;
-          font-size: 14px;
-          text-transform: uppercase;
-          letter-spacing: 2px;
-          font-weight: 500;
-          transition: opacity 0.3s;
-          opacity: 0.8;
+          padding: 10px 16px;
+          border-radius: 8px;
+          transition: all 0.2s;
+          display: block;
         }
 
-        .drawer-nav-link:hover {
-          opacity: 1;
+        .drawer-link:hover, .drawer-link.active-tab {
+          background: #f9ce63;
+          color: #431b02;
+          font-weight: 700;
         }
 
-        @media (max-width: 991px) {
-          .global-header {
-            padding: 20px 24px;
-          }
-          .global-header.sticky-active {
-            padding: 14px 24px;
-          }
-          .header-nav, .header-actions {
+        @media (max-width: 1080px) {
+          .nav-menu, .header-actions {
             display: none;
           }
-          .menu-toggle {
+          .mobile-nav-toggle {
             display: block;
           }
         }
       `}</style>
 
-      <div className="header-container">
-        <Link href="/" className="brand-link">
-          <div className="brand">TV2RISM</div>
-        </Link>
-
-        {/* Desktop Navigation */}
-        <nav className="header-nav">
-          <Link href="/#slide-1" onClick={(e) => handleNavLinkClick(e, '#slide-1')} className="nav-link">Software</Link>
-          <span className="nav-dot"></span>
-          <Link href="/#slide-2" onClick={(e) => handleNavLinkClick(e, '#slide-2')} className="nav-link">Film</Link>
-          <span className="nav-dot"></span>
-          <Link href="/#slide-3" onClick={(e) => handleNavLinkClick(e, '#slide-3')} className="nav-link">Marketing</Link>
-          <span className="nav-dot"></span>
-          <Link href="/#slide-4" onClick={(e) => handleNavLinkClick(e, '#slide-4')} className="nav-link">OTT</Link>
-        </nav>
-
-        {/* Desktop Action */}
-        <div className="header-actions">
-          <Link href="/contact" className="contact-btn">
-            Contact <span className="btn-circle"></span>
-          </Link>
-        </div>
-
-        {/* Mobile menu toggle */}
-        <button className="menu-toggle" onClick={() => setMenuOpen(true)}>
-          <Icon icon="tabler:menu-2" className="w-6 h-6" />
-        </button>
+      {/* 1. Top Bar */}
+      <div className="header-topbar">
+        <span className="topbar-center-heading">
+          <span>Digital Videos AI Labs</span>
+          <span className="topbar-bullet">•</span>
+          <span>TV2RISM Group</span>
+          <span className="topbar-bullet">•</span>
+          <span>25+ Years of Media, Film &amp; AI Technology Excellence</span>
+        </span>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* 2. Main Navbar */}
+      <nav className="header-navbar">
+        <div className="navbar-container">
+          
+          {/* Brand Logo & Title */}
+          <Link href="/" className="navbar-brand-logo">
+            <Image
+              src="/images/logo/logo.png"
+              alt="TV2RISM Logo"
+              width={140}
+              height={44}
+              style={{ height: '38px', width: 'auto' }}
+              priority
+            />
+            <div className="brand-text-wrap">
+              <span className="brand-name">TV2RISM</span>
+              <span className="brand-sub">AI Labs &amp; Studios</span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <ul className="nav-menu">
+            {navItems.map((item, idx) => {
+              const isActive = (pathname === '/' && item.href === '/') || (item.href !== '/' && pathname?.startsWith(item.href))
+              return (
+                <li key={idx} className={`nav-item ${isActive ? 'active' : ''}`}>
+                  <Link href={item.href} className={`nav-link ${isActive ? 'active-tab' : ''}`}>
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+
+          {/* Action CTA */}
+          <div className="header-actions">
+            <Link href="/contact" className="btn-header-cta">
+              <span>Contact Us</span>
+              <Icon icon="tabler:arrow-right" className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Mobile Nav Toggle */}
+          <button 
+            className="mobile-nav-toggle" 
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open Navigation Menu"
+          >
+            <Icon icon="tabler:menu-2" className="w-7 h-7" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
       {menuOpen && (
         <div className="drawer-overlay" onClick={() => setMenuOpen(false)} />
       )}
       <div ref={menuRef} className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
         <div className="drawer-header">
-          <div className="brand">TV2RISM</div>
-          <button className="close-btn" onClick={() => setMenuOpen(false)}>
+          <span className="drawer-brand">TV2RISM</span>
+          <button className="drawer-close-btn" onClick={() => setMenuOpen(false)}>
             <Icon icon="tabler:x" className="w-6 h-6" />
           </button>
         </div>
-        <nav className="drawer-nav">
-          <Link href="/#slide-1" onClick={(e) => handleNavLinkClick(e, '#slide-1')} className="drawer-nav-link">Software</Link>
-          <Link href="/#slide-2" onClick={(e) => handleNavLinkClick(e, '#slide-2')} className="drawer-nav-link">Film</Link>
-          <Link href="/#slide-3" onClick={(e) => handleNavLinkClick(e, '#slide-3')} className="drawer-nav-link">Marketing</Link>
-          <Link href="/#slide-4" onClick={(e) => handleNavLinkClick(e, '#slide-4')} className="drawer-nav-link">OTT</Link>
-          <div style={{ marginTop: '20px' }}>
-            <Link href="/contact" onClick={() => setMenuOpen(false)} className="contact-btn" style={{ display: 'flex', width: 'fit-content' }}>
-              Contact <span className="btn-circle"></span>
-            </Link>
-          </div>
-        </nav>
+        <ul className="drawer-menu">
+          {navItems.map((item, idx) => {
+            const isActive = (pathname === '/' && item.href === '/') || (item.href !== '/' && pathname?.startsWith(item.href))
+            return (
+              <li key={idx}>
+                <Link
+                  href={item.href}
+                  className={`drawer-link ${isActive ? 'active-tab' : ''}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+        <div style={{ marginTop: 'auto', paddingTop: '20px' }}>
+          <Link
+            href="/contact"
+            className="btn-header-cta"
+            style={{ width: '100%', justifyContent: 'center' }}
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>Get In Touch</span>
+            <Icon icon="tabler:arrow-right" className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </header>
   )

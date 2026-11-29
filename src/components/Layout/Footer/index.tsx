@@ -1,133 +1,408 @@
 'use client'
 import React, { FC } from 'react'
 import Link from 'next/link'
-import { headerData } from '../Header/Navigation/menuData'
-import { contactInfo } from '@/app/api/data'
+import Image from 'next/image'
 import { Icon } from '@iconify/react'
-import Logo from '../Header/Logo'
-
 
 const Footer: FC = () => {
   return (
-    <footer id="footer" className="relative bg-slate-100 border-t border-slate-200 text-slate-700 pt-20 pb-10">
-      
-      {/* Decorative Wave Divider at Top */}
-      <div className="absolute top-0 left-0 right-0 h-4 overflow-hidden pointer-events-none transform -translate-y-[15px]">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-4 text-slate-100 fill-current">
-          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
-        </svg>
-      </div>
+    <footer id="footer" className="heritage-footer">
+      <style jsx>{`
+        .heritage-footer {
+          position: relative;
+          background: #5a2606;
+          background: linear-gradient(180deg, #652b07 0%, #431b02 100%);
+          border-top: 2px solid #caa051;
+          color: #faefe1;
+          padding-top: 60px;
+          overflow: hidden;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+        }
 
-      <div className="container px-4 sm:px-6 mx-auto max-w-7xl relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-10 pb-16">
+        /* Ambient glow for warmth */
+        .heritage-footer::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 20%;
+          width: 60%;
+          height: 100%;
+          background: radial-gradient(ellipse at 50% 0%, rgba(202, 160, 81, 0.12) 0%, transparent 65%);
+          pointer-events: none;
+        }
+
+        .footer-container {
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 24px;
+          position: relative;
+          z-index: 2;
+        }
+
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr 1.3fr;
+          gap: 40px;
+          padding-bottom: 50px;
+        }
+
+        /* Brand Column */
+        .footer-brand-col {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .footer-brand-wrap {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          text-decoration: none;
+        }
+
+        .footer-brand-name {
+          font-family: 'Cinzel', serif;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #fed777;
+          letter-spacing: 2px;
+          line-height: 1.1;
+        }
+
+        .footer-brand-desc {
+          font-size: 0.90rem;
+          line-height: 1.65;
+          color: #e0ceb8;
+          max-width: 380px;
+        }
+
+        .footer-social-row {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+
+        .footer-social-link {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          background: linear-gradient(180deg, #743208 0%, #4f1e03 100%);
+          border: 1px solid #945322;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #f9ce63;
+          transition: all 0.25s ease;
+          text-decoration: none;
+        }
+
+        .footer-social-link:hover {
+          background: #f9ce63;
+          color: #431b02;
+          border-color: #ffd875;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(249, 206, 99, 0.35);
+        }
+
+        /* Column Headings */
+        .footer-col-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #fed777;
+          letter-spacing: 0.5px;
+          margin-bottom: 18px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .footer-col-title::after {
+          content: "";
+          display: inline-block;
+          width: 30px;
+          height: 1.5px;
+          background: linear-gradient(90deg, #caa051 0%, transparent 100%);
+        }
+
+        /* Links List */
+        .footer-links-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 11px;
+        }
+
+        .footer-nav-link {
+          color: #faefe1;
+          font-size: 0.88rem;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          transition: all 0.2s ease;
+        }
+
+        .footer-nav-link:hover {
+          color: #f9ce63;
+          transform: translateX(4px);
+        }
+
+        .footer-link-bullet {
+          color: #caa051;
+          font-size: 0.75rem;
+        }
+
+        /* Contact Items */
+        .footer-contact-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          color: #faefe1;
+          font-size: 0.88rem;
+          margin-bottom: 12px;
+          line-height: 1.5;
+        }
+
+        .footer-contact-icon {
+          color: #f9ce63;
+          font-size: 1.1rem;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
+        .footer-contact-link {
+          color: #faefe1;
+          text-decoration: none;
+          transition: color 0.2s;
+        }
+
+        .footer-contact-link:hover {
+          color: #f9ce63;
+        }
+
+        .map-badge-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          background: linear-gradient(180deg, #aa5800 0%, #7d3500 100%);
+          color: #ffffff;
+          font-size: 0.82rem;
+          font-weight: 700;
+          padding: 6px 16px;
+          border-radius: 50px;
+          border: 1px solid #d59a22;
+          margin-top: 8px;
+          text-decoration: none;
+          box-shadow: 0 3px 10px rgba(125, 53, 0, 0.3);
+          transition: all 0.22s ease;
+        }
+
+        .map-badge-link:hover {
+          background: linear-gradient(180deg, #be6300 0%, #903c00 100%);
+          transform: translateY(-2px);
+          color: #fff9f0;
+        }
+
+        /* Copyright Bar */
+        .footer-bottom-bar {
+          background: #351301;
+          border-top: 1px solid #6b330f;
+          padding: 18px 0;
+        }
+
+        .bottom-bar-container {
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 24px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+          font-size: 0.82rem;
+          color: #d8c2b0;
+        }
+
+        .bottom-bar-highlight {
+          color: #fed777;
+          font-weight: 600;
+        }
+
+        @media (max-width: 1080px) {
+          .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 34px;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+          .bottom-bar-container {
+            flex-direction: column;
+            text-align: center;
+          }
+        }
+      `}</style>
+
+      <div className="footer-container">
+        <div className="footer-grid">
           
           {/* Brand Info & Socials */}
-          <div className="lg:col-span-4 sm:col-span-6 space-y-6">
-            <Logo />
-            <p className="text-sm text-slate-650 leading-relaxed max-w-md font-light">
-              TV2RISM — AI • Media • Technology. Powered by <strong className="text-sky-600 font-bold">Digital Videos AI Labs</strong> with 25+ years of enterprise innovation and media production excellence.
+          <div className="footer-brand-col">
+            <Link href="/" className="footer-brand-wrap">
+              <Image
+                src="/images/logo/logo.png"
+                alt="TV2RISM Logo"
+                width={140}
+                height={44}
+                style={{ height: '40px', width: 'auto' }}
+              />
+              <span className="footer-brand-name">TV2RISM</span>
+            </Link>
+
+            <p className="footer-brand-desc">
+              AI • Media • Technology. Powered by <strong style={{ color: '#fed777' }}>Digital Videos AI Labs</strong> with over 25 years of visual media storytelling, enterprise software engineering, and next-generation agentic intelligence.
             </p>
-            
-            <div className="flex gap-3.5 items-center">
-              <Link href="https://www.facebook.com/tv2rism" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
-                <Icon icon="fa6-brands:facebook-f" width="18" height="18" />
+
+            <div className="footer-social-row">
+              <Link href="https://www.facebook.com/tv2rism" target="_blank" className="footer-social-link" title="Facebook">
+                <Icon icon="fa6-brands:facebook-f" width="16" height="16" />
               </Link>
-              <Link href="https://www.instagram.com/tv2rism" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
-                <Icon icon="fa6-brands:instagram" width="18" height="18" />
+              <Link href="https://www.instagram.com/tv2rism" target="_blank" className="footer-social-link" title="Instagram">
+                <Icon icon="fa6-brands:instagram" width="16" height="16" />
               </Link>
-              <Link href="https://twitter.com/tv2rism" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
-                <Icon icon="fa6-brands:x-twitter" width="18" height="18" />
+              <Link href="https://twitter.com/tv2rism" target="_blank" className="footer-social-link" title="X (Twitter)">
+                <Icon icon="fa6-brands:x-twitter" width="16" height="16" />
               </Link>
-              <Link href="https://www.youtube.com/@tv2rismdigitalvideos" className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-500/50 hover:bg-sky-50/20 transition-all shadow-sm">
-                <Icon icon="fa6-brands:youtube" width="18" height="18" />
+              <Link href="https://www.youtube.com/@tv2rismdigitalvideos" target="_blank" className="footer-social-link" title="YouTube">
+                <Icon icon="fa6-brands:youtube" width="16" height="16" />
               </Link>
             </div>
           </div>
 
           {/* Quick Navigation Links */}
-          <div className="lg:col-span-2 sm:col-span-6 space-y-4">
-            <h4 className="text-slate-900 font-extrabold text-base mb-4">Navigation</h4>
-            <ul className="space-y-3 text-sm">
-              {headerData.map((item, index) => (
-                <li key={index}>
-                  <Link href={item.href} className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
-                    <Icon icon="tabler:chevron-right" className="w-3.5 h-3.5 text-sky-500" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services Portfolio Quick Routing */}
-          <div className="lg:col-span-3 sm:col-span-6 space-y-4">
-            <h4 className="text-slate-900 font-extrabold text-base mb-4">Services</h4>
-            <ul className="space-y-3 text-sm">
+          <div>
+            <h4 className="footer-col-title">Navigation</h4>
+            <ul className="footer-links-list">
               <li>
-                <Link href="/services/ai-solutions" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
-                  <Icon icon="tabler:brain" className="w-3.5 h-3.5 text-sky-500" />
-                  <span>Artificial Intelligence</span>
+                <Link href="/" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Home
                 </Link>
               </li>
               <li>
-                <Link href="/services/software-dev" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
-                  <Icon icon="tabler:code" className="w-3.5 h-3.5 text-sky-500" />
-                  <span>Software Development</span>
+                <Link href="/#about" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> About Us
                 </Link>
               </li>
               <li>
-                <Link href="/services/web-dev" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
-                  <Icon icon="tabler:world-code" className="w-3.5 h-3.5 text-sky-500" />
-                  <span>Website Development</span>
+                <Link href="/#services" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> All Services
                 </Link>
               </li>
               <li>
-                <Link href="/services/media-production" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
-                  <Icon icon="tabler:video" className="w-3.5 h-3.5 text-sky-500" />
-                  <span>Media Production</span>
+                <Link href="/ott" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> TV2RISM OTT
                 </Link>
               </li>
               <li>
-                <Link href="/services/event-tech" className="text-slate-650 hover:text-sky-600 transition-colors flex items-center gap-1.5 font-light">
-                  <Icon icon="tabler:antenna" className="w-3.5 h-3.5 text-sky-500" />
-                  <span>Event Technology</span>
+                <Link href="/contact" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Details & Official Map link */}
-          <div className="lg:col-span-3 sm:col-span-6 space-y-4">
-            <h4 className="text-slate-900 font-extrabold text-base mb-4">Contact Office</h4>
-            <div className="space-y-3">
-              {contactInfo.map((item, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-sky-600 flex-shrink-0">
-                    <Icon icon={item.icon} width="16" height="16" />
-                  </div>
-                  <Link href={item.href} className="text-slate-650 hover:text-sky-600 text-sm transition-colors font-medium">
-                    {item.value}
+          {/* Preserved Core Services */}
+          <div>
+            <h4 className="footer-col-title">Our Services</h4>
+            <ul className="footer-links-list">
+              <li>
+                <Link href="/services/ai-solutions" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Artificial Intelligence
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/film-making" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Film Making
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/digital-marketing" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Digital Marketing
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/software-dev" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Software Development
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/media-production" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Media &amp; Drone Production
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/event-tech" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Event Technology
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Details & Official Map Link */}
+          <div>
+            <h4 className="footer-col-title">Contact Office</h4>
+            
+            <div className="footer-contact-item">
+              <Icon icon="tabler:map-pin" className="footer-contact-icon" />
+              <div>
+                <span>Visakhapatnam, Andhra Pradesh, India</span>
+                <div>
+                  <Link 
+                    href="https://maps.app.goo.gl/N2hBsWpUQV4DybJx7" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="map-badge-link"
+                  >
+                    <Icon icon="tabler:location" className="w-3.5 h-3.5" />
+                    <span>Our Location on Maps</span>
                   </Link>
                 </div>
-              ))}
+              </div>
             </div>
-            
-            <div className="pt-2">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Headquarters</span>
-              <span className="text-xs text-slate-650 leading-relaxed font-light block">
-                Visakhapatnam, Andhra Pradesh, India
-              </span>
+
+            <div className="footer-contact-item">
+              <Icon icon="tabler:phone" className="footer-contact-icon" />
+              <Link href="tel:+919849123456" className="footer-contact-link">
+                +91 98491 23456
+              </Link>
+            </div>
+
+            <div className="footer-contact-item">
+              <Icon icon="tabler:mail" className="footer-contact-icon" />
+              <Link href="mailto:info@tv2rism.com" className="footer-contact-link">
+                info@tv2rism.com
+              </Link>
             </div>
           </div>
 
         </div>
-        
-        {/* Bottom Bar */}
-        <div className="border-t border-slate-200 pt-6 text-center text-xs text-slate-500 flex flex-wrap items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} TV2RISM & Digital Videos AI Labs. All Rights Reserved.</p>
-          <Link target="_blank" href="https://digitalvideosmsme.com/" className="text-slate-500 hover:text-sky-600 transition-colors font-bold">
-            Powered by Digital Videos MSME (20+ Years Credibility)
-          </Link>
+      </div>
+
+      {/* Bottom Teak Bar */}
+      <div className="footer-bottom-bar">
+        <div className="bottom-bar-container">
+          <p>© {new Date().getFullYear()} TV2RISM &amp; Digital Videos AI Labs. All Rights Reserved.</p>
+          <p>
+            Heritage Design &amp; Architecture by <span className="bottom-bar-highlight">Sri Gunaditya Regidi</span>
+          </p>
         </div>
       </div>
     </footer>

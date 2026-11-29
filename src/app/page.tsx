@@ -1,956 +1,1689 @@
 'use client'
-import React, { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
-import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
-
-// Import standard homepage sections to render below the WebGL intro
-import AILabs from '@/components/Home/AILabs'
-import ServicesBento from '@/components/Home/ServicesBento'
-import Founder from '@/components/Home/Founder'
-import OttFlagship from '@/components/Home/OttFlagship'
-import BrandArchitecture from '@/components/Home/BrandArchitecture'
-import Industries from '@/components/Home/Industries'
-import Perks from '@/components/Home/perks'
-import Work from '@/components/Home/work'
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Icon } from '@iconify/react'
+import { servicesData, aiLabStats, industriesData } from '@/app/api/data'
 
 export default function Home() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!mounted) return
-
-    const startWebGL = () => {
-      const ASSET_BASE_URL = "https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6"
-      const canvas = document.querySelector('#webgl') as HTMLCanvasElement
-      if (!canvas) return
-
-      let gltfModel: THREE.Group | undefined
-      let modelPivot: THREE.Group | undefined
-      let mixer: THREE.AnimationMixer | null = null
-      const clock = new THREE.Clock()
-      let currentScroll = 0
-      let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0
-      let cursorX = window.innerWidth / 2, cursorY = window.innerHeight / 2
-      let outerCursorX = window.innerWidth / 2, outerCursorY = window.innerHeight / 2
-
-      const shaderUniforms = {
-        uTime: { value: 0 },
-        uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-        uMouse: { value: new THREE.Vector2(0, 0) },
-        uScroll: { value: 0 }
-      }
-
-      const sparkCount = 450
-      const sparkData: Array<{
-        speedX: number
-        speedY: number
-        speedZ: number
-        swaySpeed: number
-        swayRadius: number
-        phase: number
-      }> = []
-
-      const sizes = { width: window.innerWidth, height: window.innerHeight }
-
-      // Setup Scene, Camera, Renderer
-      const scene = new THREE.Scene()
-      scene.background = new THREE.Color('#000000')
-      scene.fog = new THREE.FogExp2('#000000', 0.01)
-
-      const camera = new THREE.PerspectiveCamera(50, sizes.width / sizes.height, 0.1, 100)
-      camera.position.set(0, 0.2, 3.0)
-      scene.add(camera)
-
-      // Create Background Wave Shader
-      const createBackgroundShader = (cam: THREE.PerspectiveCamera) => {
-        const vertexShader = `
-          varying vec2 vUv;
-          void main() {
-              vUv = uv;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `
-
-        const fragmentShader = `
-          varying vec2 vUv;
-          uniform float uTime;
-          uniform vec2 uResolution;
-          uniform vec2 uMouse;
-          uniform float uScroll;
-
-          float hash(float n) { return fract(sin(n) * 43758.5453123); }
-          float noise(in vec3 x) {
-              vec3 p = floor(x);
-              vec3 f = fract(x);
-              f = f*f*(3.0-2.0*f);
-              float n = p.x + p.y*57.0 + 113.0*p.z;
-              return mix(mix(mix(hash(n+  0.0), hash(n+  1.0), f.x),
-                             mix(hash(n+ 57.0), hash(n+ 58.0), f.x), f.y),
-                         mix(mix(hash(n+113.0), hash(n+114.0), f.x),
-                             mix(hash(n+170.0), hash(n+171.0), f.x), f.y), f.z);
-          }
-
-          void main() {
-              vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / uResolution.y;
-              float aspect = uResolution.x / uResolution.y;
-              float time = uTime * 0.08;
-              float scroll = uScroll;
-              
-              float angle1 = 0.6;
-              float angle2 = -0.7;
-              float angle3 = 1.2;
-              
-              float freq1 = 2.4;
-              float freq2 = 3.2;
-              float freq3 = 4.0;
-              
-              vec2 warpedUv = uv;
-              float scrollDeform = scroll * 5.0;
-              
-              warpedUv.x += sin(uv.y * 2.5 + time * 0.2 + scrollDeform) * 0.35;
-              warpedUv.y += cos(uv.x * 2.5 - time * 0.15 - scrollDeform * 0.8) * 0.35;
-              
-              warpedUv.x += sin(uv.y * 1.2 - time * 0.1 - scrollDeform * 1.5) * 0.25;
-              warpedUv.y += cos(uv.x * 1.2 + time * 0.18 + scrollDeform * 1.2) * 0.25;
-              
-              vec2 scrollDrift = vec2(scroll * 0.04, -scroll * 0.02);
-              vec2 mouseShift = vec2(uMouse.x * aspect * 0.05, uMouse.y * 0.05);
-              warpedUv += scrollDrift + mouseShift;
-              
-              vec2 dir1 = vec2(cos(angle1), sin(angle1));
-              vec2 dir2 = vec2(cos(angle2), sin(angle2));
-              vec2 dir3 = vec2(cos(angle3), sin(angle3));
-              
-              float w1 = sin(dot(warpedUv, dir1) * freq1 + time * 1.0);
-              float w2 = cos(dot(warpedUv, dir2) * freq2 - time * 1.4 + w1 * 0.4);
-              float w3 = sin(dot(warpedUv, dir3) * freq3 + time * 1.8 + w2 * 0.5);
-              
-              float waveField = w1 * 0.50 + w2 * 0.35 + w3 * 0.15;
-              
-              float wideSheen = pow(max(0.0, 1.0 - abs(waveField - 0.1)), 2.5);
-              float crispSpecular = pow(max(0.0, 1.0 - abs(waveField - 0.15)), 8.0);
-              float crest = wideSheen * 0.5 + crispSpecular * 0.9;
-              
-              vec3 c0_shadow = vec3(0.0010, 0.0006, 0.0004);
-              vec3 c0_wave1  = vec3(0.085, 0.040, 0.015);
-              vec3 c0_wave2  = vec3(0.050, 0.022, 0.008);
-              vec3 c0_crest  = vec3(0.45, 0.30, 0.18);
-              
-              vec3 c1_shadow = vec3(0.0004, 0.0006, 0.0012);
-              vec3 c1_wave1  = vec3(0.015, 0.035, 0.065);
-              vec3 c1_wave2  = vec3(0.008, 0.020, 0.045);
-              vec3 c1_crest  = vec3(0.18, 0.35, 0.55);
-              
-              float t = smoothstep(0.0, 1.0, scroll);
-              vec3 colShadow = mix(c0_shadow, c1_shadow, t);
-              vec3 colWave1  = mix(c0_wave1, c1_wave1, t);
-              vec3 colWave2  = mix(c0_wave2, c1_wave2, t);
-              vec3 colCrest  = mix(c0_crest, c1_crest, t);
-              
-              vec3 color = colShadow;
-              color = mix(color, colWave2, smoothstep(-0.6, 0.2, waveField));
-              color = mix(color, colWave1, smoothstep(0.0, 0.8, waveField));
-              
-              color += colCrest * crest * 1.4;
-              
-              float vignette = 1.0 - dot(uv, uv) * 0.12;
-              color *= vignette;
-              
-              gl_FragColor = vec4(color, 1.0);
-          }
-        `
-
-        const material = new THREE.ShaderMaterial({
-          vertexShader: vertexShader,
-          fragmentShader: fragmentShader,
-          uniforms: shaderUniforms,
-          depthWrite: false,
-          depthTest: false
-        })
-
-        const bgGeometry = new THREE.PlaneGeometry(30, 30)
-        const bgMesh = new THREE.Mesh(bgGeometry, material)
-        bgMesh.position.set(0.0, 0.0, -8.0)
-        bgMesh.renderOrder = -10
-        cam.add(bgMesh)
-        return material
-      }
-
-      createBackgroundShader(camera)
-
-      // Setup Renderer
-      const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        antialias: true,
-        alpha: false,
-        powerPreference: "high-performance"
-      })
-      renderer.setSize(sizes.width, sizes.height)
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-
-      renderer.shadowMap.enabled = true
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap
-      renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.toneMappingExposure = 2.2
-
-      // Lighting Setup
-      const ambientLight = new THREE.AmbientLight('#ffffff', 0.1)
-      scene.add(ambientLight)
-
-      const keyLight = new THREE.SpotLight('#ffffff', 18.0)
-      keyLight.position.set(4, 6, 3)
-      keyLight.angle = Math.PI / 4
-      keyLight.penumbra = 0.9
-      keyLight.castShadow = true
-      keyLight.shadow.mapSize.width = 2048
-      keyLight.shadow.mapSize.height = 2048
-      keyLight.shadow.camera.near = 1.0
-      keyLight.shadow.camera.far = 15
-      keyLight.shadow.bias = -0.001
-      scene.add(keyLight)
-
-      const rimLight = new THREE.DirectionalLight('#e3f2ff', 10.0)
-      rimLight.position.set(-5, 3, -4)
-      scene.add(rimLight)
-
-      const fillLight = new THREE.DirectionalLight('#fff3e6', 0.8)
-      fillLight.position.set(-2, -4, 2)
-      scene.add(fillLight)
-
-      // Spark Particles
-      const createSparkTexture = () => {
-        const c = document.createElement('canvas')
-        c.width = 16; c.height = 16
-        const ctx = c.getContext('2d')!
-        const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8)
-        gradient.addColorStop(0, 'rgba(255, 255, 255, 1)')
-        gradient.addColorStop(0.25, 'rgba(255, 255, 255, 0.85)')
-        gradient.addColorStop(0.6, 'rgba(255, 255, 255, 0.3)')
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)')
-        ctx.fillStyle = gradient
-        ctx.fillRect(0, 0, 16, 16)
-        return new THREE.CanvasTexture(c)
-      }
-
-      const createSparks = (s: THREE.Scene) => {
-        const geometry = new THREE.BufferGeometry()
-        const positions = new Float32Array(sparkCount * 3)
-        const colors = new Float32Array(sparkCount * 3)
-
-        for (let i = 0; i < sparkCount; i++) {
-          const x = (Math.random() - 0.5) * 6.5
-          const y = (Math.random() - 0.5) * 5.0 - 0.5
-          const z = (Math.random() - 0.5) * 6.5
-          positions[i * 3] = x
-          positions[i * 3 + 1] = y
-          positions[i * 3 + 2] = z
-
-          if (Math.random() < 0.6) {
-            colors[i * 3] = 1.0
-            colors[i * 3 + 1] = 0.4 + Math.random() * 0.15
-            colors[i * 3 + 2] = 0.05 + Math.random() * 0.1
-          } else {
-            colors[i * 3] = 0.55 + Math.random() * 0.15
-            colors[i * 3 + 1] = 0.82 + Math.random() * 0.12
-            colors[i * 3 + 2] = 1.0
-          }
-
-          sparkData.push({
-            speedX: (Math.random() - 0.5) * 0.4,
-            speedY: 0.15 + Math.random() * 0.3,
-            speedZ: (Math.random() - 0.5) * 0.4,
-            swaySpeed: 0.5 + Math.random() * 1.5,
-            swayRadius: 0.05 + Math.random() * 0.15,
-            phase: Math.random() * Math.PI * 2
-          })
-        }
-
-        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-
-        const material = new THREE.PointsMaterial({
-          size: 0.025,
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.85,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          map: createSparkTexture()
-        })
-
-        const points = new THREE.Points(geometry, material)
-        s.add(points)
-        return points
-      }
-
-      const sparkParticles = createSparks(scene)
-
-      // Load Model
-      const loadModel = () => {
-        const loader = new GLTFLoader()
-        loader.load(
-          ASSET_BASE_URL + '/bronze_horse.glb',
-          (gltf: GLTF) => {
-            gltfModel = gltf.scene
-
-            modelPivot = new THREE.Group()
-            scene.add(modelPivot)
-            modelPivot.add(gltfModel)
-
-            gltfModel.traverse((child) => {
-              if (child instanceof THREE.Mesh) {
-                child.castShadow = true
-                child.receiveShadow = true
-                if (child.material) {
-                  const mat = child.material as THREE.MeshStandardMaterial
-                  mat.roughness = 0.42
-                  mat.metalness = 0.92
-                  mat.flatShading = false
-                  if (mat.map) {
-                    mat.map.anisotropy = 16
-                  }
-                }
-              }
-            })
-
-            if (gltf.animations && gltf.animations.length > 0) {
-              mixer = new THREE.AnimationMixer(gltfModel)
-              gltf.animations.forEach((clip: THREE.AnimationClip) => {
-                mixer!.clipAction(clip).play()
-              })
-            }
-
-            const boxInitial = new THREE.Box3().setFromObject(gltfModel)
-            const sizeInitial = boxInitial.getSize(new THREE.Vector3())
-            const maxDim = Math.max(sizeInitial.x, sizeInitial.y, sizeInitial.z)
-            const targetScale = 3.5 / (maxDim > 0.0001 ? maxDim : 1)
-            gltfModel.scale.setScalar(targetScale)
-
-            gltfModel.updateMatrixWorld(true)
-
-            const boxScaled = new THREE.Box3().setFromObject(gltfModel)
-            const centerScaled = boxScaled.getCenter(new THREE.Vector3())
-
-            gltfModel.position.sub(centerScaled)
-            modelPivot.position.y = -0.4
-          },
-          undefined,
-          (error: unknown) => {
-            console.error('Error loading bronze horse model:', error)
-          }
-        )
-      }
-
-      loadModel()
-
-      // Event Handlers
-      const onWindowResize = () => {
-        sizes.width = window.innerWidth
-        sizes.height = window.innerHeight
-        camera.aspect = sizes.width / sizes.height
-        camera.updateProjectionMatrix()
-        renderer.setSize(sizes.width, sizes.height)
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-        if (shaderUniforms) shaderUniforms.uResolution.value.set(sizes.width, sizes.height)
-      }
-
-      const onMouseMove = (event: MouseEvent) => {
-        cursorX = event.clientX
-        cursorY = event.clientY
-
-        const cursorInner = document.querySelector('.cursor-inner') as HTMLDivElement
-        if (cursorInner) {
-          cursorInner.style.left = `${cursorX}px`
-          cursorInner.style.top = `${cursorY}px`
-        }
-
-        targetMouseX = (event.clientX / window.innerWidth) * 2 - 1
-        targetMouseY = (event.clientY / window.innerHeight) * 2 - 1
-      }
-
-      window.addEventListener('mousemove', onMouseMove)
-      window.addEventListener('resize', onWindowResize)
-
-      // Navigation handler helper
-      const updateGridDots = (scroll: number) => {
-        const dots = document.querySelectorAll('.grid-dot') as NodeListOf<HTMLDivElement>
-        dots.forEach((dot, i) => {
-          const startY = (i * 17) % 80 + 10
-          let speed = 90 + (i * 55) % 180
-          if (i % 2 === 0) speed = -speed
-          let y = startY + scroll * speed
-          y = ((y % 100) + 100) % 100
-          dot.style.top = `${y}%`
-        })
-      }
-
-      const updateSlides = (scroll: number) => {
-        const slide1 = document.getElementById('slide-1')
-        const slide2 = document.getElementById('slide-2')
-        const slide3 = document.getElementById('slide-3')
-        const slide4 = document.getElementById('slide-4')
-
-        for (let i = 1; i <= 4; i++) {
-          const fill = document.getElementById(`dash-fill-${i}`) as HTMLDivElement
-          if (fill) {
-            const start = (i - 1) * 0.25
-            const end = i * 0.25
-            let progress = (scroll - start) / (end - start)
-            progress = Math.max(0, Math.min(1, progress))
-            fill.style.height = `${progress * 100}%`
-          }
-        }
-
-        const isActive = (val: number, start: number, end: number) => val >= start && val <= end
-
-        if (slide1) slide1.classList.toggle('active', isActive(scroll, -0.10, 0.12))
-        if (slide2) {
-          const active2 = isActive(scroll, 0.28, 0.40)
-          slide2.classList.toggle('active', active2)
-          const slide2Img = document.getElementById('slide-2-img')
-          if (slide2Img) slide2Img.classList.toggle('active', active2)
-        }
-        if (slide3) slide3.classList.toggle('active', isActive(scroll, 0.56, 0.68))
-        if (slide4) slide4.classList.toggle('active', isActive(scroll, 0.84, 1.05))
-      }
-
-      // Animation Loop
-      const animate = () => {
-        requestAnimationFrame(animate)
-        const deltaTime = clock.getDelta()
-        if (mixer) mixer.update(deltaTime)
-
-        // Calculate scroll progress STRICTLY within the WebGL intro section container
-        const webglIntro = document.querySelector('.webgl-intro-section')
-        let targetScroll = 0
-        if (webglIntro) {
-          const rect = webglIntro.getBoundingClientRect()
-          const scrollDistance = -rect.top
-          const maxScrollInside = rect.height - window.innerHeight
-          targetScroll = maxScrollInside > 0 ? Math.max(0, Math.min(1, scrollDistance / maxScrollInside)) : 0
-        }
-
-        // Smooth Lerp scroll
-        currentScroll += (targetScroll - currentScroll) * 0.025
-
-        // Smooth Mouse Tilt
-        mouseX += (targetMouseX - mouseX) * 0.05
-        mouseY += (targetMouseY - mouseY) * 0.05
-
-        // Outer Cursor Lerp
-        outerCursorX += (cursorX - outerCursorX) * 0.2
-        outerCursorY += (cursorY - outerCursorY) * 0.2
-        const cursorOuter = document.querySelector('.cursor-outer') as HTMLDivElement
-        if (cursorOuter) {
-          cursorOuter.style.left = `${outerCursorX}px`
-          cursorOuter.style.top = `${outerCursorY}px`
-        }
-
-        // Tilt model
-        if (modelPivot) {
-          modelPivot.rotation.y = mouseX * 0.25
-          modelPivot.rotation.x = mouseY * 0.15
-        }
-
-        // Sparks physics
-        if (sparkParticles) {
-          const positions = sparkParticles.geometry.attributes.position.array as Float32Array
-          const time = clock.getElapsedTime()
-          const scrollVelocity = Math.abs(targetScroll - currentScroll)
-          const speedMultiplier = 1.0 + scrollVelocity * 9.0
-          const turbulence = scrollVelocity * 0.8
-
-          for (let i = 0; i < sparkCount; i++) {
-            const idx = i * 3
-            const data = sparkData[i]
-            positions[idx]     += data.speedX * deltaTime * speedMultiplier
-            positions[idx + 1] += data.speedY * deltaTime * speedMultiplier
-            positions[idx + 2] += data.speedZ * deltaTime * speedMultiplier
-
-            const currentSway = data.swayRadius * (1.0 + turbulence * 4.0)
-            positions[idx]     += Math.sin(time * data.swaySpeed + data.phase) * currentSway * deltaTime
-            positions[idx + 2] += Math.cos(time * data.swaySpeed + data.phase) * currentSway * deltaTime
-
-            if (positions[idx + 1] > 3.0 || Math.abs(positions[idx]) > 3.5 || Math.abs(positions[idx + 2]) > 3.5) {
-              positions[idx + 1] = -2.5
-              positions[idx]     = (Math.random() - 0.5) * 3.0
-              positions[idx + 2] = (Math.random() - 0.5) * 3.0
-            }
-          }
-          sparkParticles.geometry.attributes.position.needsUpdate = true
-        }
-
-        // Camera Orbit 360
-        const phi = currentScroll * Math.PI * 2.0
-        const y = 0.35 + Math.sin(currentScroll * Math.PI) * 0.8
-        const radius = 4.2 - Math.sin(currentScroll * Math.PI) * 0.6
-        const x = radius * Math.sin(phi)
-        const z = radius * Math.cos(phi)
-
-        // Shift framing on first screen to clear text
-        const transitionProgress = Math.min(1.0, currentScroll / 0.28)
-        const easeFactor = (Math.cos(transitionProgress * Math.PI) + 1.0) * 0.5
-        const lookAtXOffset = -0.9 * easeFactor
-        const targetLookAt = new THREE.Vector3(lookAtXOffset, -0.15, 0)
-        const targetPos = new THREE.Vector3(x, y, z)
-        camera.position.lerp(targetPos, 0.025)
-        camera.lookAt(targetLookAt)
-
-        // Uniforms update
-        if (shaderUniforms) {
-          shaderUniforms.uTime.value = clock.getElapsedTime()
-          shaderUniforms.uMouse.value.set(mouseX, -mouseY)
-          shaderUniforms.uScroll.value = currentScroll
-        }
-
-        updateSlides(currentScroll)
-        updateGridDots(currentScroll)
-        renderer.render(scene, camera)
-      }
-
-      onWindowResize()
-      animate()
-
-      // Cleanup
-      return () => {
-        window.removeEventListener('mousemove', onMouseMove)
-        window.removeEventListener('resize', onWindowResize)
-      }
+  const [selectedCategory, setSelectedCategory] = useState('ai-solutions')
+  const [selectedScope, setSelectedScope] = useState('enterprise')
+
+  const mediaPartners = [
+    { name: 'RED DIGITAL CINEMA', icon: 'tabler:camera-movie' },
+    { name: 'DAVINCI RESOLVE', icon: 'tabler:color-filter' },
+    { name: 'SONY CINEMA LINE', icon: 'tabler:video' },
+    { name: 'BLACKMAGIC DESIGN', icon: 'tabler:broadcast' },
+    { name: 'OPENAI AI LABS', icon: 'tabler:cpu' },
+    { name: 'AWS CLOUD', icon: 'tabler:cloud-computing' },
+    { name: 'TV2RISM OTT NETWORK', icon: 'tabler:device-tv' },
+    { name: 'DOLBY ATMOS AUDIO', icon: 'tabler:volume' },
+    { name: 'GOOGLE CLOUD', icon: 'tabler:brand-google' },
+    { name: 'META ADS PARTNER', icon: 'tabler:brand-meta' },
+  ]
+
+  const circuitCapabilities = [
+    {
+      id: 'ai-solutions',
+      title: 'Enterprise AI & Agentic RAG',
+      themeBadge: 'AI Labs Core',
+      themeClass: 'theme-ai',
+      icon: 'tabler:brain',
+      desc: 'Custom LLM fine-tuning, autonomous agentic workflows, and semantic RAG pipelines.',
+      tags: 'Autonomous Agents • RAG Search • Predictive Analytics',
+      href: '/services/ai-solutions',
+      bgImg: '/images/client/client_tech.png'
+    },
+    {
+      id: 'film-making',
+      title: 'Film Making & Cinematic Studio',
+      themeBadge: 'Cinematic Studio',
+      themeClass: 'theme-film',
+      icon: 'tabler:movie',
+      desc: 'End-to-end film production, 4K/8K cinematography, direction, and Dolby sound design.',
+      tags: 'Feature Films • 4K Drone • Post-Production VFX',
+      href: '/services/film-making',
+      bgImg: '/images/client/client_hero.png'
+    },
+    {
+      id: 'digital-marketing',
+      title: 'Performance Digital Marketing',
+      themeBadge: 'Growth Engine',
+      themeClass: 'theme-marketing',
+      icon: 'tabler:speakerphone',
+      desc: 'High-ROI Meta, Google & YouTube ad campaigns, SEO ranking, and audience acquisition.',
+      tags: 'PPC Advertising • Advanced SEO • Lead Generation',
+      href: '/services/digital-marketing',
+      bgImg: '/images/client/client_happy.png'
+    },
+    {
+      id: 'event-tech',
+      title: 'Event Tech & Live Broadcast',
+      themeBadge: 'Broadcast Tech',
+      themeClass: 'theme-broadcast',
+      icon: 'tabler:antenna',
+      desc: 'LED wall stage architectures, multi-cam live broadcast, and national conference AV.',
+      tags: 'LED Displays • Multi-Camera Feeds • Event Crew',
+      href: '/services/event-tech',
+      bgImg: '/images/client/client_ott.png'
     }
+  ]
 
-    startWebGL()
-  }, [mounted])
-
-  useEffect(() => {
-    if (!mounted) return
-
-    // Split title text for per-letter animations
-    const splitTitlesIntoChars = () => {
-      const titles = document.querySelectorAll('.slide-title')
-      titles.forEach(title => {
-        const text = title.innerHTML
-        let newHTML = ''
-        let delayCounter = 0
-        const parts = text.split(/(<br\s*\/?>)/i)
-        parts.forEach(part => {
-          if (part.toLowerCase().startsWith('<br')) {
-            newHTML += part
-          } else {
-            for (let i = 0; i < part.length; i++) {
-              if (part[i] === ' ') {
-                newHTML += ' '
-              } else {
-                newHTML += `<span class="char" style="transition-delay: ${delayCounter * 0.035}s">${part[i]}</span>`
-                delayCounter++
-              }
-            }
-          }
-        })
-        title.innerHTML = newHTML
-      })
-    }
-
-    splitTitlesIntoChars()
-
-    // Smooth navigation clicks
-    const setupNavigation = () => {
-      const navLinks = document.querySelectorAll('.nav-link')
-      const targetScrolls = [0.0, 0.34, 0.62, 0.94]
-      navLinks.forEach((link, index) => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault()
-          const webglIntro = document.querySelector('.webgl-intro-section')
-          if (webglIntro) {
-            const rect = webglIntro.getBoundingClientRect()
-            const scrollTop = window.scrollY
-            const maxScrollInside = rect.height - window.innerHeight
-            const targetY = scrollTop + rect.top + (maxScrollInside * targetScrolls[index])
-            window.scrollTo({ top: targetY, behavior: 'smooth' })
-          }
-        })
-      })
-    }
-
-    setupNavigation()
-  }, [mounted])
+  const enterprisePerks = [
+    { icon: 'tabler:gauge', label: 'Sub-Second Latency', sub: 'High throughput streaming & UI' },
+    { icon: 'tabler:certificate', label: '100% IP Ownership', sub: 'Complete source & asset rights' },
+    { icon: 'tabler:headset', label: 'Dedicated Support', sub: 'Direct engineering & media crew' },
+    { icon: 'tabler:layers-intersect', label: 'End-to-End Delivery', sub: 'From script/spec to launch' },
+    { icon: 'tabler:devices', label: 'Cross-Platform Scale', sub: 'Web, Mobile, TV & Cloud' }
+  ]
 
   return (
-    <div ref={containerRef} className="homepage-wrapper">
+    <div className="tapasya-homepage">
       <style jsx global>{`
-        /* Import custom display fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap');
-      `}</style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Marcellus&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-      {/* Self-contained styling scoped to the homepage components */}
-      <style jsx>{`
-        .homepage-wrapper {
-          width: 100%;
-          background-color: #000000;
+        :root {
+          --topbar-bg: #fae4c1;
+          --navbar-bg: #682902;
+          --footer-bg: #5a2606;
+          --font-heading: 'Marcellus', 'Cinzel', Georgia, serif;
+          --font-brand: 'Cinzel', 'Marcellus', serif;
+          --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         }
 
-        /* WebGL Intro Section: 500vh relative container */
-        .webgl-intro-section {
+        .tapasya-homepage {
+          font-family: var(--font-body);
+          color: #381306;
+          background-color: #f7eedf;
+          overflow-x: hidden;
+        }
+
+        .site-container {
+          max-width: 1300px;
+          margin: 0 auto;
+          padding: 0 24px;
+        }
+      `}</style>
+
+      <style jsx>{`
+        /* ==========================================================================
+           1. HERO BANNER SECTION (Exact Tapasya Heritage Grand Aesthetic)
+           ========================================================================== */
+        .hero-section {
           position: relative;
           width: 100%;
-          height: 500vh;
-          background-color: #000000;
+          min-height: 520px;
+          background: linear-gradient(180deg, #fae4c1 0%, #fdf5e8 45%, #f7eedf 100%);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          padding-top: 65px;
+          padding-bottom: 75px;
           overflow: visible;
         }
 
-        /* Sticky Wrapper: Sticks to top for first 400vh scrollable area */
-        .webgl-sticky-wrapper {
-          position: sticky;
-          top: 0;
-          width: 100%;
-          height: 100vh;
-          overflow: hidden;
-        }
-
-        /* Scoped cursor styling inside the WebGL intro only */
-        .webgl-intro-section {
-          cursor: none !important;
-        }
-        .webgl-intro-section * {
-          cursor: none !important;
-        }
-
-        /* Custom Concentric Cursor */
-        .cursor-inner {
-          position: fixed; top: 0; left: 0;
-          width: 6px; height: 6px;
-          border: 2px solid rgba(255, 255, 255, 1);
-          border-radius: 50%;
-          transform: translate(-50%, -50%);
-          pointer-events: none;
-          z-index: 9999;
-          opacity: 0;
-          transition: opacity 0.3s ease;
-        }
-        .cursor-outer {
-          position: fixed; top: 0; left: 0;
-          width: 40px; height: 40px;
-          border: 1.5px solid rgba(255, 255, 255, 0.7);
-          border-radius: 50%;
-          transform: translate(-50%, -50%);
-          pointer-events: none;
-          z-index: 9998;
-          opacity: 0;
-          transition: width 0.3s, height 0.3s, background 0.3s, opacity 0.3s ease;
-        }
-
-        /* Show custom cursor only when hovering the WebGL section */
-        .webgl-intro-section:hover .cursor-inner,
-        .webgl-intro-section:hover .cursor-outer {
-          opacity: 1;
-        }
-
-        /* Fixed Overlay UI Layer inside sticky box */
-        .cinematic-container {
+        .hero-section::before {
+          content: "";
           position: absolute;
-          top: 0; left: 0;
-          width: 100%; height: 100%;
-          z-index: 10;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 85%;
+          background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.35) 60%, transparent 100%);
           pointer-events: none;
+          z-index: 1;
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          max-width: 820px;
+          padding: 0 20px;
+          margin: 0 auto;
+        }
+
+        .hero-line-discover {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-style: italic;
+          font-size: 1.95rem;
+          font-weight: 600;
+          color: #381306;
+          letter-spacing: 0.2px;
+          line-height: 1.2;
+          margin-bottom: 2px;
+          display: block;
+          text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        .hero-title-main {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-style: italic;
+          font-weight: 700;
+          font-size: 2.75rem;
+          color: #381306;
+          line-height: 1.15;
+          letter-spacing: 0.3px;
+          text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+          margin: 0;
+        }
+
+        .hero-title-sub {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-style: italic;
+          font-weight: 600;
+          font-size: 2.25rem;
+          color: #381306;
+          line-height: 1.2;
+          letter-spacing: 0.2px;
+          margin-top: 2px;
+          text-shadow: 0 1px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Lotus Flourish Divider */
+        .hero-flourish {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin: 12px auto 14px auto;
+          max-width: 240px;
+        }
+
+        .flourish-line {
+          flex: 1;
+          height: 1.5px;
+          background: linear-gradient(90deg, rgba(143, 78, 21, 0) 0%, #a25b1d 50%, #8f4e15 100%);
+        }
+
+        .flourish-line.right {
+          background: linear-gradient(90deg, #8f4e15 0%, #a25b1d 50%, rgba(143, 78, 21, 0) 100%);
+        }
+
+        .flourish-lotus-svg {
+          width: 28px;
+          height: 20px;
+          fill: #8f4e15;
+          flex-shrink: 0;
+        }
+
+        /* Subtitle Feature Bullets */
+        .hero-features {
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: #2b1206;
+          letter-spacing: 0.3px;
+          margin-bottom: 22px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 8px 14px;
+          text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-bullet {
+          color: #8f4e15;
+          font-size: 0.8rem;
+        }
+
+        /* Gold Gradient CTA Button */
+        .hero-btn-experience {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          background: linear-gradient(180deg, #b05c04 0%, #823800 100%);
+          color: #ffffff;
+          font-size: 0.95rem;
+          font-weight: 700;
+          padding: 11px 28px;
+          border-radius: 50px;
+          border: 1.5px solid #d59a22;
+          box-shadow: 0 4px 15px rgba(125, 53, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          cursor: pointer;
+          transition: all 0.25s ease-in-out;
+          text-decoration: none;
+        }
+
+        .hero-btn-experience:hover {
+          background: linear-gradient(180deg, #c36806 0%, #944101 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(125, 53, 0, 0.45);
+          color: #fff9f0;
+        }
+
+        /* ==========================================================================
+           2. MEDIA MARQUEE SECTION (Directly under Hero)
+           ========================================================================== */
+        .media-marquee-wrap {
+          width: 100%;
+          background: #582101;
+          background: linear-gradient(90deg, #501d01 0%, #682902 50%, #501d01 100%);
+          border-top: 1.5px solid #caa051;
+          border-bottom: 1.5px solid #caa051;
+          padding: 12px 0;
+          overflow: hidden;
+          position: relative;
+          z-index: 5;
+        }
+
+        .marquee-inner {
+          display: flex;
+          align-items: center;
+          gap: 36px;
+        }
+
+        .marquee-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          color: #faefe1;
+          font-size: 0.85rem;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          white-space: nowrap;
+          padding: 4px 16px;
+          background: rgba(255, 255, 255, 0.06);
+          border-radius: 50px;
+          border: 1px solid rgba(240, 197, 109, 0.25);
+        }
+
+        .marquee-icon {
+          color: #fed777;
+          font-size: 1.1rem;
+        }
+
+        .marquee-dot {
+          color: #caa051;
+          font-size: 0.65rem;
+        }
+
+        /* ==========================================================================
+           3. FLOATING QUICK SERVICE SELECTOR (50/50 Card)
+           ========================================================================== */
+        .floating-booking-wrapper {
+          position: relative;
+          z-index: 25;
+          width: 100%;
+          margin-top: -34px;
+          margin-bottom: -34px;
+        }
+
+        .booking-bar-card {
+          background: #fdfaf3;
+          border: 1.5px solid #ebd8be;
+          border-radius: 50px;
+          box-shadow: 0 14px 35px rgba(60, 24, 5, 0.16);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 8px 12px 8px 26px;
+          gap: 12px;
+          max-width: 1180px;
+          margin: 0 auto;
+        }
+
+        .booking-field-group {
+          display: flex;
+          align-items: center;
+          flex: 1;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .booking-field {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          cursor: pointer;
+          padding: 6px 12px;
+          border-radius: 12px;
+          transition: background-color 0.2s;
+        }
+
+        .booking-field:hover {
+          background-color: rgba(202, 160, 81, 0.12);
+        }
+
+        .booking-field-icon {
+          font-size: 1.35rem;
+          color: #682902;
+          flex-shrink: 0;
+        }
+
+        .booking-field-texts {
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
-          padding: 0 60px 40px 60px;
-          box-sizing: border-box;
         }
 
-        /* Header block styling */
-        .main-header {
-          display: flex; justify-content: space-between; align-items: center;
-          width: 100%; z-index: 20;
-          pointer-events: auto;
-          padding: 20px 0;
+        .booking-field-label {
+          font-size: 0.90rem;
+          font-weight: 700;
+          color: #381501;
+          line-height: 1.2;
         }
-        .brand-link {
-          text-decoration: none;
+
+        .booking-field-val {
+          font-size: 0.78rem;
+          color: #795d4b;
+          margin-top: 2px;
+          white-space: nowrap;
+        }
+
+        .booking-divider {
+          width: 1px;
+          height: 38px;
+          background-color: #e5cfb3;
+          flex-shrink: 0;
+        }
+
+        .btn-search-resorts {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          background: linear-gradient(180deg, #6c2b03 0%, #521e01 100%);
           color: #ffffff;
-        }
-        .brand { 
-          font-size: 14px; 
-          font-weight: 600; 
-          letter-spacing: 5px; 
-          text-transform: uppercase; 
-        }
-        .header-nav { display: flex; align-items: center; gap: 24px; }
-        .nav-link {
-          color: #ffffff; text-decoration: none;
-          font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
-          font-weight: 500; transition: color 0.3s;
-        }
-        .nav-link:hover { color: #ffffff; opacity: 0.8; }
-        .nav-dot { width: 3px; height: 3px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; }
-        .contact-btn {
-          display: inline-flex; align-items: center; gap: 8px;
-          padding: 10px 24px;
-          background: #ffffff; color: #000000;
+          font-weight: 700;
+          font-size: 0.94rem;
+          padding: 13px 28px;
+          border-radius: 50px;
+          border: 1px solid #945322;
+          box-shadow: 0 4px 14px rgba(70, 25, 4, 0.3);
+          cursor: pointer;
+          white-space: nowrap;
           text-decoration: none;
-          font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
-          border-radius: 20px;
-          transition: transform 0.3s, background 0.3s;
-        }
-        .btn-circle {
-          display: inline-block; width: 6px; height: 6px;
-          border: 1px solid #000000; border-radius: 50%; background: transparent;
-        }
-        .contact-btn:hover { transform: scale(1.05); background: #f0f0f0; }
-
-        /* Slide layout styles */
-        .slide { 
-          position: absolute; 
-          bottom: 12%; 
-          pointer-events: none; 
-          opacity: 0;
-          transition: opacity 0.5s ease;
-        }
-        .slide.active { 
-          opacity: 1;
-          pointer-events: auto; 
+          transition: all 0.22s ease-in-out;
         }
 
-        #slide-1 { left: 0; width: 100%; }
-        #slide-1 .slide-title { margin-left: 60px; }
-        #slide-1 .desc-row { position: relative; display: flex; width: 100%; }
-        #slide-1 .col-1 {
-          margin-left: 60px;
-          width: calc(25vw - 60px);
-          max-width: calc(25vw - 60px);
-        }
-        #slide-1 .col-2 {
-          position: absolute;
-          left: calc(25vw + 40px);
-          width: calc(25vw - 60px);
-          max-width: calc(25vw - 60px);
+        .btn-search-resorts:hover {
+          background: linear-gradient(180deg, #7e3305 0%, #602301 100%);
+          box-shadow: 0 6px 18px rgba(70, 25, 4, 0.4);
+          transform: translateY(-1px);
+          color: #ffeed3;
         }
 
-        #slide-2 { left: 0; width: 100%; }
-        #slide-2-img {
-          position: fixed;
-          top: 90px;
-          left: 60px;
-          width: calc(25vw - 60px);
-          aspect-ratio: 1 / 1;
-          overflow: hidden;
-          z-index: 2;
-          pointer-events: none;
-          clip-path: inset(0 0 100% 0);
-          transition: clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
-          opacity: 0;
-        }
-        #slide-2-img img {
-          width: 100%; height: 100%;
-          object-fit: cover;
-          transform: scale(1.15);
-          transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        #slide-2-img.active { clip-path: inset(0 0 0 0); opacity: 1; }
-        #slide-2-img.active img { transform: scale(1); }
-
-        #slide-2 .slide-title { margin-left: calc(25vw + 40px); }
-        #slide-2 .slide-desc {
-          margin-left: calc(50vw + 20px);
-          width: calc(25vw - 60px);
-          max-width: calc(25vw - 60px);
-        }
-
-        #slide-3 {
-          left: calc(50vw + 20px);
-          width: calc(25vw - 60px);
-          max-width: calc(25vw - 60px);
-        }
-        #slide-3 .slide-title { white-space: nowrap; }
-
-        #slide-4 { left: calc(25% + 40px); max-width: 600px; }
-
-        .slide-title {
-          font-family: 'Italiana', serif;
-          font-size: 116px;
-          line-height: 1.0;
-          font-weight: 400;
-          letter-spacing: 2px;
-          margin-bottom: 20px;
-          color: #fff6ed;
-        }
-        .slide-desc {
-          font-size: 16px; line-height: 1.7; font-weight: 300;
-          color: #d1d5db; letter-spacing: 0.5px;
-          opacity: 0;
-          transform: translateY(30px);
-          transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-                      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-          transition-delay: 0.4s;
-        }
-        .slide.active .slide-desc { opacity: 1; transform: translateY(0); }
-
-        .slide-title :global(.char) {
-          display: inline-block;
-          opacity: 0;
-          transform: translateY(50px);
-          filter: blur(12px);
-          transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-                      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-                      filter 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .slide.active .slide-title :global(.char) { opacity: 1; transform: translateY(0); filter: blur(0); }
-
-        /* Grid lines & story indicators */
-        .story-dashes {
-          position: absolute; top: 50%; left: 50%;
-          transform: translate(-50%, -50%);
-          display: flex; flex-direction: column; gap: 12px;
-          pointer-events: auto;
-        }
-        .story-dash { width: 2px; height: 40px; background: rgba(255, 255, 255, 0.15); border-radius: 2px; }
-        .story-dash-fill { width: 100%; height: 0%; background: #ffffff; border-radius: 2px; transition: height 0.1s ease-out; }
-
-        .grid-horizontal-line {
-          position: absolute; top: 70px; left: 0; right: 0;
-          width: 100%; height: 1px;
-          background: rgba(255, 255, 255, 0.12);
-          z-index: 5; pointer-events: none;
-        }
-        .grid-lines {
-          position: absolute; top: 0; left: 40px; right: 40px;
-          width: calc(100% - 80px); height: 100%;
-          display: flex; justify-content: space-between;
-          z-index: 5; pointer-events: none;
-        }
-        .grid-line {
-          position: relative; width: 1px; height: 100%;
-          background: rgba(255, 255, 255, 0.12);
-        }
-        .grid-line:nth-child(3) { margin-top: 70px; height: calc(100% - 70px); }
-        .grid-dot {
-          position: absolute; left: 50%;
-          transform: translate(-50%, -50%);
-          width: 6px; height: 6px; border-radius: 50%;
-          background: rgba(255, 255, 255, 0.35);
-          box-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
-          transition: top 0.1s ease-out;
-        }
-
-        #webgl {
-          position: absolute;
-          top: 0; left: 0;
-          width: 100%; height: 100%;
-          z-index: 1;
-          outline: none;
-        }
-
-        /* Scoped container for standard homepage sections underneath the WebGL intro */
-        .homepage-content-sections {
+        /* ==========================================================================
+           4. SECTION 2: ABOUT / LEGACY & VISION (2-Column Layout)
+           ========================================================================== */
+        .about-section {
           position: relative;
-          z-index: 20;
-          background-color: #F5F5F5;
-          color: #1C1C1E;
-          min-height: 100vh;
+          background: #f7eedf;
+          padding: 85px 0 65px 0;
+          border-bottom: 1.5px solid #ecd8bd;
+          overflow: hidden;
+        }
+
+        .about-grid {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 40px;
+          position: relative;
+          z-index: 2;
+          width: 100%;
+        }
+
+        .about-intro-col {
+          display: flex;
+          flex-direction: column;
+          max-width: 540px;
+          flex: 1;
+        }
+
+        .about-header-wrap {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-bottom: 6px;
+        }
+
+        .about-lotus-icon {
+          width: 38px;
+          height: 28px;
+          color: #8f4e15;
+          flex-shrink: 0;
+        }
+
+        .about-title {
+          font-family: 'Cinzel', serif;
+          font-size: 2.3rem;
+          font-weight: 700;
+          color: #381306;
+          line-height: 1.15;
+          letter-spacing: 0.5px;
+        }
+
+        .about-subheading {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: #552003;
+          margin-bottom: 14px;
+          letter-spacing: 0.2px;
+        }
+
+        .about-desc {
+          font-size: 0.96rem;
+          line-height: 1.7;
+          color: #4a3222;
+          margin-bottom: 22px;
+        }
+
+        .btn-know-more {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          align-self: flex-start;
+          background: linear-gradient(180deg, #6c2b03 0%, #521e01 100%);
+          color: #ffffff;
+          font-weight: 700;
+          font-size: 0.92rem;
+          padding: 11px 26px;
+          border-radius: 50px;
+          border: 1px solid #945322;
+          box-shadow: 0 4px 12px rgba(70, 25, 4, 0.28);
+          cursor: pointer;
+          transition: all 0.22s ease-in-out;
+          text-decoration: none;
+        }
+
+        .btn-know-more:hover {
+          background: linear-gradient(180deg, #7e3305 0%, #602301 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 18px rgba(70, 25, 4, 0.38);
+          color: #ffeed3;
+        }
+
+        .about-features-col {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          max-width: 440px;
+          flex: 1;
+        }
+
+        .about-feature-item {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          background: rgba(255, 255, 255, 0.75);
+          border: 1px solid rgba(236, 216, 190, 0.9);
+          padding: 12px 20px;
+          border-radius: 50px;
+          box-shadow: 0 3px 10px rgba(70, 30, 5, 0.06);
+          backdrop-filter: blur(4px);
+          transition: all 0.22s ease-in-out;
+        }
+
+        .about-feature-item:hover {
+          transform: translateX(6px);
+          background: rgba(255, 255, 255, 0.95);
+          border-color: #f0c56d;
+          box-shadow: 0 6px 16px rgba(70, 30, 5, 0.12);
+        }
+
+        .about-feature-pill {
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          background: linear-gradient(180deg, #fde2aa 0%, #f6ca79 100%);
+          border: 1.5px solid #ecc06d;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #4a1c02;
+          font-size: 1.3rem;
+          flex-shrink: 0;
+          box-shadow: 0 3px 8px rgba(120, 60, 10, 0.16);
+        }
+
+        .about-feature-text {
+          font-size: 0.98rem;
+          font-weight: 700;
+          color: #381306;
+          letter-spacing: 0.2px;
+          line-height: 1.3;
+        }
+
+        /* ==========================================================================
+           5. SECTION 3: CORE CAPABILITIES (Deep Teak Background)
+           ========================================================================== */
+        .resorts-section {
+          position: relative;
+          background: #501e02;
+          background: linear-gradient(180deg, rgba(65, 26, 4, 0.97) 0%, rgba(45, 17, 2, 0.98) 100%);
+          padding: 60px 0 65px 0;
+          border-top: 1.5px solid #6b330f;
+          border-bottom: 2px solid #5a2505;
+          overflow: hidden;
+        }
+
+        .resorts-section::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 15%;
+          width: 70%;
+          height: 100%;
+          background: radial-gradient(ellipse at 50% 30%, rgba(202, 160, 81, 0.12) 0%, transparent 70%);
+          pointer-events: none;
+        }
+
+        .resorts-grid-layout {
+          display: grid;
+          grid-template-columns: 320px 1fr;
+          gap: 40px;
+          align-items: center;
+          position: relative;
+          z-index: 2;
+        }
+
+        .resorts-intro-col {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .resorts-title-wrap {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 4px;
+        }
+
+        .resorts-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-style: italic;
+          font-weight: 700;
+          font-size: 2.25rem;
+          color: #ffffff;
+          line-height: 1.18;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        .resorts-subheading {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #f0c56d;
+          margin-bottom: 12px;
+          letter-spacing: 0.2px;
+        }
+
+        .resorts-desc {
+          font-size: 0.92rem;
+          line-height: 1.65;
+          color: #d8c2b0;
+          margin-bottom: 22px;
+        }
+
+        .btn-explore-resorts {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          align-self: flex-start;
+          background: linear-gradient(180deg, #aa5800 0%, #7d3500 100%);
+          color: #ffffff;
+          font-weight: 700;
+          font-size: 0.92rem;
+          padding: 11px 26px;
+          border-radius: 50px;
+          border: 1.5px solid #d59a22;
+          box-shadow: 0 4px 15px rgba(125, 53, 0, 0.4);
+          cursor: pointer;
+          text-decoration: none;
+          transition: all 0.22s ease-in-out;
+        }
+
+        .btn-explore-resorts:hover {
+          background: linear-gradient(180deg, #be6300 0%, #903c00 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(125, 53, 0, 0.5);
+          color: #fff9f0;
+        }
+
+        .resorts-cards-row {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 18px;
+        }
+
+        .resort-card {
+          background: linear-gradient(180deg, #fdf5e7 0%, #f6e3cb 100%);
+          border: 1.5px solid #caa068;
+          border-radius: 18px;
+          overflow: hidden;
+          box-shadow: 0 8px 22px rgba(25, 8, 2, 0.35);
+          display: flex;
+          flex-direction: column;
+          text-decoration: none;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .resort-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 14px 30px rgba(20, 6, 1, 0.5);
+          border-color: #ffd875;
+        }
+
+        .resort-card-img-wrap {
+          width: 100%;
+          height: 130px;
+          overflow: hidden;
+          position: relative;
+          background: #3d1702;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .resort-card-icon-overlay {
+          font-size: 3rem;
+          color: #ffd875;
+          filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+          transition: transform 0.35s ease;
+        }
+
+        .resort-card:hover .resort-card-icon-overlay {
+          transform: scale(1.15);
+        }
+
+        .resort-card-label {
+          padding: 12px 10px 14px 10px;
+          text-align: center;
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 0.98rem;
+          font-weight: 700;
+          color: #381306;
+          background: linear-gradient(180deg, #fdf4e6 0%, #f7e3ca 100%);
+          border-top: 1.5px solid rgba(202, 160, 104, 0.45);
+        }
+
+        /* ==========================================================================
+           6. SECTION 4: INTEGRATED CAPABILITIES (Circuits 4-Card Layout)
+           ========================================================================== */
+        .circuits-section {
+          background: radial-gradient(circle at 50% 30%, #fdf9f2 0%, #fae8cc 100%);
+          padding: 60px 0 70px 0;
+          border-top: 1.5px solid #ecd8bd;
+          border-bottom: 2px solid #ecd8bd;
+          position: relative;
+        }
+
+        .circuits-header {
+          text-align: center;
+          max-width: 800px;
+          margin: 0 auto 36px auto;
+        }
+
+        .circuits-title-row {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          margin-bottom: 6px;
+        }
+
+        .circuits-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-style: italic;
+          font-weight: 700;
+          font-size: 2.45rem;
+          color: #381306;
+          line-height: 1.15;
+          margin: 0;
+        }
+
+        .circuits-subtitle {
+          font-size: 0.98rem;
+          font-weight: 500;
+          color: #4a3222;
+          line-height: 1.5;
+        }
+
+        .circuits-cards-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 22px;
+        }
+
+        .circuit-card {
+          background: linear-gradient(180deg, #fdf5e7 0%, #f6e3cb 100%);
+          border: 1.5px solid #caa068;
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 6px 20px rgba(70, 30, 5, 0.12);
+          display: flex;
+          flex-direction: column;
+          text-decoration: none;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .circuit-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 12px 28px rgba(70, 30, 5, 0.22);
+          border-color: #b5833e;
+        }
+
+        .circuit-banner-wrap {
+          width: 100%;
+          height: 135px;
+          position: relative;
+          background: #4a1c02;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+
+        .circuit-badge-overlay {
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 52%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding-right: 12px;
+          z-index: 2;
+        }
+
+        .circuit-badge-overlay.theme-ai {
+          background: linear-gradient(90deg, transparent 0%, rgba(48, 16, 5, 0.8) 30%, rgba(38, 12, 3, 0.95) 100%);
+        }
+
+        .circuit-badge-overlay.theme-film {
+          background: linear-gradient(90deg, transparent 0%, rgba(45, 18, 10, 0.8) 30%, rgba(35, 12, 5, 0.95) 100%);
+        }
+
+        .circuit-badge-overlay.theme-marketing {
+          background: linear-gradient(90deg, transparent 0%, rgba(14, 52, 10, 0.8) 30%, rgba(8, 38, 5, 0.95) 100%);
+        }
+
+        .circuit-badge-overlay.theme-broadcast {
+          background: linear-gradient(90deg, transparent 0%, rgba(35, 10, 25, 0.8) 30%, rgba(26, 6, 18, 0.95) 100%);
+        }
+
+        .circuit-badge-icon {
+          font-size: 2rem;
+          color: #ffffff;
+          margin-bottom: 4px;
+          filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+        }
+
+        .circuit-badge-title {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 0.92rem;
+          font-weight: 700;
+          color: #ffffff;
+          line-height: 1.15;
+          text-align: center;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Gold Circular Arrow Button overlapping card */
+        .circuit-arrow-circle {
+          position: absolute;
+          right: 14px;
+          bottom: -14px;
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: linear-gradient(180deg, #fed777 0%, #f7c957 100%);
+          border: 1.5px solid #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #381306;
+          font-size: 0.8rem;
+          font-weight: 700;
+          box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+          transition: transform 0.25s ease;
+          z-index: 10;
+        }
+
+        .circuit-card:hover .circuit-arrow-circle {
+          transform: translateX(3px) scale(1.1);
+        }
+
+        .circuit-card-footer {
+          padding: 16px 12px 14px 12px;
+          text-align: center;
+          background: linear-gradient(180deg, #fdf4e6 0%, #f7e3ca 100%);
+          border-top: 1.5px solid rgba(202, 160, 104, 0.45);
+        }
+
+        .circuit-tags-text {
+          font-size: 0.86rem;
+          font-weight: 700;
+          color: #381306;
+          line-height: 1.35;
+        }
+
+        /* ==========================================================================
+           7. SECTION 5: ENTERPRISE PERKS (Deep Teak Panel)
+           ========================================================================== */
+        .memberships-section {
+          position: relative;
+          background: #501e02;
+          background: linear-gradient(180deg, rgba(65, 26, 4, 0.97) 0%, rgba(45, 17, 2, 0.98) 100%);
+          padding: 30px 0;
+          border-top: 1.5px solid #6b330f;
+          border-bottom: 2px solid #5a2505;
+        }
+
+        .memberships-grid-layout {
+          display: grid;
+          grid-template-columns: 310px 1fr;
+          gap: 32px;
+          align-items: center;
+        }
+
+        .membership-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-weight: 700;
+          font-size: 1.95rem;
+          color: #ffffff;
+          line-height: 1.15;
+        }
+
+        .membership-subheading {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 0.98rem;
+          font-weight: 600;
+          color: #f0c56d;
+          margin-bottom: 6px;
+        }
+
+        .membership-desc {
+          font-size: 0.86rem;
+          line-height: 1.5;
+          color: #e0ceb8;
+          margin-bottom: 12px;
+        }
+
+        .membership-perks-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .membership-perk-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 6px;
+          flex: 1;
+        }
+
+        .perk-svg-icon {
+          font-size: 2.2rem;
+          color: #f0c56d;
+          transition: transform 0.25s ease;
+        }
+
+        .membership-perk-item:hover .perk-svg-icon {
+          transform: scale(1.1);
+          color: #fed777;
+        }
+
+        .perk-label {
+          font-size: 0.86rem;
+          font-weight: 700;
+          color: #faefe1;
+          line-height: 1.25;
+        }
+
+        .perk-sub {
+          font-size: 0.72rem;
+          color: #caa068;
+        }
+
+        .perk-divider {
+          width: 1px;
+          height: 52px;
+          background: rgba(240, 197, 109, 0.35);
+          flex-shrink: 0;
+        }
+
+        /* ==========================================================================
+           8. SECTION 6: IMPACT & PAN-INDIA REACH (Network Layout)
+           ========================================================================== */
+        .network-section {
+          background: radial-gradient(circle at 50% 50%, #fff6e8 0%, #fae6cb 100%);
+          padding: 40px 0;
+          border-top: 1.5px solid #ebd6be;
+          border-bottom: 2px solid #ecd8bd;
+        }
+
+        .network-grid-layout {
+          display: grid;
+          grid-template-columns: 310px 1.5px 1fr;
+          gap: 32px;
+          align-items: center;
+        }
+
+        .network-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-weight: 700;
+          font-size: 2.05rem;
+          color: #381306;
+          line-height: 1.15;
+        }
+
+        .network-subheading {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 1.05rem;
+          font-weight: 600;
+          color: #552003;
+          margin-bottom: 6px;
+        }
+
+        .network-desc {
+          font-size: 0.90rem;
+          line-height: 1.5;
+          color: #4a3222;
+          margin-bottom: 14px;
+        }
+
+        .network-divider {
+          width: 1.5px;
+          height: 80px;
+          background: #d4b290;
+          justify-self: center;
+        }
+
+        .network-stats-row {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+
+        .network-stat-card {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          background: linear-gradient(180deg, #fcead1 0%, #f7ddbd 100%);
+          border: 1.2px solid #eccfb0;
+          border-radius: 50px;
+          padding: 14px 10px 16px 10px;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 10px rgba(140, 70, 15, 0.07);
+          transition: all 0.22s ease;
+        }
+
+        .network-stat-card:hover {
+          transform: translateY(-3px);
+          background: linear-gradient(180deg, #fdedd9 0%, #f9e2c6 100%);
+          border-color: #d89f38;
+          box-shadow: 0 6px 16px rgba(140, 70, 15, 0.12);
+        }
+
+        .network-stat-icon {
+          font-size: 1.7rem;
+          color: #5a2305;
+          margin-bottom: 4px;
+        }
+
+        .network-stat-number {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.85rem;
+          font-weight: 700;
+          color: #381306;
+          line-height: 1.1;
+        }
+
+        .network-stat-label {
+          font-size: 0.82rem;
+          font-weight: 700;
+          color: #4a2810;
+          margin-top: 2px;
+        }
+
+        /* ==========================================================================
+           9. SECTION 7: FOUNDER SPOTLIGHT
+           ========================================================================== */
+        .founder-heritage-section {
+          background: #f7eedf;
+          padding: 60px 0;
+          border-bottom: 1.5px solid #ecd8bd;
+        }
+
+        .founder-card {
+          background: linear-gradient(180deg, #fdfaf3 0%, #f7edd8 100%);
+          border: 1.5px solid #caa068;
+          border-radius: 28px;
+          padding: 36px 40px;
+          box-shadow: 0 10px 30px rgba(70, 30, 5, 0.08);
+          display: grid;
+          grid-template-columns: 240px 1fr;
+          gap: 36px;
+          align-items: center;
+        }
+
+        .founder-avatar-wrap {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .founder-avatar-circle {
+          width: 140px;
+          height: 140px;
+          border-radius: 50%;
+          border: 3px solid #caa051;
+          box-shadow: 0 6px 18px rgba(70, 25, 5, 0.2);
+          overflow: hidden;
+          background: #682902;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 12px;
+        }
+
+        .founder-quote-tag {
+          font-family: 'Cinzel', serif;
+          font-size: 0.85rem;
+          font-weight: 700;
+          color: #8f4e15;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+        }
+
+        .founder-quote-text {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-style: italic;
+          font-size: 1.45rem;
+          color: #381306;
+          line-height: 1.5;
+          margin: 10px 0 16px 0;
+        }
+
+        .founder-name {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 1.3rem;
+          font-weight: 700;
+          color: #552003;
+        }
+
+        .founder-role {
+          font-size: 0.88rem;
+          color: #795d4b;
+        }
+
+        /* Responsive adaptation */
+        @media (max-width: 1100px) {
+          .resorts-grid-layout, .memberships-grid-layout, .network-grid-layout {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+          .resorts-cards-row, .circuits-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .network-divider {
+            display: none;
+          }
+          .network-stats-row {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-title-main { font-size: 2.1rem; }
+          .hero-title-sub { font-size: 1.7rem; }
+          .hero-line-discover { font-size: 1.5rem; }
+          .about-grid { flex-direction: column; }
+          .resorts-cards-row, .circuits-cards-grid { grid-template-columns: 1fr; }
+          .booking-bar-card {
+            flex-direction: column;
+            border-radius: 24px;
+            padding: 16px;
+          }
+          .booking-field-group { flex-direction: column; width: 100%; }
+          .booking-divider { display: none; }
+          .membership-perks-row { flex-wrap: wrap; justify-content: center; gap: 16px; }
+          .perk-divider { display: none; }
+          .founder-card { grid-template-columns: 1fr; text-align: center; padding: 24px; }
         }
       `}</style>
 
-      {/* 1. WebGL Scroll-driven Intro Section */}
-      <section className="webgl-intro-section">
-        <div className="webgl-sticky-wrapper">
-          {/* Custom concentric ring cursor */}
-          <div className="cursor-inner"></div>
-          <div className="cursor-outer"></div>
+      {/* ==========================================================================
+         1. HERO BANNER SECTION (Exact Tapasya Heritage Style)
+         ========================================================================== */}
+      <section className="hero-section">
+        <div className="hero-content">
+          <span className="hero-line-discover">Discover</span>
+          <h1 className="hero-title-main">Digital Media &amp; AI Labs</h1>
+          <h2 className="hero-title-sub">with Enterprise Innovation</h2>
 
-          {/* Cinematic Content Container Overlay */}
-          <div className="cinematic-container">
-            
-
-
-            {/* Editorial Text Slides */}
-            {/* Slide 1: Software & SaaS */}
-            <div className="slide active" id="slide-1">
-              <h2 className="slide-title">Software <br/>& SaaS</h2>
-              <div className="desc-row">
-                <p className="slide-desc col-1">
-                  Building custom generative AI pipelines and agentic workflows. We bridge the gap between complex research and production-grade enterprise software.
-                </p>
-                <p className="slide-desc col-2">
-                  From RAG architectures that synthesize unstructured corporate knowledge into actionable intelligence, to scalable backend SaaS platforms.
-                </p>
-              </div>
-            </div>
-
-            {/* Slide 2: Cinematic Film Production */}
-            <div className="slide" id="slide-2">
-              <h2 className="slide-title">Film & <br/>Media</h2>
-              <p className="slide-desc">
-                Complete high-impact film production suite — scripting, cinematic direction, 4K/8K cinematography, Dolby Atmos audio, and VFX post-production.
-              </p>
-            </div>
-
-            {/* Slide 3: Performance Marketing */}
-            <div className="slide" id="slide-3">
-              <h2 className="slide-title">Growth Engine</h2>
-              <p className="slide-desc">
-                ROI-driven digital marketing campaigns, Search Engine Optimization (SEO), high-conversion web layouts, and automated audience acquisition.
-              </p>
-            </div>
-
-            {/* Slide 4: TV2RISM OTT Network */}
-            <div className="slide" id="slide-4">
-              <h2 className="slide-title">OTT <br/>Platform</h2>
-              <p className="slide-desc">
-                Reimaging entertainment and cultural content distribution. We build, host, and license custom OTT network solutions with adaptive HLS pipelines.
-              </p>
-            </div>
-
+          {/* Lotus Flourish Divider */}
+          <div className="hero-flourish">
+            <span className="flourish-line"></span>
+            <svg viewBox="0 0 24 16" className="flourish-lotus-svg">
+              <path d="M12 0C11.5 3 9 7 4 8C9 9 11.5 13 12 16C12.5 13 15 9 20 8C15 7 12.5 3 12 0Z" />
+            </svg>
+            <span className="flourish-line right"></span>
           </div>
 
-          {/* Editorial Concepts mask for Slide 2 */}
-          <div className="slide-image-mask" id="slide-2-img">
-            <img 
-              src="https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6/1.png" 
-              alt="Editorial Concept" 
-              width="500"
-              height="500"
-            />
+          {/* Subtitle Feature Bullets */}
+          <div className="hero-features">
+            <span>Enterprise AI Labs</span>
+            <span className="hero-bullet">✦</span>
+            <span>4K Film &amp; Drone Cinematography</span>
+            <span className="hero-bullet">✦</span>
+            <span>Performance Marketing</span>
+            <span className="hero-bullet">✦</span>
+            <span>TV2RISM OTT Network</span>
           </div>
 
-          {/* Vertical Grid Overlay & Progress Dashes */}
-          <div className="grid-horizontal-line"></div>
-          <div className="grid-lines">
-            <div className="grid-line"><div className="grid-dot"></div></div>
-            <div className="grid-line"><div className="grid-dot"></div></div>
-            <div className="grid-line"><div className="grid-dot"></div></div>
-            <div className="grid-line"><div className="grid-dot"></div></div>
-            <div className="grid-line story-progress-container">
-              <div className="grid-dot"></div>
-              <div className="story-dashes">
-                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-1"></div></div>
-                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-2"></div></div>
-                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-3"></div></div>
-                <div className="story-dash"><div className="story-dash-fill" id="dash-fill-4"></div></div>
-              </div>
-            </div>
-          </div>
-
-          {/* WebGL Canvas */}
-          <canvas id="webgl"></canvas>
+          {/* Gold Gradient CTA Button */}
+          <Link href="#services" className="hero-btn-experience">
+            <span>Explore All Services</span>
+            <Icon icon="tabler:arrow-right" className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
-      {/* 2. Standard Homepage Content Sections underneath the WebGL intro */}
-      <main className="homepage-content-sections">
-        <AILabs />
-        <ServicesBento />
-        <Founder />
-        <OttFlagship />
-        <BrandArchitecture />
-        <Industries />
-        <Perks />
-        <Work />
-      </main>
+      {/* ==========================================================================
+         2. MEDIA MARQUEE SECTION (Directly under Hero)
+         ========================================================================== */}
+      <div className="media-marquee-wrap">
+        <div className="animate-marquee marquee-inner">
+          {mediaPartners.concat(mediaPartners).map((partner, index) => (
+            <div key={index} className="marquee-item">
+              <Icon icon={partner.icon} className="marquee-icon" />
+              <span>{partner.name}</span>
+              <span className="marquee-dot">◆</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ==========================================================================
+         3. FLOATING QUICK SERVICE SELECTOR (50/50 Card)
+         ========================================================================== */}
+      <div className="floating-booking-wrapper">
+        <div className="booking-bar-card">
+          <div className="booking-field-group">
+            
+            {/* Field 1: Service Category */}
+            <div 
+              className={`booking-field ${selectedCategory === 'ai-solutions' ? 'active-field' : ''}`} 
+              onClick={() => setSelectedCategory('ai-solutions')}
+              title="Click to select AI Solutions"
+            >
+              <Icon icon="tabler:cpu" className="booking-field-icon" />
+              <div className="booking-field-texts">
+                <span className="booking-field-label">Domain Expertise</span>
+                <span className="booking-field-val">{selectedCategory === 'ai-solutions' ? 'AI Labs & SaaS (Selected)' : 'AI Labs & SaaS Platforms'}</span>
+              </div>
+            </div>
+
+            <div className="booking-divider"></div>
+
+            {/* Field 2: Film & Media */}
+            <div 
+              className={`booking-field ${selectedCategory === 'film-making' ? 'active-field' : ''}`} 
+              onClick={() => setSelectedCategory('film-making')}
+              title="Click to select Film Making"
+            >
+              <Icon icon="tabler:movie" className="booking-field-icon" />
+              <div className="booking-field-texts">
+                <span className="booking-field-label">Media &amp; Film</span>
+                <span className="booking-field-val">{selectedCategory === 'film-making' ? '4K/8K Film & VFX (Selected)' : '4K/8K Cinematography & VFX'}</span>
+              </div>
+            </div>
+
+            <div className="booking-divider"></div>
+
+            {/* Field 3: Scope */}
+            <div 
+              className={`booking-field ${selectedScope === 'enterprise' ? 'active-field' : ''}`} 
+              onClick={() => setSelectedScope(selectedScope === 'enterprise' ? 'custom' : 'enterprise')}
+              title="Toggle Project Scope"
+            >
+              <Icon icon="tabler:briefcase" className="booking-field-icon" />
+              <div className="booking-field-texts">
+                <span className="booking-field-label">Project Scope</span>
+                <span className="booking-field-val">{selectedScope === 'enterprise' ? 'Enterprise & Public Summits' : 'Custom Tailored Project'}</span>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Action CTA */}
+          <Link href={`/contact?service=${selectedCategory}&scope=${selectedScope}`} className="btn-search-resorts">
+            <Icon icon="tabler:send" />
+            <span>Quick Inquire</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* ==========================================================================
+         4. SECTION 2: ABOUT / LEGACY & VISION (2-Column Layout)
+         ========================================================================== */}
+      <section id="about" className="about-section">
+        <div className="site-container">
+          <div className="about-grid">
+            
+            {/* Left Column: Story */}
+            <div className="about-intro-col">
+              <div className="about-header-wrap">
+                <svg viewBox="0 0 24 16" className="about-lotus-icon" fill="currentColor">
+                  <path d="M12 0C11.5 3 9 7 4 8C9 9 11.5 13 12 16C12.5 13 15 9 20 8C15 7 12.5 3 12 0Z" />
+                </svg>
+                <h2 className="about-title">About TV2RISM</h2>
+              </div>
+              <h3 className="about-subheading">25+ Years of Storytelling Powered by AI Intelligence</h3>
+              <p className="about-desc">
+                Founded by Sri Gunaditya Regidi, TV2RISM and Digital Videos AI Labs blend over two decades of high-impact cinematography, national broadcasting, and tourism documentaries with state-of-the-art Agentic AI, custom RAG frameworks, and scalable cloud engineering.
+              </p>
+              <Link href="/services/ai-solutions" className="btn-know-more">
+                <span>Know More</span>
+                <Icon icon="tabler:arrow-right" className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Right Column: 4 Feature Pills */}
+            <div className="about-features-col">
+              <div className="about-feature-item">
+                <div className="about-feature-pill">
+                  <Icon icon="tabler:award" />
+                </div>
+                <span className="about-feature-text">25+ Years of Industry Trust &amp; Public Summits</span>
+              </div>
+
+              <div className="about-feature-item">
+                <div className="about-feature-pill">
+                  <Icon icon="tabler:brain" />
+                </div>
+                <span className="about-feature-text">Agentic AI Workflows &amp; Custom RAG Pipelines</span>
+              </div>
+
+              <div className="about-feature-item">
+                <div className="about-feature-pill">
+                  <Icon icon="tabler:movie" />
+                </div>
+                <span className="about-feature-text">4K/8K Film Direction &amp; Drone Cinematography</span>
+              </div>
+
+              <div className="about-feature-item">
+                <div className="about-feature-pill">
+                  <Icon icon="tabler:device-tv" />
+                </div>
+                <span className="about-feature-text">Flagship TV2RISM OTT Streaming Platform</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         5. SECTION 3: CORE CAPABILITIES (Deep Teak Background)
+         ========================================================================== */ }
+      <section id="services" className="resorts-section">
+        <div className="site-container">
+          <div className="resorts-grid-layout">
+            
+            {/* Left Intro Column */}
+            <div className="resorts-intro-col">
+              <div className="resorts-title-wrap">
+                <Icon icon="tabler:sparkles" className="text-[#f0c56d] text-2xl" />
+                <h2 className="resorts-title">Core Services</h2>
+              </div>
+              <h3 className="resorts-subheading">Enterprise Digital Solutions</h3>
+              <p className="resorts-desc">
+                Explore our primary capability pillars spanning artificial intelligence, high-end film production, performance digital marketing, and proprietary OTT media distribution.
+              </p>
+              <Link href="/services" className="btn-explore-resorts">
+                <span>Explore All Services</span>
+                <Icon icon="tabler:arrow-right" className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Right 4 Category Cards */}
+            <div className="resorts-cards-row">
+              <Link href="/services/ai-solutions" className="resort-card">
+                <div className="resort-card-img-wrap">
+                  <Icon icon="tabler:brain" className="resort-card-icon-overlay" />
+                </div>
+                <div className="resort-card-label">Artificial Intelligence</div>
+              </Link>
+
+              <Link href="/services/film-making" className="resort-card">
+                <div className="resort-card-img-wrap">
+                  <Icon icon="tabler:movie" className="resort-card-icon-overlay" />
+                </div>
+                <div className="resort-card-label">Film Making</div>
+              </Link>
+
+              <Link href="/services/digital-marketing" className="resort-card">
+                <div className="resort-card-img-wrap">
+                  <Icon icon="tabler:speakerphone" className="resort-card-icon-overlay" />
+                </div>
+                <div className="resort-card-label">Digital Marketing</div>
+              </Link>
+
+              <Link href="/ott" className="resort-card">
+                <div className="resort-card-img-wrap">
+                  <Icon icon="tabler:device-tv" className="resort-card-icon-overlay" />
+                </div>
+                <div className="resort-card-label">TV2RISM OTT</div>
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         6. SECTION 4: INTEGRATED CAPABILITIES (Circuits 4-Card Layout)
+         ========================================================================== */}
+      <section id="capabilities" className="circuits-section">
+        <div className="site-container">
+          
+          <div className="circuits-header">
+            <div className="circuits-title-row">
+              <span className="flourish-line"></span>
+              <h2 className="circuits-title">Integrated Capability Ecosystem</h2>
+              <span className="flourish-line right"></span>
+            </div>
+            <p className="circuits-subtitle">
+              Precision software engineering meets world-class visual artistry across 11 core disciplines
+            </p>
+          </div>
+
+          <div className="circuits-cards-grid">
+            {circuitCapabilities.map((item, index) => (
+              <Link key={index} href={item.href} className="circuit-card">
+                <div className="circuit-banner-wrap">
+                  <Icon icon={item.icon} className="text-4xl text-[#caa051]/60" />
+                  
+                  {/* Badge Overlay */}
+                  <div className={`circuit-badge-overlay ${item.themeClass}`}>
+                    <Icon icon={item.icon} className="circuit-badge-icon" />
+                    <span className="circuit-badge-title">{item.themeBadge}</span>
+                  </div>
+
+                  {/* Overlapping Gold Arrow Circle */}
+                  <div className="circuit-arrow-circle">
+                    <Icon icon="tabler:arrow-right" />
+                  </div>
+                </div>
+
+                <div className="circuit-card-footer">
+                  <span className="circuit-tags-text">{item.tags}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         7. SECTION 5: ENTERPRISE PERKS (Deep Teak Panel)
+         ========================================================================== */}
+      <section className="memberships-section">
+        <div className="site-container">
+          <div className="memberships-grid-layout">
+            
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                <Icon icon="tabler:crown" className="text-2xl text-[#fed777]" />
+                <h3 className="membership-title">Client Standards</h3>
+              </div>
+              <h4 className="membership-subheading">Enterprise-Grade Assurance</h4>
+              <p className="membership-desc">
+                Engineered for speed, full IP ownership, and zero-compromise production quality.
+              </p>
+              <Link href="/contact" className="btn-explore-resorts" style={{ padding: '8px 20px', fontSize: '0.85rem' }}>
+                <span>Partner With Us</span>
+              </Link>
+            </div>
+
+            <div className="membership-perks-row">
+              {enterprisePerks.map((perk, idx) => (
+                <React.Fragment key={idx}>
+                  <div className="membership-perk-item">
+                    <Icon icon={perk.icon} className="perk-svg-icon" />
+                    <span className="perk-label">{perk.label}</span>
+                    <span className="perk-sub">{perk.sub}</span>
+                  </div>
+                  {idx < enterprisePerks.length - 1 && <div className="perk-divider"></div>}
+                </React.Fragment>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         8. SECTION 6: PAN-INDIA REACH & IMPACT (Network Layout)
+         ========================================================================== */}
+      <section className="network-section">
+        <div className="site-container">
+          <div className="network-grid-layout">
+            
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                <Icon icon="tabler:map-pin" className="text-2xl text-[#682902]" />
+                <h3 className="network-title">Our Presence</h3>
+              </div>
+              <h4 className="network-subheading">Pan-India Execution Capability</h4>
+              <p className="network-desc">
+                From corporate summits in Hyderabad and Visakhapatnam to national cultural series and overseas media distribution.
+              </p>
+              <Link href="/contact" className="btn-search-resorts" style={{ padding: '9px 22px', fontSize: '0.86rem' }}>
+                <span>View Locations</span>
+              </Link>
+            </div>
+
+            <div className="network-divider"></div>
+
+            <div className="network-stats-row">
+              {aiLabStats.map((stat, idx) => (
+                <div key={idx} className="network-stat-card">
+                  <Icon icon="tabler:chart-bar" className="network-stat-icon" />
+                  <span className="network-stat-number">{stat.value}{stat.suffix}</span>
+                  <span className="network-stat-label">{stat.label}</span>
+                </div>
+              ))}
+              <div className="network-stat-card">
+                <Icon icon="tabler:player-play" className="network-stat-icon" />
+                <span className="network-stat-number">500K+</span>
+                <span className="network-stat-label">OTT Audience</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         9. SECTION 7: FOUNDER SPOTLIGHT
+         ========================================================================== */}
+      <section className="founder-heritage-section">
+        <div className="site-container">
+          <div className="founder-card">
+            
+            <div className="founder-avatar-wrap">
+              <div className="founder-avatar-circle">
+                <Icon icon="tabler:user-star" className="text-6xl text-[#fed777]" />
+              </div>
+              <span className="founder-quote-tag">Visionary Leadership</span>
+            </div>
+
+            <div>
+              <Icon icon="tabler:quote" className="text-3xl text-[#caa051]" />
+              <p className="founder-quote-text">
+                &ldquo;Our mission has always been to marry artistic soul with cutting-edge technological discipline. As AI reshapes humanity, we empower institutions to tell their story with unmatched clarity and scale.&rdquo;
+              </p>
+              <div className="founder-name">Sri Gunaditya Regidi</div>
+              <div className="founder-role">Founder &amp; Director, TV2RISM &amp; Digital Videos AI Labs</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         8. INDUSTRIES WE TRANSFORM
+         ========================================================================== */}
+      <section className="network-section" style={{ borderTop: 'none', background: 'radial-gradient(circle at 50% 50%, #fdf5e7 0%, #fae6cb 100%)' }}>
+        <div className="site-container">
+          <div className="circuits-header" style={{ marginBottom: '28px' }}>
+            <h2 className="circuits-title">Industries We Transform</h2>
+            <p className="circuits-subtitle">
+              Delivering high-stakes digital media, AI tools, and production engineering across sectors
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
+            {industriesData.map((ind, i) => (
+              <div 
+                key={i} 
+                style={{
+                  background: 'rgba(255, 255, 255, 0.85)',
+                  border: '1.2px solid #ecd8bd',
+                  borderRadius: '16px',
+                  padding: '16px 20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '14px',
+                  boxShadow: '0 3px 8px rgba(70, 30, 5, 0.05)'
+                }}
+              >
+                <div style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '50%',
+                  background: 'linear-gradient(180deg, #fde2aa 0%, #f6ca79 100%)',
+                  border: '1px solid #ecc06d',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#4a1c02',
+                  fontSize: '1.2rem',
+                  flexShrink: 0
+                }}>
+                  <Icon icon={ind.icon} />
+                </div>
+                <div>
+                  <h4 style={{ margin: '0 0 2px 0', fontSize: '0.92rem', fontWeight: '700', color: '#381306' }}>{ind.name}</h4>
+                  <p style={{ margin: 0, fontSize: '0.78rem', color: '#552003', lineHeight: '1.3' }}>{ind.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         9. SECTION 8: ALL PRESERVED 11 SERVICES DIRECTORY CARDS
+         ========================================================================== */}
+      <section className="about-section" style={{ backgroundColor: '#fdfaf3' }}>
+        <div className="site-container">
+          <div className="circuits-header" style={{ marginBottom: '30px' }}>
+            <h2 className="circuits-title">All 11 Preserved Capabilities</h2>
+            <p className="circuits-subtitle">
+              Comprehensive technical suites engineered by Digital Videos AI Labs
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+            {servicesData.map((svc) => (
+              <Link 
+                key={svc.id} 
+                href={`/services/${svc.id}`}
+                style={{
+                  background: 'linear-gradient(180deg, #ffffff 0%, #faf3e8 100%)',
+                  border: '1.2px solid #ebd8be',
+                  borderRadius: '16px',
+                  padding: '22px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  boxShadow: '0 4px 14px rgba(70, 30, 5, 0.05)',
+                  transition: 'all 0.22s ease',
+                  textDecoration: 'none',
+                  color: 'inherit'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(180deg, #fde2aa 0%, #f6ca79 100%)',
+                    border: '1px solid #ecc06d',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#4a1c02',
+                    fontSize: '1.25rem'
+                  }}>
+                    <Icon icon={svc.icon} />
+                  </div>
+                  <span style={{
+                    fontSize: '0.72rem',
+                    fontWeight: '700',
+                    color: '#8f4e15',
+                    background: '#fae4c1',
+                    padding: '3px 10px',
+                    borderRadius: '50px',
+                    letterSpacing: '0.5px'
+                  }}>
+                    {svc.badge}
+                  </span>
+                </div>
+
+                <h3 style={{
+                  fontFamily: "'Marcellus', Georgia, serif",
+                  fontSize: '1.15rem',
+                  fontWeight: '700',
+                  color: '#381306',
+                  margin: '4px 0 0 0'
+                }}>
+                  {svc.title}
+                </h3>
+
+                <p style={{
+                  fontSize: '0.85rem',
+                  lineHeight: '1.5',
+                  color: '#552003',
+                  margin: '0',
+                  flex: 1
+                }}>
+                  {svc.description}
+                </p>
+
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '0.82rem',
+                  fontWeight: '700',
+                  color: '#8f4e15',
+                  marginTop: '6px'
+                }}>
+                  <span>Explore Details</span>
+                  <Icon icon="tabler:arrow-right" className="w-3.5 h-3.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
     </div>
   )
 }
