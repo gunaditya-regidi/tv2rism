@@ -44,8 +44,8 @@ export default function RootLayout({
       <body className={`${plusJakartaSans.className} ${cinzel.variable} ${marcellus.variable} ${playfairDisplay.variable} ${plusJakartaSans.variable}`}>
         <ThemeProvider
           attribute='class'
-          enableSystem={true}
-          defaultTheme='system'>
+          enableSystem={false}
+          defaultTheme='light'>
           <Aoscompo>
             <Header />
             <CursorFollower />

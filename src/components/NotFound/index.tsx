@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 const NotFound = () => {
   return (
-    <section className='bg-white pt-8 pb-20'>
+    <section className='pt-12 pb-24' style={{ background: '#f7eedf', color: '#381306' }}>
       <div className='container px-4 mx-auto'>
         <div className='-mx-4 flex flex-wrap items-center'>
           <div className='w-full px-4 md:w-5/12 lg:w-6/12'>
@@ -51,16 +51,27 @@ const NotFound = () => {
                   />
                 </svg>
               </div>
-              <h3 className='mb-5 text-2xl font-semibold text-dark dark:text-white'>
+              <h3 
+                className='mb-4 text-3xl font-bold sm:text-4xl'
+                style={{
+                  fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+                  color: '#200700'
+                }}
+              >
                 We Can&#39;t Seem to Find The Page You&#39;re Looking For.
               </h3>
-              <p className='mb-8 text-base text-body-color dark:text-dark-6'>
+              <p className='mb-8 text-base font-normal' style={{ color: '#552003' }}>
                 Oops! The page you are looking for does not exist. It might have
                 been moved or deleted.
               </p>
               <Link
                 href='/'
-                className='rounded-md px-7 py-3 text-base font-medium text-white transition hover:bg-blue-700 bg-primary'>
+                className='inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold text-white transition shadow-md'
+                style={{
+                  background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)',
+                  border: '1.5px solid #fed777'
+                }}
+              >
                 Go To Home
               </Link>
             </div>

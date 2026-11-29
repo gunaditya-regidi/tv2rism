@@ -145,6 +145,15 @@ html, body {
   font-family: var(--font-body);
 }
 
+input, textarea, select {
+  color: #381306;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #8c6e59 !important;
+  opacity: 1;
+}
+
 section {
   background: transparent;
   color: inherit;
@@ -165,13 +174,13 @@ section {
   animation-play-state: paused;
 }
 
-
-/* Solid iOS Dark Mode Widget Card */
+/* Luxury Warm Card */
 .glass-card {
-  background: #1C1C1E !important;
+  background: #fdfaf3 !important;
   backdrop-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.2) !important;
+  border: 1.5px solid #ebd8be !important;
+  box-shadow: 0 10px 30px rgba(70, 30, 5, 0.08) !important;
+  color: #381306 !important;
 }
 
 @keyframes morph {

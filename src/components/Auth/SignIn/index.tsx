@@ -19,8 +19,20 @@ const Signin = () => {
   const [loading, setLoading] = useState(false)
 
   return (
-    <div className="max-w-md mx-auto my-12 glass-card rounded-[32px] p-8 sm:p-10 shadow-xl border border-[#E5E5EA]/80 relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#007AFF] to-[#5856D6]" />
+    <div 
+      className="max-w-md mx-auto my-12 rounded-[32px] p-8 sm:p-10 shadow-xl relative overflow-hidden"
+      style={{
+        background: '#fdfaf3',
+        border: '1.5px solid #ebd8be',
+        boxShadow: '0 12px 36px rgba(70, 30, 5, 0.08)'
+      }}
+    >
+      <div 
+        className="absolute top-0 left-0 right-0 h-[3px]"
+        style={{
+          background: 'linear-gradient(90deg, #caa051 0%, #8f4e15 100%)'
+        }}
+      />
       
       <div className='mb-8 text-center mx-auto block max-w-[140px]'>
         <Logo />
@@ -28,8 +40,15 @@ const Signin = () => {
 
       <SocialSignIn />
 
-      <span className="z-1 relative my-6 block text-center before:content-[''] before:absolute before:h-px before:w-[35%] before:bg-[#E5E5EA] before:left-0 before:top-3 after:content-[''] after:absolute after:h-px after:w-[35%] after:bg-[#E5E5EA] after:top-3 after:right-0">
-        <span className='text-xs font-mono font-bold text-slate-400 relative z-10 inline-block px-3 bg-white/60 rounded-full border border-[#E5E5EA]'>
+      <span className="z-1 relative my-6 block text-center before:content-[''] before:absolute before:h-px before:w-[32%] before:bg-[#ebd8be] before:left-0 before:top-3 after:content-[''] after:absolute after:h-px after:w-[32%] after:bg-[#ebd8be] after:top-3 after:right-0">
+        <span 
+          className='text-xs font-mono font-bold relative z-10 inline-block px-3 py-1 rounded-full'
+          style={{
+            background: '#fae4c1',
+            border: '1px solid #eccfb0',
+            color: '#7b3203'
+          }}
+        >
           OR REGISTERED LOGIN
         </span>
       </span>
@@ -64,7 +83,12 @@ const Signin = () => {
             onChange={(e) =>
               setLoginData({ ...loginData, email: e.target.value })
             }
-            className='w-full rounded-xl border border-[#E5E5EA] bg-white/50 px-5 py-3 text-base text-[#1C1C1E] outline-none transition placeholder:text-slate-400 focus:border-[#007AFF] focus:bg-white'
+            className='w-full rounded-xl px-5 py-3 text-base outline-none transition font-medium'
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid #ecd8bd',
+              color: '#381306'
+            }}
           />
         </div>
         <div className='mb-[22px]'>
@@ -74,27 +98,44 @@ const Signin = () => {
             onChange={(e) =>
               setLoginData({ ...loginData, password: e.target.value })
             }
-            className='w-full rounded-xl border border-[#E5E5EA] bg-white/50 px-5 py-3 text-base text-[#1C1C1E] outline-none transition placeholder:text-slate-400 focus:border-[#007AFF] focus:bg-white'
+            className='w-full rounded-xl px-5 py-3 text-base outline-none transition font-medium'
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid #ecd8bd',
+              color: '#381306'
+            }}
           />
         </div>
         <div className='mb-6'>
           <button
             type='submit'
-            className='w-full py-3.5 rounded-xl bg-gradient-to-r from-[#007AFF] to-[#5856D6] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2'>
+            className='w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer'
+            style={{
+              background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)',
+              border: '1.5px solid #fed777',
+              color: '#ffffff',
+              boxShadow: '0 4px 14px rgba(125, 53, 0, 0.35)'
+            }}
+          >
             <span>Sign In</span> {loading && <Loader />}
           </button>
         </div>
       </form>
 
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-semibold mt-4 pt-4 border-t border-[#E5E5EA]/60">
+      <div 
+        className="flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-semibold mt-4 pt-4"
+        style={{ borderTop: '1px solid #ebd8be' }}
+      >
         <Link
           href='/forgot-password'
-          className='text-[#007AFF] hover:underline'>
+          className='hover:underline font-bold'
+          style={{ color: '#8f4e15' }}
+        >
           Forgot Password?
         </Link>
-        <p className='text-slate-500'>
+        <p style={{ color: '#552003' }}>
           Not a member yet?{' '}
-          <Link href='/' className='text-[#007AFF] hover:underline font-bold'>
+          <Link href='/signup' className='hover:underline font-bold' style={{ color: '#8f4e15' }}>
             Sign Up
           </Link>
         </p>

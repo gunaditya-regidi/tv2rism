@@ -7,9 +7,17 @@ interface HeroSubProps {
 const HeroSub: FC<HeroSubProps> = ({ title }) => {
   return (
     <>
-      <section className='py-40 bg-herosub-bg bg-no-repeat bg-cover lg:mt-40 sm:mt-44 mt-20'>
-        <div className='container px-4 mx-auto lg:max-w-(--breakpoint-xl) px-4'>
-          <h2 className='text-white md:text-56 text-36 font-medium'>{title}</h2>
+      <section className='py-24' style={{ background: 'linear-gradient(180deg, #fae4c1 0%, #f7eedf 100%)', borderBottom: '1.5px solid #ebd8be' }}>
+        <div className='container px-4 mx-auto max-w-7xl'>
+          <h2 
+            className='md:text-56 text-36 font-bold text-center'
+            style={{
+              fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+              color: '#200700'
+            }}
+          >
+            {title}
+          </h2>
         </div>
       </section>
     </>

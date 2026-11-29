@@ -1,8 +1,7 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
-import { animate } from 'animejs'
 
 const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwKqXxc9i92JsvbtNmodWyCfMyo6r5QrEqjBwnJwUKuOQucMpqsl3gVrNfE-VQ-yuJH7g/exec'
 
@@ -15,16 +14,6 @@ export default function ContactPage() {
     subject: '',
     message: ''
   })
-
-  useEffect(() => {
-    // Dynamic load animations
-    animate('.contact-fade-in', {
-      opacity: [0, 1],
-      translateY: [25, 0],
-      duration: 700,
-      easing: 'easeOutQuad'
-    })
-  }, [])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -61,49 +50,90 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen text-white bg-transparent selection:bg-sky-100 selection:text-[#007AFF] pt-28 pb-24 relative overflow-hidden">
+    <main className="min-h-screen pt-12 pb-24 relative overflow-hidden" style={{ background: '#f7eedf', color: '#381306' }}>
       
-      {/* Background ambient accents */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#007AFF]/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-[#5856D6]/5 rounded-full blur-[180px] pointer-events-none" />
+      {/* Background ambient warmth */}
+      <div 
+        className="absolute top-0 left-0 right-0 h-96 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at 50% 0%, rgba(250, 228, 193, 0.7) 0%, transparent 75%)'
+        }}
+      />
 
       <div className="container px-4 sm:px-6 mx-auto max-w-7xl relative z-10">
         
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-slate-400 text-sm mb-6 contact-fade-in opacity-0">
-          <Link href="/" className="hover:text-[#007AFF] transition-colors">Home</Link>
-          <Icon icon="tabler:chevron-right" className="w-3 h-3 text-slate-500" />
-          <span className="text-[#007AFF] font-bold">Contact Us</span>
+        <div className="flex items-center gap-2 text-sm mb-8 font-medium">
+          <Link href="/" className="hover:underline transition-colors" style={{ color: '#682902' }}>Home</Link>
+          <Icon icon="tabler:chevron-right" className="w-3.5 h-3.5" style={{ color: '#caa051' }} />
+          <span className="font-bold" style={{ color: '#8f4e15' }}>Contact Us</span>
         </div>
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 contact-fade-in opacity-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#007AFF]/10 border border-[#007AFF]/25 text-[#007AFF] text-xs font-semibold mb-4 backdrop-blur-md uppercase tracking-wider">
-            <Icon icon="tabler:mail-opened" className="w-3.5 h-3.5" />
+        <div className="max-w-3xl mb-16">
+          <div 
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold mb-4 uppercase tracking-wider"
+            style={{
+              background: '#fae4c1',
+              border: '1.2px solid #ecd8bd',
+              color: '#7b3203'
+            }}
+          >
+            <Icon icon="tabler:mail-opened" className="w-4 h-4 text-[#8f4e15]" />
             <span>Connect with Digital Videos AI Labs</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-5">
-            Let&apos;s Build the <span className="bg-gradient-to-r from-[#007AFF] to-[#5856D6] bg-clip-text text-transparent">Future Together</span>
+          
+          <h1 
+            className="text-4xl sm:text-5xl font-black tracking-tight mb-5"
+            style={{
+              fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+              color: '#200700'
+            }}
+          >
+            Let&apos;s Build the <span style={{ color: '#8f4e15', fontStyle: 'italic' }}>Future Together</span>
           </h1>
-          <p className="text-slate-300 text-lg sm:text-xl leading-relaxed font-light">
+          
+          <p 
+            className="text-lg sm:text-xl leading-relaxed font-normal"
+            style={{ color: '#4a3222' }}
+          >
             Have questions about custom AI automation, software builds, event management, or media streaming production? Drop us a message below.
           </p>
         </div>
 
-        {/* Contact Layout Grid (solid dark containers) */}
+        {/* Contact Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* Left Column: Form */}
-          <div className="lg:col-span-7 bg-[#1C1C1E] border border-white/5 rounded-[32px] p-6 sm:p-8 contact-fade-in opacity-0 relative shadow-lg">
-            <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#007AFF] to-[#5856D6]" />
+          {/* Left Column: Form Card */}
+          <div 
+            className="lg:col-span-7 rounded-3xl p-6 sm:p-8 relative shadow-lg"
+            style={{
+              background: '#fdfaf3',
+              border: '1.5px solid #ebd8be',
+              boxShadow: '0 12px 36px rgba(70, 30, 5, 0.08)'
+            }}
+          >
+            <div 
+              className="absolute top-0 left-0 right-0 h-[3px] rounded-t-3xl"
+              style={{
+                background: 'linear-gradient(90deg, #caa051 0%, #8f4e15 100%)'
+              }}
+            />
             
             {formSubmitted ? (
               <div className="py-20 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-[#34C759]/10 border border-[#34C759]/30 flex items-center justify-center text-[#34C759] mx-auto animate-bounce">
+                <div 
+                  className="w-16 h-16 rounded-full flex items-center justify-center mx-auto animate-bounce"
+                  style={{
+                    background: '#fae4c1',
+                    border: '1.5px solid #caa051',
+                    color: '#8f4e15'
+                  }}
+                >
                   <Icon icon="tabler:circle-check" className="w-8 h-8" />
                 </div>
-                <h4 className="text-white font-extrabold text-xl">Inquiry Sent Successfully!</h4>
-                <p className="text-slate-300 text-sm max-w-sm mx-auto">
+                <h4 className="font-extrabold text-2xl" style={{ color: '#381306' }}>Inquiry Sent Successfully!</h4>
+                <p className="text-sm max-w-sm mx-auto font-normal" style={{ color: '#552003' }}>
                   Thank you for reaching out. A technical strategist under the leadership of Dr. Mani Bhushan Kumar will contact you shortly.
                 </p>
               </div>
@@ -111,7 +141,7 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-white text-xs font-bold mb-2">Your Name</label>
+                    <label className="block text-xs font-bold mb-2" style={{ color: '#381306' }}>Your Name</label>
                     <input 
                       type="text" 
                       name="name"
@@ -119,12 +149,17 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. John Doe"
-                      className="w-full px-4 py-3 bg-[#2C2C2E] border border-white/10 focus:border-[#007AFF] rounded-xl text-white text-sm outline-none transition-all placeholder:text-slate-500"
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all font-medium"
+                      style={{
+                        background: '#ffffff',
+                        border: '1.5px solid #ecd8bd',
+                        color: '#381306'
+                      }}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-white text-xs font-bold mb-2">Work Email</label>
+                    <label className="block text-xs font-bold mb-2" style={{ color: '#381306' }}>Work Email</label>
                     <input 
                       type="email" 
                       name="email"
@@ -132,13 +167,18 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="e.g. john@acme.com"
-                      className="w-full px-4 py-3 bg-[#2C2C2E] border border-white/10 focus:border-[#007AFF] rounded-xl text-white text-sm outline-none transition-all placeholder:text-slate-500"
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all font-medium"
+                      style={{
+                        background: '#ffffff',
+                        border: '1.5px solid #ecd8bd',
+                        color: '#381306'
+                      }}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-white text-xs font-bold mb-2">Subject</label>
+                  <label className="block text-xs font-bold mb-2" style={{ color: '#381306' }}>Subject</label>
                   <input 
                     type="text" 
                     name="subject"
@@ -146,12 +186,17 @@ export default function ContactPage() {
                     value={formData.subject}
                     onChange={handleInputChange}
                     placeholder="e.g. Custom AI Strategy Consultation"
-                    className="w-full px-4 py-3 bg-[#2C2C2E] border border-white/10 focus:border-[#007AFF] rounded-xl text-white text-sm outline-none transition-all placeholder:text-slate-500"
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all font-medium"
+                    style={{
+                      background: '#ffffff',
+                      border: '1.5px solid #ecd8bd',
+                      color: '#381306'
+                    }}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-white text-xs font-bold mb-2">Your Message</label>
+                  <label className="block text-xs font-bold mb-2" style={{ color: '#381306' }}>Your Message</label>
                   <textarea 
                     name="message"
                     required
@@ -159,14 +204,25 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={handleInputChange}
                     placeholder="Provide a brief outline of your business requirement..."
-                    className="w-full px-4 py-3 bg-[#2C2C2E] border border-white/10 focus:border-[#007AFF] rounded-xl text-white text-sm outline-none transition-all placeholder:text-slate-500 resize-none font-light"
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all resize-none font-normal"
+                    style={{
+                      background: '#ffffff',
+                      border: '1.5px solid #ecd8bd',
+                      color: '#381306'
+                    }}
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#007AFF] to-[#5856D6] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg mt-2 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg mt-2 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                  style={{
+                    background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)',
+                    border: '1.5px solid #fed777',
+                    color: '#ffffff',
+                    boxShadow: '0 4px 14px rgba(125, 53, 0, 0.35)'
+                  }}
                 >
                   {isSubmitting ? (
                     <>
@@ -184,36 +240,72 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Contact info cards & map */}
-          <div className="lg:col-span-5 space-y-6 contact-fade-in opacity-0">
+          <div className="lg:col-span-5 space-y-6">
             
             {/* Info card */}
-            <div className="bg-[#1C1C1E] border border-white/5 rounded-[32px] p-6 sm:p-8 space-y-6 shadow-md">
-              <h3 className="text-lg font-bold text-white">Communication Channels</h3>
+            <div 
+              className="rounded-3xl p-6 sm:p-8 space-y-6 shadow-md"
+              style={{
+                background: '#fdfaf3',
+                border: '1.5px solid #ebd8be'
+              }}
+            >
+              <h3 
+                className="text-xl font-extrabold"
+                style={{
+                  fontFamily: "var(--font-marcellus), 'Marcellus', Georgia, serif",
+                  color: '#381306'
+                }}
+              >
+                Communication Channels
+              </h3>
 
               <div className="space-y-4">
                 <a 
                   href="tel:+919848418582"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#2C2C2E] border border-white/5 hover:border-[#007AFF]/40 transition-colors group"
+                  className="flex items-center gap-4 p-4 rounded-2xl transition-all group"
+                  style={{
+                    background: '#ffffff',
+                    border: '1.2px solid #ecd8bd'
+                  }}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#007AFF]/10 flex items-center justify-center text-[#007AFF]">
+                  <div 
+                    className="w-11 h-11 rounded-xl flex items-center justify-center"
+                    style={{
+                      background: '#fae4c1',
+                      border: '1px solid #ecc06d',
+                      color: '#4a1c02'
+                    }}
+                  >
                     <Icon icon="tabler:phone" className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Call Direct</span>
-                    <span className="text-white font-semibold text-sm group-hover:text-[#007AFF] transition-colors">+91 9848418582</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#8f4e15' }}>Call Direct</span>
+                    <span className="font-bold text-sm transition-colors group-hover:text-[#8f4e15]" style={{ color: '#381306' }}>+91 9848418582</span>
                   </div>
                 </a>
 
                 <a 
                   href="mailto:digitalvideos.manibhushan@gmail.com"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#2C2C2E] border border-white/5 hover:border-[#007AFF]/40 transition-colors group"
+                  className="flex items-center gap-4 p-4 rounded-2xl transition-all group"
+                  style={{
+                    background: '#ffffff',
+                    border: '1.2px solid #ecd8bd'
+                  }}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#007AFF]/10 flex items-center justify-center text-[#007AFF]">
+                  <div 
+                    className="w-11 h-11 rounded-xl flex items-center justify-center"
+                    style={{
+                      background: '#fae4c1',
+                      border: '1px solid #ecc06d',
+                      color: '#4a1c02'
+                    }}
+                  >
                     <Icon icon="tabler:mail" className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Email Inquiries</span>
-                    <span className="text-white font-semibold text-sm group-hover:text-[#007AFF] transition-colors block truncate">digitalvideos.manibhushan@gmail.com</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#8f4e15' }}>Email Inquiries</span>
+                    <span className="font-bold text-sm transition-colors group-hover:text-[#8f4e15] block truncate" style={{ color: '#381306' }}>digitalvideos.manibhushan@gmail.com</span>
                   </div>
                 </a>
 
@@ -221,37 +313,59 @@ export default function ContactPage() {
                   href="https://maps.app.goo.gl/N2hBsWpUQV4DybJx7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#2C2C2E] border border-white/5 hover:border-[#FF3B30]/40 transition-colors group"
+                  className="flex items-center gap-4 p-4 rounded-2xl transition-all group"
+                  style={{
+                    background: '#ffffff',
+                    border: '1.2px solid #ecd8bd'
+                  }}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#FF3B30]/10 flex items-center justify-center text-[#FF3B30]">
+                  <div 
+                    className="w-11 h-11 rounded-xl flex items-center justify-center"
+                    style={{
+                      background: '#fae4c1',
+                      border: '1px solid #ecc06d',
+                      color: '#4a1c02'
+                    }}
+                  >
                     <Icon icon="tabler:map-pin" className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Our Location</span>
-                    <span className="text-white font-semibold text-sm group-hover:text-[#FF3B30] transition-colors block">Visakhapatnam, Andhra Pradesh</span>
-                    <span className="text-slate-500 text-[10px] font-light">Click to open in Google Maps</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#8f4e15' }}>Our Location</span>
+                    <span className="font-bold text-sm transition-colors group-hover:text-[#8f4e15] block" style={{ color: '#381306' }}>Visakhapatnam, Andhra Pradesh</span>
+                    <span className="text-[11px] font-medium" style={{ color: '#795d4b' }}>Click to open in Google Maps</span>
                   </div>
-                  <Icon icon="tabler:external-link" className="w-4 h-4 text-slate-500 group-hover:text-[#FF3B30] transition-colors ml-auto flex-shrink-0" />
+                  <Icon icon="tabler:external-link" className="w-4 h-4 text-[#8f4e15] ml-auto flex-shrink-0" />
                 </a>
               </div>
             </div>
 
-            {/* Google Maps */}
-            <div className="bg-[#1C1C1E] border border-white/5 rounded-[32px] overflow-hidden shadow-md">
+            {/* Google Maps Card */}
+            <div 
+              className="rounded-3xl overflow-hidden shadow-md"
+              style={{
+                background: '#fdfaf3',
+                border: '1.5px solid #ebd8be'
+              }}
+            >
               {/* Map header */}
               <div className="px-6 pt-6 pb-4 flex items-center justify-between">
                 <div>
-                  <h4 className="text-white font-bold text-sm flex items-center gap-2">
-                    <Icon icon="tabler:map-2" className="w-4 h-4 text-[#FF3B30]" />
+                  <h4 className="font-bold text-sm flex items-center gap-2" style={{ color: '#381306' }}>
+                    <Icon icon="tabler:map-2" className="w-4 h-4 text-[#8f4e15]" />
                     Our Location
                   </h4>
-                  <p className="text-slate-400 text-[11px] mt-0.5 font-light">Visakhapatnam, Andhra Pradesh, India</p>
+                  <p className="text-[11px] mt-0.5 font-medium" style={{ color: '#795d4b' }}>Visakhapatnam, Andhra Pradesh, India</p>
                 </div>
                 <a
                   href="https://maps.app.goo.gl/N2hBsWpUQV4DybJx7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-[#FF3B30] text-[11px] font-bold hover:bg-[#FF3B30]/20 transition-all"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[11px] font-bold transition-all"
+                  style={{
+                    background: '#fae4c1',
+                    border: '1px solid #ecc06d',
+                    color: '#7b3203'
+                  }}
                 >
                   <Icon icon="tabler:navigation" className="w-3.5 h-3.5" />
                   Get Directions
@@ -264,14 +378,12 @@ export default function ContactPage() {
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3800.962456513163!2d83.331129!3d17.7438448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39437926ac7a13%3A0x8121d4945417721!2sTV2RISM%20ADMIN%20OFFICE!5e0!3m2!1sen!2sin!4v1690000000000"
                   width="100%"
                   height="100%"
-                  style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(0.85) contrast(0.9)' }}
+                  style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="absolute inset-0 w-full h-full"
                 />
-                {/* Dark overlay tint to match site theme */}
-                <div className="absolute inset-0 pointer-events-none bg-[#1C1C1E]/10" />
               </div>
 
               {/* Open Maps CTA footer */}
@@ -279,7 +391,12 @@ export default function ContactPage() {
                 href="https://maps.app.goo.gl/N2hBsWpUQV4DybJx7"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3.5 text-slate-400 text-xs font-semibold hover:text-white hover:bg-white/5 transition-all border-t border-white/5"
+                className="flex items-center justify-center gap-2 py-3.5 text-xs font-bold transition-all"
+                style={{
+                  borderTop: '1px solid #ebd8be',
+                  color: '#8f4e15',
+                  background: '#faf3e8'
+                }}
               >
                 <Icon icon="tabler:brand-google-maps" className="w-4 h-4 text-[#34A853]" />
                 Open in Google Maps

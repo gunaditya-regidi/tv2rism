@@ -46,13 +46,23 @@ const ForgotPassword = () => {
   }
 
   return (
-    <section className='bg-[#F4F7FF] py-14 dark:bg-dark lg:py-20'>
+    <section className='py-14 lg:py-20' style={{ background: '#f7eedf' }}>
       <div className='container px-4'>
         <div className='-mx-4 flex flex-wrap'>
           <div className='w-full px-4'>
             <div
-              className='wow fadeInUp relative mx-auto max-w-[525px] overflow-hidden rounded-lg bg-white px-8 py-14 text-center dark:bg-dark-2 sm:px-12 md:px-[60px]'
-              data-wow-delay='.15s'>
+              className='relative mx-auto max-w-[525px] overflow-hidden rounded-3xl p-8 sm:p-12 md:p-[50px] shadow-xl text-center'
+              style={{
+                background: '#fdfaf3',
+                border: '1.5px solid #ebd8be',
+                boxShadow: '0 12px 36px rgba(70, 30, 5, 0.08)'
+              }}>
+              <div 
+                className="absolute top-0 left-0 right-0 h-[3px]"
+                style={{
+                  background: 'linear-gradient(90deg, #caa051 0%, #8f4e15 100%)'
+                }}
+              />
               <div className='mb-10 text-center'>
                 <Link href='/' className='mx-auto inline-block max-w-[160px]'>
                   <Image
@@ -60,14 +70,6 @@ const ForgotPassword = () => {
                     alt='logo'
                     width={140}
                     height={30}
-                    className='dark:hidden'
-                  />
-                  <Image
-                    src='/images/logo/logo-white.svg'
-                    alt='logo'
-                    width={140}
-                    height={30}
-                    className='hidden dark:block'
                   />
                 </Link>
               </div>
@@ -76,18 +78,28 @@ const ForgotPassword = () => {
                 <div className='mb-[22px]'>
                   <input
                     type='email'
-                    placeholder='Email'
+                    placeholder='Email Address'
                     name='email'
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className='w-full rounded-md border border-stroke bg-transparent px-5 py-3 text-base text-dark outline-hidden transition placeholder:text-dark-6 focus:border-primary focus-visible:shadow-none dark:border-dark-3 dark:text-white dark:focus:border-primary'
+                    className='w-full rounded-xl px-5 py-3 text-base outline-none transition font-medium'
+                    style={{
+                      background: '#ffffff',
+                      border: '1.5px solid #ecd8bd',
+                      color: '#381306'
+                    }}
                   />
                 </div>
-                <div className=''>
+                <div>
                   <button
                     type='submit'
-                    className='flex w-full cursor-pointer items-center justify-center rounded-md border border-primary bg-primary px-5 py-3 text-base text-white transition duration-300 ease-in-out hover:bg-blue-dark'>
+                    className='flex w-full cursor-pointer items-center justify-center rounded-xl py-3.5 text-xs font-bold uppercase tracking-wider text-white transition shadow-md'
+                    style={{
+                      background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)',
+                      border: '1.5px solid #fed777'
+                    }}
+                  >
                     Send Email {loader && <Loader />}
                   </button>
                 </div>
