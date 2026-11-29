@@ -159,6 +159,61 @@ export default function ThanksVisakhaDivineUtsavPage() {
       {/* 2. GRAND HERO SECTION */}
       <section className="utsav-hero-section">
         <div className="utsav-container">
+
+          {/* 1. IMAGE & VIDEO SECTION FIRST (Per User Request) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto mb-10">
+            {/* Left: Official Stage Banner Image */}
+            <div className="lg:col-span-7">
+              <div
+                className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#caa051] cursor-pointer group bg-[#3b1500]"
+                onClick={() => setSelectedImage('/images/divine-utsav/awards-stage-banner.jpg')}
+              >
+                <Image
+                  src="/images/divine-utsav/awards-stage-banner.jpg"
+                  alt="National Seva Samman Award 2027 Official Stage Banner"
+                  width={1100}
+                  height={600}
+                  className="w-full h-auto transition-transform duration-300 group-hover:scale-105"
+                  priority
+                />
+                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="bg-[#fed777] text-[#381306] font-bold px-4 py-2 rounded-full text-sm flex items-center gap-2 shadow-lg">
+                    <Icon icon="tabler:zoom-in" />
+                    Enlarge Stage Banner
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Vertical Video Player (9:16 Reel Format) */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="w-full max-w-[320px] rounded-3xl overflow-hidden border-4 border-[#caa051] shadow-2xl bg-black relative">
+                <div className="bg-gradient-to-r from-[#7a2c03] to-[#461701] text-[#fed777] text-xs font-bold py-2.5 px-4 flex items-center justify-between border-b border-[#caa051]/40">
+                  <span className="flex items-center gap-1.5">
+                    <Icon icon="tabler:device-mobile" className="text-base text-[#fed777]" />
+                    <span>Official Video Reel (9:16)</span>
+                  </span>
+                  <span className="text-[10px] bg-[#caa051]/25 text-[#fed777] px-2 py-0.5 rounded-full border border-[#caa051]/40">HD</span>
+                </div>
+                <div className="relative aspect-[9/16] w-full bg-black flex items-center justify-center">
+                  <video
+                    controls
+                    playsInline
+                    className="w-full h-full object-cover"
+                  >
+                    <source src="/images/divine-utsav/divine-utsav-video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+              <span className="text-xs text-[#7e4719] mt-2 font-medium flex items-center gap-1">
+                <Icon icon="tabler:sparkles" className="text-[#caa051]" />
+                <span>Watch Official Celebration Reel • వీడియో చూడండి</span>
+              </span>
+            </div>
+          </div>
+
+          {/* 2. TITLE, AWARD RIBBON & DETAILS AFTER IMAGE/VIDEO */}
           <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fdeece] border border-[#d8aa53] text-[#783602] font-bold text-xs uppercase tracking-widest shadow-sm mb-4">
               <Icon icon="tabler:award" className="text-lg text-[#b87c0a]" />
@@ -223,7 +278,7 @@ export default function ThanksVisakhaDivineUtsavPage() {
                 <div>
                   <span className="text-xs text-[#8f4e15] font-bold uppercase block">Contact / సంప్రదించండి</span>
                   <strong className="text-sm text-[#381306]">9848418582</strong>
-                  <span className="text-[11px] text-[#6e4e37] block">Dr. Mani Bhushan</span>
+                  <span className="text-[11px] text-[#6e4e37] block">Dr. Mani Bhushan (8-Time Awardee)</span>
                 </div>
               </div>
             </div>
@@ -249,59 +304,6 @@ export default function ThanksVisakhaDivineUtsavPage() {
                 <Icon icon="tabler:brand-whatsapp" className="text-xl text-green-500" />
                 <span>WhatsApp: 9848418582</span>
               </a>
-            </div>
-          </div>
-
-          {/* Stage Banner & Vertical Reel Showcase */}
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
-            {/* Left: Official Stage Banner Image */}
-            <div className="lg:col-span-7">
-              <div
-                className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#caa051] cursor-pointer group bg-[#3b1500]"
-                onClick={() => setSelectedImage('/images/divine-utsav/awards-stage-banner.jpg')}
-              >
-                <Image
-                  src="/images/divine-utsav/awards-stage-banner.jpg"
-                  alt="National Seva Samman Award 2027 Official Stage Banner"
-                  width={1100}
-                  height={600}
-                  className="w-full h-auto transition-transform duration-300 group-hover:scale-105"
-                  priority
-                />
-                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="bg-[#fed777] text-[#381306] font-bold px-4 py-2 rounded-full text-sm flex items-center gap-2 shadow-lg">
-                    <Icon icon="tabler:zoom-in" />
-                    Enlarge Stage Banner
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Vertical Video Player (9:16 Reel Format) */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="w-full max-w-[320px] rounded-3xl overflow-hidden border-4 border-[#caa051] shadow-2xl bg-black relative">
-                <div className="bg-gradient-to-r from-[#7a2c03] to-[#461701] text-[#fed777] text-xs font-bold py-2.5 px-4 flex items-center justify-between border-b border-[#caa051]/40">
-                  <span className="flex items-center gap-1.5">
-                    <Icon icon="tabler:device-mobile" className="text-base text-[#fed777]" />
-                    <span>Official Video Reel (9:16)</span>
-                  </span>
-                  <span className="text-[10px] bg-[#caa051]/25 text-[#fed777] px-2 py-0.5 rounded-full border border-[#caa051]/40">HD</span>
-                </div>
-                <div className="relative aspect-[9/16] w-full bg-black flex items-center justify-center">
-                  <video
-                    controls
-                    playsInline
-                    className="w-full h-full object-cover"
-                  >
-                    <source src="/images/divine-utsav/divine-utsav-video.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-              </div>
-              <span className="text-xs text-[#7e4719] mt-2 font-medium flex items-center gap-1">
-                <Icon icon="tabler:sparkles" className="text-[#caa051]" />
-                <span>Watch Official Celebration Reel • వీడియో చూడండి</span>
-              </span>
             </div>
           </div>
         </div>

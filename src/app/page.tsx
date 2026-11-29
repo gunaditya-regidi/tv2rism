@@ -1,6 +1,7 @@
 'use client'
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Icon } from '@iconify/react'
 import { servicesData, aiLabStats, industriesData } from '@/app/api/data'
 
@@ -157,54 +158,125 @@ export default function Home() {
         .hero-content {
           position: relative;
           z-index: 2;
-          text-align: center;
-          max-width: 1040px;
+          max-width: 1240px;
           padding: 0 24px;
           margin: 0 auto;
         }
 
-        .hero-line-discover {
-          font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
-          font-style: italic;
-          font-size: clamp(2.3rem, 4.2vw, 3.4rem);
-          font-weight: 600;
-          color: #2b0f02;
+        .hero-grid-2col {
+          display: grid;
+          grid-template-columns: 380px 1fr;
+          gap: 48px;
+          align-items: center;
+          text-align: left;
+        }
+
+        .hero-left-col {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .hero-founder-frame {
+          width: 330px;
+          height: 330px;
+          border-radius: 50%;
+          border: 5px solid #caa051;
+          box-shadow: 0 18px 50px rgba(70, 25, 5, 0.4), 0 0 36px rgba(254, 215, 119, 0.5);
+          overflow: hidden;
+          background: #2b0f02;
+          transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .hero-founder-frame:hover {
+          transform: scale(1.04);
+          box-shadow: 0 24px 60px rgba(70, 25, 5, 0.5), 0 0 44px rgba(254, 215, 119, 0.7);
+        }
+
+        .hero-founder-portrait {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .hero-founder-badge-card {
+          margin-top: -26px;
+          position: relative;
+          z-index: 5;
+          background: linear-gradient(180deg, #fdfaf3 0%, #f7edd8 100%);
+          border: 1.8px solid #caa068;
+          border-radius: 50px;
+          padding: 10px 28px;
+          box-shadow: 0 10px 26px rgba(60, 22, 4, 0.22);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 3px;
+          width: 100%;
+          max-width: 350px;
+        }
+
+        .hero-founder-card-name {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #381306;
           letter-spacing: 0.3px;
-          line-height: 1.2;
-          margin-bottom: 6px;
-          display: block;
+          white-space: nowrap;
+        }
+
+        .hero-founder-card-sub {
+          font-family: 'Cinzel', serif;
+          font-size: 0.74rem;
+          font-weight: 700;
+          color: #8f4e15;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+          line-height: 1.3;
+        }
+
+        .hero-right-col {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
         }
 
         .hero-title-main {
           font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
           font-style: italic;
-          font-weight: 700;
-          font-size: clamp(3.4rem, 6.8vw, 5.2rem);
+          font-weight: 800;
+          font-size: clamp(2.3rem, 4.4vw, 3.9rem);
           color: #200700;
-          line-height: 1.1;
+          line-height: 1.15;
           letter-spacing: -0.5px;
-          margin: 6px 0;
+          margin: 0 0 6px 0;
+          text-transform: uppercase;
         }
 
-        .hero-title-sub {
+        .hero-tagline {
           font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
           font-style: italic;
           font-weight: 600;
-          font-size: clamp(2.5rem, 4.8vw, 3.8rem);
-          color: #331203;
-          line-height: 1.15;
-          letter-spacing: 0.2px;
+          font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+          color: #682902;
+          line-height: 1.35;
           margin-top: 4px;
+          margin-bottom: 10px;
+          letter-spacing: 0.2px;
         }
 
         /* Lotus Flourish Divider */
         .hero-flourish {
           display: flex;
           align-items: center;
-          justify-content: center;
           gap: 14px;
-          margin: 18px auto 20px auto;
-          max-width: 280px;
+          margin: 10px 0 16px 0;
+          width: 100%;
+          max-width: 320px;
+        }
         }
 
         .flourish-line {
@@ -1081,8 +1153,8 @@ export default function Home() {
           padding: 36px 40px;
           box-shadow: 0 10px 30px rgba(70, 30, 5, 0.08);
           display: grid;
-          grid-template-columns: 240px 1fr;
-          gap: 36px;
+          grid-template-columns: 200px 1fr 280px;
+          gap: 32px;
           align-items: center;
         }
 
@@ -1094,22 +1166,30 @@ export default function Home() {
         }
 
         .founder-avatar-circle {
-          width: 140px;
-          height: 140px;
+          width: 150px;
+          height: 150px;
           border-radius: 50%;
-          border: 3px solid #caa051;
-          box-shadow: 0 6px 18px rgba(70, 25, 5, 0.2);
+          border: 3.5px solid #caa051;
+          box-shadow: 0 8px 24px rgba(70, 25, 5, 0.25);
           overflow: hidden;
           background: #682902;
           display: flex;
           align-items: center;
           justify-content: center;
           margin-bottom: 12px;
+          position: relative;
+        }
+
+        .founder-avatar-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center;
         }
 
         .founder-quote-tag {
           font-family: 'Cinzel', serif;
-          font-size: 0.85rem;
+          font-size: 0.82rem;
           font-weight: 700;
           color: #8f4e15;
           letter-spacing: 1px;
@@ -1119,15 +1199,15 @@ export default function Home() {
         .founder-quote-text {
           font-family: 'Playfair Display', Georgia, serif;
           font-style: italic;
-          font-size: 1.45rem;
+          font-size: 1.35rem;
           color: #381306;
-          line-height: 1.5;
+          line-height: 1.55;
           margin: 10px 0 16px 0;
         }
 
         .founder-name {
           font-family: 'Marcellus', Georgia, serif;
-          font-size: 1.3rem;
+          font-size: 1.35rem;
           font-weight: 700;
           color: #552003;
         }
@@ -1137,6 +1217,249 @@ export default function Home() {
           color: #795d4b;
         }
 
+        .founder-award-card {
+          background: #ffffff;
+          border: 1.5px solid #caa051;
+          border-radius: 18px;
+          overflow: hidden;
+          box-shadow: 0 8px 24px rgba(70, 30, 5, 0.12);
+          transition: transform 0.3s ease;
+        }
+
+        .founder-award-card:hover {
+          transform: translateY(-4px);
+        }
+
+        .founder-award-img-wrap {
+          position: relative;
+          width: 100%;
+          height: 175px;
+          background: #2b1104;
+          overflow: hidden;
+        }
+
+        .founder-award-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.35s ease;
+        }
+
+        .founder-award-card:hover .founder-award-img {
+          transform: scale(1.05);
+        }
+
+        .founder-award-info {
+          padding: 12px 14px;
+          background: linear-gradient(180deg, #fdf4e6 0%, #f7e3ca 100%);
+          border-top: 1px solid rgba(202, 160, 104, 0.3);
+        }
+
+        .founder-award-title {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 0.92rem;
+          font-weight: 700;
+          color: #381306;
+          margin-bottom: 2px;
+          line-height: 1.3;
+        }
+
+        .founder-award-sub {
+          font-size: 0.76rem;
+          color: #795d4b;
+          line-height: 1.3;
+        }
+
+        /* 4 AP State Awards Ribbon */
+        .state-awards-ribbon {
+          margin-top: 36px;
+          padding: 24px;
+          background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(253,248,238,0.96) 100%);
+          border: 1.5px solid #dfc397;
+          border-radius: 20px;
+          box-shadow: 0 6px 20px rgba(70, 30, 5, 0.06);
+        }
+
+        .state-awards-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 18px;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .state-awards-title-wrap {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .state-awards-title {
+          font-family: 'Cinzel', serif;
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #381306;
+          margin: 0;
+        }
+
+        .state-awards-badge {
+          background: linear-gradient(180deg, #fde2aa 0%, #f6ca79 100%);
+          border: 1px solid #ecc06d;
+          color: #552003;
+          font-weight: 700;
+          font-size: 0.75rem;
+          padding: 4px 12px;
+          border-radius: 50px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .state-awards-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+        }
+
+        .state-award-card {
+          background: #ffffff;
+          border: 1px solid #e2cbaf;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 4px 12px rgba(60, 20, 2, 0.06);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          text-align: center;
+        }
+
+        .state-award-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 20px rgba(60, 20, 2, 0.12);
+          border-color: #caa051;
+        }
+
+        .state-award-img-wrap {
+          position: relative;
+          width: 100%;
+          height: 140px;
+          overflow: hidden;
+          background: #2b1104;
+        }
+
+        .state-award-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.35s ease;
+        }
+
+        .state-award-card:hover .state-award-img {
+          transform: scale(1.05);
+        }
+
+        .state-award-meta {
+          padding: 10px 8px;
+          background: #fcf6ee;
+        }
+
+        .state-award-year {
+          display: inline-block;
+          font-family: 'Cinzel', serif;
+          font-size: 0.85rem;
+          font-weight: 700;
+          color: #8f4e15;
+          margin-bottom: 2px;
+        }
+
+        .state-award-label {
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #381306;
+          line-height: 1.25;
+        }
+
+        /* Press & Media Archives */
+        .press-section {
+          background: radial-gradient(circle at 50% 50%, #fefcf7 0%, #f7eedf 100%);
+          padding: 65px 0;
+          border-bottom: 1.5px solid #ecd8bd;
+        }
+
+        .press-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 20px;
+          margin-top: 30px;
+        }
+
+        .press-card {
+          background: #ffffff;
+          border: 1.2px solid #ecd8bd;
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 6px 18px rgba(70, 30, 5, 0.06);
+          transition: all 0.25s ease;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .press-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 28px rgba(70, 30, 5, 0.14);
+          border-color: #caa051;
+        }
+
+        .press-card-img-wrap {
+          position: relative;
+          width: 100%;
+          height: 180px;
+          overflow: hidden;
+          background: #2b1104;
+        }
+
+        .press-card-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.4s ease;
+        }
+
+        .press-card:hover .press-card-img {
+          transform: scale(1.05);
+        }
+
+        .press-card-content {
+          padding: 16px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          background: #fffdfa;
+        }
+
+        .press-card-publication {
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #8f4e15;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 4px;
+        }
+
+        .press-card-title {
+          font-family: 'Marcellus', Georgia, serif;
+          font-size: 1.02rem;
+          font-weight: 700;
+          color: #381306;
+          margin-bottom: 6px;
+          line-height: 1.3;
+        }
+
+        .press-card-desc {
+          font-size: 0.82rem;
+          color: #552003;
+          line-height: 1.45;
+          margin: 0;
+        }
+
         /* Responsive adaptation */
         @media (max-width: 1100px) {
           .resorts-grid-layout, .memberships-grid-layout, .network-grid-layout {
@@ -1144,6 +1467,13 @@ export default function Home() {
             gap: 28px;
           }
           .resorts-cards-row, .circuits-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .founder-card {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+          .state-awards-grid {
             grid-template-columns: repeat(2, 1fr);
           }
           .network-divider {
@@ -1182,10 +1512,27 @@ export default function Home() {
           }
         }
 
+        @media (max-width: 900px) {
+          .hero-grid-2col {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 28px;
+          }
+          .hero-right-col {
+            align-items: center;
+            text-align: center;
+          }
+          .hero-flourish {
+            margin: 10px auto 16px auto;
+          }
+          .hero-features {
+            justify-content: center;
+          }
+        }
+
         @media (max-width: 768px) {
-          .hero-title-main { font-size: 2.6rem; }
-          .hero-title-sub { font-size: 2.1rem; }
-          .hero-line-discover { font-size: 1.8rem; }
+          .hero-title-main { font-size: 2.2rem; }
+          .hero-tagline { font-size: 1.25rem; }
           .about-grid { flex-direction: column; }
           .resorts-cards-row, .circuits-cards-grid { grid-template-columns: 1fr; }
           .membership-perks-row { flex-wrap: wrap; justify-content: center; gap: 16px; }
@@ -1203,39 +1550,70 @@ export default function Home() {
       `}</style>
 
       {/* ==========================================================================
-         1. HERO BANNER SECTION (Exact Tapasya Heritage Style)
+         1. HERO BANNER SECTION (Exact Tapasya Heritage Style - 2-Column Layout)
          ========================================================================== */}
       <section className="hero-section">
         <div className="hero-content">
-          <span className="hero-line-discover">Discover</span>
-          <h1 className="hero-title-main">Digital Media &amp; AI Labs</h1>
-          <h2 className="hero-title-sub">with Enterprise Innovation</h2>
+          <div className="hero-grid-2col">
+            
+            {/* Left Column: Image and Below-the-picture Card */}
+            <div className="hero-left-col">
+              <div className="hero-founder-frame">
+                <Image 
+                  src="/images/hero/dr-mani-bhushan-man-of-innovation.jpg" 
+                  alt="Dr. R. Mani Bhushan - Man of Innovation" 
+                  width={360} 
+                  height={360} 
+                  className="hero-founder-portrait"
+                  priority
+                />
+              </div>
+              
+              {/* Card below the picture */}
+              <div className="hero-founder-badge-card">
+                <span className="hero-founder-card-name">Dr. R. Mani Bhushan</span>
+                <span className="hero-founder-card-sub">Founder &amp; Director • 8 Times State Level Awardee</span>
+              </div>
+            </div>
 
-          {/* Lotus Flourish Divider */}
-          <div className="hero-flourish">
-            <span className="flourish-line"></span>
-            <svg viewBox="0 0 24 16" className="flourish-lotus-svg">
-              <path d="M12 0C11.5 3 9 7 4 8C9 9 11.5 13 12 16C12.5 13 15 9 20 8C15 7 12.5 3 12 0Z" />
-            </svg>
-            <span className="flourish-line right"></span>
+            {/* Right Column: Title, Tag Line & Features */}
+            <div className="hero-right-col">
+              {/* Title */}
+              <h1 className="hero-title-main">DIGITAL VIDEOS, TV2RISM, VTTF.</h1>
+              
+              {/* Tag Line */}
+              <p className="hero-tagline">your single stop to Branding &amp; Promotion</p>
+
+              {/* Lotus Flourish Divider */}
+              <div className="hero-flourish">
+                <span className="flourish-line"></span>
+                <svg viewBox="0 0 24 16" className="flourish-lotus-svg">
+                  <path d="M12 0C11.5 3 9 7 4 8C9 9 11.5 13 12 16C12.5 13 15 9 20 8C15 7 12.5 3 12 0Z" />
+                </svg>
+                <span className="flourish-line right"></span>
+              </div>
+
+              {/* Subtitle Feature Bullets */}
+              <div className="hero-features">
+                <span>Enterprise AI Labs</span>
+                <span className="hero-bullet">✦</span>
+                <span>4K Film &amp; Drone Cinematography</span>
+                <span className="hero-bullet">✦</span>
+                <span>Performance Marketing &amp; PR</span>
+                <span className="hero-bullet">✦</span>
+                <span>TV2RISM OTT Network</span>
+              </div>
+
+              {/* Gold Gradient CTA Button */}
+              <div className="hero-cta-wrap">
+                <Link href="#services" className="hero-btn-experience">
+                  <span>Explore All Services</span>
+                  <Icon icon="tabler:arrow-right" className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
           </div>
-
-          {/* Subtitle Feature Bullets */}
-          <div className="hero-features">
-            <span>Enterprise AI Labs</span>
-            <span className="hero-bullet">✦</span>
-            <span>4K Film &amp; Drone Cinematography</span>
-            <span className="hero-bullet">✦</span>
-            <span>Performance Marketing</span>
-            <span className="hero-bullet">✦</span>
-            <span>TV2RISM OTT Network</span>
-          </div>
-
-          {/* Gold Gradient CTA Button */}
-          <Link href="#services" className="hero-btn-experience">
-            <span>Explore All Services</span>
-            <Icon icon="tabler:arrow-right" className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
@@ -1307,7 +1685,7 @@ export default function Home() {
               </div>
               <h3 className="about-subheading">25+ Years of Storytelling Powered by AI Intelligence</h3>
               <p className="about-desc">
-                Founded by Sri Gunaditya Regidi, TV2RISM and Digital Videos AI Labs blend over two decades of high-impact cinematography, national broadcasting, and tourism documentaries with state-of-the-art Agentic AI, custom RAG frameworks, and scalable cloud engineering.
+                Founded by <strong>Dr. R. Mani Bhushan Kumar</strong>, TV2RISM and Digital Videos AI Labs blend over two decades of high-impact cinematography, national broadcasting, and tourism documentaries with state-of-the-art Agentic AI, custom RAG frameworks, and scalable cloud engineering.
               </p>
               <Link href="/services/ai-solutions" className="btn-know-more">
                 <span>Know More</span>
@@ -1347,6 +1725,84 @@ export default function Home() {
             </div>
 
           </div>
+
+          {/* 8 Times State Level Awardee Ribbon */}
+          <div className="state-awards-ribbon">
+            <div className="state-awards-header">
+              <div className="state-awards-title-wrap">
+                <Icon icon="tabler:award-filled" className="text-2xl text-[#b34805]" />
+                <h3 className="state-awards-title">8-Time State Level Awardee | Andhra Pradesh Tourism &amp; Excellence Awards</h3>
+              </div>
+              <span className="state-awards-badge">8 Times State Level Honors</span>
+            </div>
+
+            <div className="state-awards-grid">
+              <div className="state-award-card">
+                <div className="state-award-img-wrap">
+                  <Image 
+                    src="/images/archive/ap-state-award-2003.jpg" 
+                    alt="AP State Tourism Award 2003" 
+                    width={300} 
+                    height={180} 
+                    className="state-award-img" 
+                  />
+                </div>
+                <div className="state-award-meta">
+                  <span className="state-award-year">2003</span>
+                  <div className="state-award-label">Presented by Chief Minister Sri N. Chandrababu Naidu</div>
+                </div>
+              </div>
+
+              <div className="state-award-card">
+                <div className="state-award-img-wrap">
+                  <Image 
+                    src="/images/archive/ap-state-award-2005.jpg" 
+                    alt="AP State Tourism Award 2005" 
+                    width={300} 
+                    height={180} 
+                    className="state-award-img" 
+                  />
+                </div>
+                <div className="state-award-meta">
+                  <span className="state-award-year">2005</span>
+                  <div className="state-award-label">Presented by Chief Minister Dr. Y. S. Rajasekhara Reddy</div>
+                </div>
+              </div>
+
+              <div className="state-award-card">
+                <div className="state-award-img-wrap">
+                  <Image 
+                    src="/images/archive/ap-state-award-2006.jpg" 
+                    alt="AP State Tourism Award 2006" 
+                    width={300} 
+                    height={180} 
+                    className="state-award-img" 
+                  />
+                </div>
+                <div className="state-award-meta">
+                  <span className="state-award-year">2006</span>
+                  <div className="state-award-label">Best Tourism Promotional Film Maker Award</div>
+                </div>
+              </div>
+
+              <div className="state-award-card">
+                <div className="state-award-img-wrap">
+                  <Image 
+                    src="/images/archive/ap-state-award-2019.jpg" 
+                    alt="AP State Tourism Excellence Award 2019" 
+                    width={300} 
+                    height={180} 
+                    className="state-award-img" 
+                  />
+                </div>
+                <div className="state-award-meta">
+                  <span className="state-award-year">2019</span>
+                  <div className="state-award-label">AP State Tourism Excellence Award (Bhavani Island)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -1375,30 +1831,62 @@ export default function Home() {
 
             {/* Right 4 Category Cards */}
             <div className="resorts-cards-row">
-              <Link href="/services/ai-solutions" className="resort-card">
+              <Link href="/services/ai-solutions" className="resort-card group">
                 <div className="resort-card-img-wrap">
-                  <Icon icon="tabler:brain" className="resort-card-icon-overlay" />
+                  <Image 
+                    src="/images/archive/vttf-4-state-awards-profile.jpg" 
+                    alt="AI Solutions" 
+                    width={300} 
+                    height={160} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <Icon icon="tabler:brain" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">Artificial Intelligence</div>
               </Link>
 
-              <Link href="/services/film-making" className="resort-card">
+              <Link href="/services/film-making" className="resort-card group">
                 <div className="resort-card-img-wrap">
-                  <Icon icon="tabler:movie" className="resort-card-icon-overlay" />
+                  <Image 
+                    src="/images/archive/film-beach-road-shoot.jpg" 
+                    alt="Film Making" 
+                    width={300} 
+                    height={160} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <Icon icon="tabler:movie" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">Film Making</div>
               </Link>
 
-              <Link href="/services/digital-marketing" className="resort-card">
+              <Link href="/services/digital-marketing" className="resort-card group">
                 <div className="resort-card-img-wrap">
-                  <Icon icon="tabler:speakerphone" className="resort-card-icon-overlay" />
+                  <Image 
+                    src="/images/archive/film-mana-town-lo-launch.jpg" 
+                    alt="Digital Marketing" 
+                    width={300} 
+                    height={160} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <Icon icon="tabler:speakerphone" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">Digital Marketing</div>
               </Link>
 
-              <Link href="/ott" className="resort-card">
+              <Link href="/ott" className="resort-card group">
                 <div className="resort-card-img-wrap">
-                  <Icon icon="tabler:device-tv" className="resort-card-icon-overlay" />
+                  <Image 
+                    src="/images/archive/film-chusara-visakha-sabarimala.jpg" 
+                    alt="TV2RISM OTT" 
+                    width={300} 
+                    height={160} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <Icon icon="tabler:device-tv" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">TV2RISM OTT</div>
               </Link>
@@ -1540,22 +2028,214 @@ export default function Home() {
         <div className="site-container">
           <div className="founder-card">
             
+            {/* Column 1: Founder Portrait */}
             <div className="founder-avatar-wrap">
               <div className="founder-avatar-circle">
-                <Icon icon="tabler:user-star" className="text-6xl text-[#fed777]" />
+                <Image 
+                  src="/images/archive/dr-mani-bhushan-podium.jpg" 
+                  alt="Dr. Mani Bhushan" 
+                  width={200} 
+                  height={200} 
+                  className="founder-avatar-img"
+                  priority
+                />
               </div>
-              <span className="founder-quote-tag">Visionary Leadership</span>
+              <span className="founder-quote-tag">Founder &amp; Director</span>
+              <span className="text-[11px] font-bold text-[#8f4e15] mt-1 bg-[#fae4c1] px-2.5 py-0.5 rounded-full border border-[#eccfb0]">
+                8-Time State Level Awardee
+              </span>
             </div>
 
+            {/* Column 2: Quote & Profile */}
             <div>
-              <Icon icon="tabler:quote" className="text-3xl text-[#caa051]" />
+              <div className="flex items-center gap-2 mb-2">
+                <Icon icon="tabler:quote" className="text-3xl text-[#caa051]" />
+                <span className="text-xs font-serif font-bold text-[#b34805] tracking-wider uppercase">
+                  A Legacy of Cultural Innovation (Since 1997)
+                </span>
+              </div>
+
               <p className="founder-quote-text">
-                &ldquo;Our mission has always been to marry artistic soul with cutting-edge technological discipline. As AI reshapes humanity, we empower institutions to tell their story with unmatched clarity and scale.&rdquo;
+                &ldquo;2019లో ఒక చిన్న ఆలోచనగా ప్రారంభమైన TV2RISM, పర్యాటక రంగ అభివృద్ధి, డిజిటల్ మీడియా, సృజనాత్మక కథనాలు మరియు AI సాంకేతికతను సమన్వయం చేస్తూ నేడు ఒక అంతర్జాతీయ స్ఫూర్తిదాయక ప్రయాణంగా మారింది. ప్రతిభకు గుర్తింపు, సేవకు గౌరవం, పర్యాటకానికి ప్రోత్సాహం అందించడమే మా జీవన సంకల్పం.&rdquo;
               </p>
-              <div className="founder-name">Sri Gunaditya Regidi</div>
-              <div className="founder-role">Founder &amp; Director, TV2RISM &amp; Digital Videos AI Labs</div>
+              
+              <div className="founder-name">Dr. R. Mani Bhushan Kumar</div>
+              <div className="founder-role">
+                Founder &amp; Managing Director — TV2RISM AI &amp; Digital Videos AI Labs
+              </div>
+              
+              <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-[#552003]">
+                <span className="px-2.5 py-1 rounded-md bg-[#faeed8] border border-[#ecd5b5]">
+                  ★ Visionary &amp; Film Director
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-[#faeed8] border border-[#ecd5b5]">
+                  ★ 8-Time State Level Awardee
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-[#faeed8] border border-[#ecd5b5]">
+                  ★ 25+ Years Foundation (VTTF)
+                </span>
+              </div>
             </div>
 
+            {/* Column 3: 2019 State Tourism Excellence Award Ceremony Photo */}
+            <div className="founder-award-card">
+              <div className="founder-award-img-wrap">
+                <Image 
+                  src="/images/archive/ap-tourism-award-2019-stage.jpg" 
+                  alt="AP Tourism Excellence Awards 2019 - Dr. Mani Bhushan" 
+                  width={320} 
+                  height={190} 
+                  className="founder-award-img" 
+                />
+              </div>
+              <div className="founder-award-info">
+                <div className="founder-award-title">State Tourism Excellence Award</div>
+                <div className="founder-award-sub">
+                  Felicitation by Government of AP at Bhavani Island, Vijayawada
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         AUTHENTIC MEDIA ARCHIVES & PRESS RECOGNITION
+         ========================================================================== */}
+      <section className="press-section">
+        <div className="site-container">
+          <div className="circuits-header" style={{ marginBottom: '16px' }}>
+            <div className="circuits-title-row">
+              <span className="flourish-line"></span>
+              <h2 className="circuits-title">Press Recognition &amp; Media Archives</h2>
+              <span className="flourish-line right"></span>
+            </div>
+            <p className="circuits-subtitle">
+              Over two decades of featured acclaim across Andhra Pradesh &amp; National publications
+            </p>
+          </div>
+
+          <div className="press-grid">
+            {/* Card 1: Eenadu */}
+            <div className="press-card">
+              <div className="press-card-img-wrap">
+                <Image 
+                  src="/images/archive/press-eenadu-mani-bhushan.jpg" 
+                  alt="Eenadu Daily Coverage" 
+                  width={400} 
+                  height={220} 
+                  className="press-card-img" 
+                />
+              </div>
+              <div className="press-card-content">
+                <span className="press-card-publication">Eenadu Daily</span>
+                <h4 className="press-card-title">మణి భూషణ్ కు బెస్ట్ టూరిజం సర్వీస్ అవార్డు</h4>
+                <p className="press-card-desc">
+                  Honored for pioneering excellence in regional tourism documentation and creative media direction.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2: Sanghamitra Award */}
+            <div className="press-card">
+              <div className="press-card-img-wrap">
+                <Image 
+                  src="/images/archive/sanghamitra-award-presentation.jpg" 
+                  alt="Sanghamitra Award Felicitation" 
+                  width={400} 
+                  height={220} 
+                  className="press-card-img" 
+                />
+              </div>
+              <div className="press-card-content">
+                <span className="press-card-publication">Sanghamitra Puraskaram</span>
+                <h4 className="press-card-title">Presented by Sri Dronamraju Srinivasa Rao</h4>
+                <p className="press-card-desc">
+                  VMRDA Chairman felicitating Dr. Mani Bhushan for sustained contributions to Visakhapatnam tourism.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 3: Vijayabhanu Daily */}
+            <div className="press-card">
+              <div className="press-card-img-wrap">
+                <Image 
+                  src="/images/archive/press-vijayabhanu-virtual-tour.jpg" 
+                  alt="Vijayabhanu Daily Virtual Tour" 
+                  width={400} 
+                  height={220} 
+                  className="press-card-img" 
+                />
+              </div>
+              <div className="press-card-content">
+                <span className="press-card-publication">Vijayabhanu Daily</span>
+                <h4 className="press-card-title">వర్చువల్ టూర్ చిత్రాల రూపకర్త</h4>
+                <p className="press-card-desc">
+                  Spotlight on early technological innovation: bringing immersive virtual 360° tours to sacred temples and scenic spots.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 4: Prajasakti Daily */}
+            <div className="press-card">
+              <div className="press-card-img-wrap">
+                <Image 
+                  src="/images/archive/press-prajasakti-siri-muvva.jpg" 
+                  alt="Prajasakti Daily Siri Siri Muvva" 
+                  width={400} 
+                  height={220} 
+                  className="press-card-img" 
+                />
+              </div>
+              <div className="press-card-content">
+                <span className="press-card-publication">Prajasakti Daily</span>
+                <h4 className="press-card-title">సిరి సిరి మువ్వ &amp; సాంస్కృతిక వేడుకలు</h4>
+                <p className="press-card-desc">
+                  Extensive coverage celebrating indigenous art forms, dance, and grassroots talents across Andhra Pradesh.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 5: News Leader Brochure Launch */}
+            <div className="press-card">
+              <div className="press-card-img-wrap">
+                <Image 
+                  src="/images/archive/press-newsleader-clipping.jpg" 
+                  alt="News Leader National Seva Samman Launch" 
+                  width={400} 
+                  height={220} 
+                  className="press-card-img" 
+                />
+              </div>
+              <div className="press-card-content">
+                <span className="press-card-publication">News Leader Daily</span>
+                <h4 className="press-card-title">విశాఖలో ‘నేషనల్ సేవా సమ్మాన్ అవార్డ్స్-2027’</h4>
+                <p className="press-card-desc">
+                  District Tourism &amp; APTDC officials unveiling the official festival brochure for the 8th Anniversary celebration.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 6: TV2RISM Anniversary Stage at Daspalla */}
+            <div className="press-card">
+              <div className="press-card-img-wrap">
+                <Image 
+                  src="/images/archive/tv2rism-anniversary-stage-daspalla.jpg" 
+                  alt="TV2RISM Anniversary at Hotel Daspalla" 
+                  width={400} 
+                  height={220} 
+                  className="press-card-img" 
+                />
+              </div>
+              <div className="press-card-content">
+                <span className="press-card-publication">Grand Public Summits</span>
+                <h4 className="press-card-title">Annual Galas &amp; Talent Convocations</h4>
+                <p className="press-card-desc">
+                  Uniting hundreds of artists, civic leaders, and social workers at premier venues across Visakhapatnam.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
