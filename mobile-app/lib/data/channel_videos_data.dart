@@ -1,4 +1,4 @@
-import 'ott_data.dart';
+import 'ott_models.dart';
 
 // Clustered & sorted (latest first) from all 416 videos on @tv2rismdigitalvideos
 const List<EpisodeItem> latestTenVideos = [
@@ -14,7 +14,7 @@ const List<EpisodeItem> latestTenVideos = [
   EpisodeItem(title: '🌸 Sattva Garbhasanskar🌸 | A Film By TV2RISM | Directed by Dr. Mani Bhushan', videoId: '5tIPUbUj_j8', duration: '42:13', description: 'Our **Sattva Garbhasanskar** is a heartfelt concept film that explores the profound journey of motherhood—from conception to childbirth—highlighting the physical, emotional, mental, and spiritual development of both mother and child.  Rooted in ancient wisdom and supported by modern understanding, Garbhasanskar emphasizes the importance of a positive environment, mindful thoughts, healthy habits, and spiritual val...'),
 ];
 
-const List<EpisodeItem> cluster_ai_songs_episodes = [
+const List<EpisodeItem> clusterAiSongsEpisodes = [
   EpisodeItem(title: 'TIRANGA HAMARA - INDEPENDENCE DAY 2026 - AI SONG DIRECTED BY DR MANI BHUSHAN', videoId: 'X2wabxAWVDI', duration: '5:22', description: 'तिरंगा हमारा है 🇮🇳 A Patriotic Musical Tribute to India | Happy INDEPENDENCE DAY 2026  “तिरंगा हमारा है” is a heartfelt patriotic song celebrating the pride, unity, courage and spirit of India.  The song reflects upon the significance of the Indian Tricolour — the courage represented by saffron, the truth and peace represented by white, the prosperity and greenery represented by green, and the eternal journey of t...'),
   EpisodeItem(title: 'DARK TO LIGHT TITLE AI SONG - LYRICS & DIRECTED BY DR MANI BHUSHAN,9848418582', videoId: 'Gnz8S4X7nP4', duration: '3:43', description: 'DUM DUM DUM RE ....DUMARE ... CHALORE .... అడుగు , అడుగు ...నిగ్గదీసి అడుగు  ఏమైందని ... నిజం ఏదని i  .... మనమేటని ...మాటతప్పనని... నిర్భయంగా ...నిజాయితీగా ...అడుగు అడుగు ...నిగ్గదీసి అడుగు ...  చీకటిని చీల్చే వెలుగు లా ... నిజాన్ని చూపే కన్నులా ... జాతిని మేల్కొలిపే పాటలా ... కాంతి వెంట నీడలా ... మరో ప్రమాణానికి ఆదర్శం లా ... జీవన ప్రయాణానికి మార్గదర్శిలా ...  సాగిపో ...సాగిపో ...చైతన్యమా ...అడుగు వేద్దామా ... డా...'),
   EpisodeItem(title: 'CHANDAMAMA RAVE AI SONG - LYRICS & DIRECTED BY DR MANI BHUSHAN', videoId: 'fQpPVLiNojw', duration: '4:07', description: '🌕✨ **గర్భసంస్కార్ AI సాంగ్ – తెలుగు లిరికల్ వీడియో** ✨🌕  🎶 **"చందమామ రావే... జాబిల్లి రావే..."** 🎶  తల్లితనం, ప్రేమ, ఆప్యాయత, సంస్కారాల సారాన్ని ఆవిష్కరించే అద్భుతమైన **AI తెలుగు లిరికల్ సాంగ్** ఇప్పుడు మీ కోసం!  🎬 **సాహిత్యం & దర్శకత్వం:** డా. మణి భూషణ్ 🤖 **AI నిపుణుడు:** ఆదిత్య భూషణ్ 🎞️ **ఎడిటర్:** నీరజ భూషణ్  🌟 అద్భుతమైన **4K Ultra HD** విజువల్స్‌తో 🎵 మధురమైన తెలుగు లిరిక్స్‌తో 💖 ప్రతి కుటుంబం తప్పక చూడాల్సిన ప...'),
@@ -91,7 +91,7 @@ const List<EpisodeItem> cluster_ai_songs_episodes = [
   EpisodeItem(title: 'SIRI SIRI MUVVA - ULTIMATE TALK SHOW FOR CHILDREN EPISODE 1 WEB ORIGINALS DIRECTED BY MANI BHUSHAN', videoId: 'BQjBKMjkv1M', duration: '19:30', description: 'DEAR FRIENDS...TV2RISM...ON THE EVE OF MAHA SHIVARATRI....CELEBRATIONS....PROUDLY RELEASE THE ULTIMATE TALK SHOW FOR CHILDREN...."SIRI SIRI MUVVA", HD WEB ORIGINALS, TALENT IS FRAGRANCE OF SKILL, DIRECTOR, MANI BHUSHAN, 9848418582, EPISODE 1....ONLY ON TV2RISM...PLEASE BLESS US...SUBSCRIBE...TV2RISM NOW... " సిరిసిరిమువ్వ "  చిన్నారుల నాట్యరంగం... ప్రతిభ గల బాలల అంతరంగం... మీ tv2rism లో... మీ అస్సిసులు కోరుకుంటూ.....'),
 ];
 
-const List<EpisodeItem> cluster_tourism_episodes = [
+const List<EpisodeItem> clusterTourismEpisodes = [
   EpisodeItem(title: 'BEST TOURISM FILM ON AP - AI TOURISM - ARAKU INSIGHTS TOURISM - BY DR MANI BHUSHAN', videoId: 'Dqzejzxim9I', duration: '0:53', description: 'WORLD TOURISM DAY 2026 - STATELEVEL ANNUAL EXCELLENCE AWARD FOR BEST TOURISM FILM ON AP - AI TOURISM - ARAKU INSIGHTS TOURISM BY DR MANI BHUSHAN'),
   EpisodeItem(title: 'DIRECTORS DAY 2026 CELEBRATIONS - FULL EVENT - BY DR MANI BHUSHAN', videoId: 'IodurOM8vns', duration: '16:40', description: 'DIRECTORS DAY 2026 CELEBRATIONS AND CHOOSARA BHEEMILI SHORT MOVIE LAUNCH EVENT FULL VIDEO OUT NOW WATCH AND ENJOY...BY DR MANI BHUSHAN FILM DIRECTOR, VISAKHAPATNAM. 9848418582'),
   EpisodeItem(title: 'BEST TOURISM FILM AWARD 2025 - EVENT VIDEO - CHOOSARA BHEEMILI - DIRECTED BY DR MANI BHUSHAN', videoId: 'AXR2xwHKm_w', duration: '8:16', description: 'STATE LEVEL BEST TOURISM FILM AWARD VIDEO'),
@@ -223,7 +223,7 @@ const List<EpisodeItem> cluster_tourism_episodes = [
   EpisodeItem(title: 'DEVALAYA DARSHANAM VIDEO RELEASE FUNCTION', videoId: 'L2eOkDAqbSQ', duration: '0:35', description: 'VISAKHAPATNAM , VIZIANAGARAM, SRIKAKULAM 3 DISTRICTS TEMPLES TOUR GUIDE VIDEO CD...STATE LEVEL BEST AWARD WINNDING VIDEO ...9848418582 CONTACT FOR MORE INFORMATION...ON TOURISM...'),
 ];
 
-const List<EpisodeItem> cluster_devotional_episodes = [
+const List<EpisodeItem> clusterDevotionalEpisodes = [
   EpisodeItem(title: 'TV2RISM AI PRESENTS 8 TH ANNIVERSARY, GRAND AWARDS FESTIVAL, THANKS VISAKHA DIVINE UTSAV 2027', videoId: 'UUpTSOkUd-o', duration: '5:20', description: '19 • 8d ago'),
   EpisodeItem(title: 'మీరే గ్రేట్ అతిధి | Episode 1 | Sri Satti Rama Krishna Reddy Garu | TV2RISM Web Originals', videoId: 'zzsS4rNYzik', duration: '1:12:25', description: '🌟 **TV2RISM WEB ORIGINALS PRESENTS**  # మీరే గ్రేట్ అతిధి | MERE GREAT ATHIDHI ### Episode 1 — Sri Satti Rama Krishna Reddy Garu  ✨ **Mystic Life Explore Show**  What makes a person truly great? Is it wealth, status, or the positive difference they make in the lives of others?  In the first episode of **“మీరే గ్రేట్ అతిధి”**, we bring you the inspiring life journey of **Sri Satti Rama Krishna Reddy Garu** — explor...'),
   EpisodeItem(title: 'DARK TO LIGHT - A MYSTIC INTERVIEW - EP 1 -  A FILM BY DR MANI BHUSHAN', videoId: 't3qU8fwTcsE', duration: '2:31:08', description: '*🌟 మహా ఆహ్వానం 🌟*  ## *"డార్క్ టు లైట్ – ఎ మిస్టిక్ ఇంటర్వ్యూ"*  ### *నూతన వెబ్ సిరీస్ – ఎపిసోడ్ 1*  ### *TV2RISM AI ఛానెల్‌లో గ్రాండ్ ప్రీమియర్*  దైవ ఆశీస్సులతో, అపార ఆనందంతో మేము మిమ్మల్ని, మీ కుటుంబ సభ్యులను, స్నేహితులను మరియు శ్రేయోభిలాషులను *"డార్క్ టు లైట్ – ఎ మిస్టిక్ ఇంటర్వ్యూ"* నూతన వెబ్ సిరీస్ *ఎపిసోడ్ – 1 గ్రాండ్ లాంచ్ కార్యక్రమానికి* హృదయపూర్వకంగా ఆహ్వానిస్తున్నాము.  జీవితంలో చీకటి నుండి వెలుగువైపు, అజ...'),
@@ -272,7 +272,7 @@ const List<EpisodeItem> cluster_devotional_episodes = [
   EpisodeItem(title: 'REPUBLIC DAY WISHES AND SRI SATTI RAMA KRISHNA REDDY PROMO', videoId: '3giiiDTbh5I', duration: '7:30', description: 'DEAR FRIENDS...TV2RISM...PROUDLY PRESENTS... MEELO NENU...WEB ORIGINALS...COMING SOON....A TALK SHOW BY SRI SATTI RAMA KRISHNA REDDY ...WE WISH YOU... A HAPPY REPUBLIC DAY CELEBRATIONS.......A PEOPLE WISHES AND BLESSINGS  ON TV2RISM... WE THANK YOU ONE AND ALL.... BY  DIRECTOR, MANI BHUSHAN, 9848418582, PLEASE BLESS US...SUBSCRIBE...TV2RISM NOW... TODAY PROMO CREDITS: SRI. SATTI RAMAKRISHNA REDDY,AP WAREHOUSING CO...'),
 ];
 
-const List<EpisodeItem> cluster_meelo_nenu_episodes = [
+const List<EpisodeItem> clusterMeeloNenuEpisodes = [
   EpisodeItem(title: 'A Life of Service, A Heart Full of Giving | Smt. V. Annapurnamma | Meelo Nenu Season 2 | Episode 10', videoId: 'xB8VB6LVthA', duration: '19:57', description: 'In this heartfelt episode of Meelo Nenu, we bring you the inspiring story of Smt. Velagada Annapurnamma Garu – a woman whose life is a living example of compassion, simplicity, and social service.  For years, she has dedicated herself to serving people quietly — from feeding the poor to standing beside families in crisis. Her efforts may not always be in the spotlight, but her impact is deeply felt in the hearts o...'),
   EpisodeItem(title: 'Samajam Kosam – Season 2 | Episode 1 | MRJ Charitable Trust | A Shelter of Hope', videoId: 'W835AAb2Gzk', duration: '44:00', description: 'Samajam Kosam is back with Season 2, bringing you powerful real-life stories of organizations that are shaping lives through selfless service. In this first episode, we showcase the inspiring mission of MRJ Charitable Trust, founded by M. Joseph Syambabu Garu, whose work stands as a beacon of hope for hundreds of orphan and tribal students.  📍 Located in Pendurthi, MRJ Charitable Trust is more than a shelter — it\'...'),
   EpisodeItem(title: 'TV2RISM Meelo Nenu Season 2 EP 9 - A Life Film Talk Show | A. Koteswara Rao | #interview', videoId: 'a4au8TNQsJU', duration: '32:29', description: '💼 From Hard Work to Helping Hearts Episode 9 – Meelo Nenu Season 2 Featuring: A. Koteswara Rao Garu – Businessman & People’s Supporter  In this inspiring episode of Meelo Nenu, we bring you the journey of A. Koteswara Rao Garu, a self-made businessman whose story is built on hard work, honesty, and a lifelong commitment to helping others.  Coming from humble beginnings, Koteswara Rao Garu worked day and night to b...'),
@@ -285,7 +285,7 @@ const List<EpisodeItem> cluster_meelo_nenu_episodes = [
   EpisodeItem(title: 'SIRI SIRI MUVVA - ULTIMATE TALK SHOW FOR CHILDREN PROMO BY SRI MV RAGHU', videoId: '5Slz9DG_TBU', duration: '1:12', description: 'DEAR FRIENDS...TV2RISM...PROUDLY PRESENTS THE ULTIMATE TALK SHOW FOR CHILDREN...."SIRI SIRI MUVVA", HD WEB ORIGINALS, TALENT IS FRAGRANCE OF SKILL, DIRECTOR, MANI BHUSHAN, 9848418582, SHOW STARTS SOON....ONLY ON TV2RISM...PLEASE BLESS US...SUBSCRIBE...TV2RISM NOW... " సిరిసిరిమువ్వ "  చిన్నారుల నాట్యరంగం... ప్రతిభ గల బాలల అంతరంగం... ...త్వరలో... మీ tv2rism లో... మీ అస్సిసులు కోరుకుంటూ... మీ మణి భూషణ్,దర్శకుడు,9848...'),
 ];
 
-const List<EpisodeItem> cluster_youth_kids_episodes = [
+const List<EpisodeItem> clusterYouthKidsEpisodes = [
   EpisodeItem(title: 'VEDIKA - SANGAMITRA - SKILL DEVELOPMENT CENTER OPEINING EVENT FULL VIDEO 4K', videoId: 'frHy64eCndE', duration: '1:11:47', description: 'సమాజంలో మార్పుకు శ్రీకారం… చిన్నారుల జీవితాల్లో కొత్త వెలుగులు! 🌟  జువెనైల్ హోమ్‌లో నైపుణ్యాభివృద్ధి కేంద్రం ప్రారంభోత్సవం | సంగమిత్ర సంస్థ & బ్రహ్మకుమారీస్  పిల్లల భవిష్యత్తును మార్చేది వారి గతం కాదు… వారికి అందించే అవకాశాలు, ప్రోత్సాహం, సరైన మార్గదర్శకత్వం! ❤️  జువెనైల్ హోమ్‌లో నివసిస్తున్న చిన్నారుల్లో ఆత్మవిశ్వాసాన్ని పెంపొందించి, వారి ప్రతిభకు పదును పెట్టి, జీవితంలో ఉన్నత లక్ష్యాలను చేరుకునేలా ప్రోత్సహించాలనే...'),
   EpisodeItem(title: 'CHILDRENS DAY CELEBRATIONS - BY DR MANI BHUSHAN,VTTF,TV2RSIM', videoId: 'B0x8V3mlm-0', duration: '1:16:12', description: 'చిల్డ్రన్స్ డే వేడుకలు వి.టి.టి.ఎఫ్. ఆధ్వర్యంలో ఘనంగా నిర్వహణ ==================== విశాఖపట్నం: నగరంలోని ప్రముఖ స్వచ్ఛంద సంస్థ విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ (VTTF) ఆధ్వర్యంలో, వ్యవస్థాపక అధ్యక్షుడు, జాతీయ అవార్డు గ్రహీత డాక్టర్ మణి భూషణ్ గారి నేతృత్వంలో చిల్డ్రన్స్ డే వేడుకలను అంగరంగ వైభవంగా నిర్వహించారు. పండిట్ జవహర్‌లాల్ నెహ్రూ జయంతిని పురస్కరించుకుని ఈ వేడుకలను జరుపుకున్నారు. స్థానిక ప్రముఖుల సమక్షంలో జరిగ...'),
   EpisodeItem(title: 'VYGNIKA   26', videoId: 'VVWRsbG75Ts', duration: '4:06', description: '105 • 10mo ago'),
@@ -299,7 +299,7 @@ const List<EpisodeItem> cluster_youth_kids_episodes = [
   EpisodeItem(title: 'SANKRANTHI CELEBRATIONS - 2023 @ MAMA\'S HOUSE SRIKAKULAM', videoId: 'KVOQBUhlPG8', duration: '8:09', description: 'సంక్రాంతి సంబరాలు - మన సంస్కృతి సంప్రదాయాలు  ========================================== శ్రీకాకుళం మా మామగారి ఇంటిలో జరిగిన సంక్రాంతి పండుగ విశేషాలు ...భావితరాలకు ఆదర్శం  మన పండుగలు ...వాటిని పిల్లలతో ఆనందంగా గడపండి...మర్చిపోలేని తీపిగుర్తులు మీ హృదయాల్లో ముద్రించండి...ఇప్పుడే ఈ వీడియో చుడండి ...సరదాగా ...సంక్రాంతి...  ఇట్లు  మీ డైరెక్టర్ & రైటర్  డాక్టర్ మణి భూషణ్  9848418582  https://youtu.be/KVOQBUhlPG8  FAMILY...'),
 ];
 
-const List<EpisodeItem> cluster_vttf_ngo_episodes = [
+const List<EpisodeItem> clusterVttfNgoEpisodes = [
   EpisodeItem(title: 'FATHERS DAY WISHES TO MY LEGENDRY FATHER SRI R.S.R.SWAMY', videoId: 'UNVy0h5zKbw', duration: '3:32', description: 'తండ్రి ప్రేమ, త్యాగం, మార్గదర్శకత్వం ఎప్పటికీ మరువలేనివి. ఈ ఫాదర్స్ డే సందర్భంగా నా ప్రియ తండ్రి శ్రీ **ఆర్. సీతారామస్వామి గారికి** హృదయపూర్వక నివాళిగా రూపొందించిన ఈ ప్రత్యేక వీడియోను తప్పక వీక్షించండి.  💐 తండ్రి అంటే ప్రేమ... 💐 తండ్రి అంటే త్యాగం... 💐 తండ్రి అంటే జీవితానికి వెలుగుదారి...  నా జీవితానికి ఆదర్శప్రాయుడైన, నాకు ప్రేమను, విలువలను, ధైర్యాన్ని నేర్పిన నా తండ్రి శ్రీ ఆర్. సీతారామస్వామి గారి స్మృతికి అంకిత...'),
   EpisodeItem(title: 'NATIONAL AWARD - Zail Singh  Memorial President Award to Dr Mani Bhushan @ Vijayawada', videoId: 'MKQQhyhEs_0', duration: '15:47', description: 'NATIONAL AWARD - Zail Singh  Memorial President Award to Dr Mani Bhushan @ Vijayawada జ్ఞాని జైల్ సింగ్ పంజాబ్ రాష్ట్రంలోని ఫరీద్ కోట్ జిల్లాలో "సంధవాన్" అనే గ్రామంలో 1916 మే 5 న జన్మించాడు. జైల్ సింగ్ తండ్రి సర్దార్ కిషన్ సింగ్ మంచి దేశభక్తుడు. జైల్ సింగ్ సిక్కుమతానికి సంబంధించి చేసిన కృషి వలన "జ్ఞాని" అని గౌరవించబడ్డాడు. 1956 లో రాజ్యసభ సభ్యుడయ్యాడు.'),
   EpisodeItem(title: 'REASONS WHY NGOS PLAY MAJOR ROLES IN SOCIAL WELFARE - APHRDI - SESSION SPEAKER - DR MANI BHUSHAN', videoId: 'wqf6g1i1RpA', duration: '7:00', description: 'REASONS WHY NGOS PLAY MAJOR ROLES IN SOCIAL WELFARE - APHRDI - SESSION SPEAKER - DR MANI BHUSHAN'),
@@ -325,7 +325,7 @@ const List<EpisodeItem> cluster_vttf_ngo_episodes = [
   EpisodeItem(title: 'TV2RISM PROMO 1-1-2019 DIRECTED BY MANI BHUSHAN', videoId: '_T4yUvzbD_s', duration: '4:14', description: 'We are very happy to release the TV2RISM PROMO on the Eve of New Year 2019...watch and bless us.... by Mani Bhushan, Director, 9848418582'),
 ];
 
-const List<EpisodeItem> cluster_business_events_episodes = [
+const List<EpisodeItem> clusterBusinessEventsEpisodes = [
   EpisodeItem(title: 'AARYA JANANI GLIMPSES FILM - DIRECTED BY DR MANI BHUSHAN', videoId: 'bku_qCTwM8w', duration: '2:04', description: '296 • 6mo ago'),
   EpisodeItem(title: 'AYUR DHAN - HEALTH BUSINESS EVENT BY DR MANI BHUSHAN', videoId: 'Inct9rkXx-E', duration: '52:31', description: '38 • 8mo ago'),
   EpisodeItem(title: 'AI SOFT  - DIGITAL CLASSIFIED WEBSITES LAUNCH EVENT - BY DR MANI BHUSHAN,9848418582', videoId: 'X3kxM6oBaOA', duration: '49:09', description: 'AI SOFT  - DIGITAL CLASSIFIED WEBSITES LAUNCH EVENT - BY DR MANI BHUSHAN,9848418582'),
@@ -468,7 +468,7 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['AI Songs', 'Music', 'Originals', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_ai_songs_episodes,
+    episodes: clusterAiSongsEpisodes,
   ),
   WebSeriesModel(
     id: 'cluster-tourism',
@@ -477,7 +477,7 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['Tourism', 'Originals', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_tourism_episodes,
+    episodes: clusterTourismEpisodes,
   ),
   WebSeriesModel(
     id: 'cluster-devotional',
@@ -486,7 +486,7 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['Devotional', 'Cultural', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_devotional_episodes,
+    episodes: clusterDevotionalEpisodes,
   ),
   WebSeriesModel(
     id: 'cluster-meelo-nenu',
@@ -495,7 +495,7 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['Web Series', 'Originals', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_meelo_nenu_episodes,
+    episodes: clusterMeeloNenuEpisodes,
   ),
   WebSeriesModel(
     id: 'cluster-youth-kids',
@@ -504,7 +504,7 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['Web Series', 'Cultural', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_youth_kids_episodes,
+    episodes: clusterYouthKidsEpisodes,
   ),
   WebSeriesModel(
     id: 'cluster-vttf-ngo',
@@ -513,7 +513,7 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['Originals', 'Cultural', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_vttf_ngo_episodes,
+    episodes: clusterVttfNgoEpisodes,
   ),
   WebSeriesModel(
     id: 'cluster-business-events',
@@ -522,6 +522,6 @@ const List<WebSeriesModel> channelClusteredSeries = [
     genre: ['Originals', 'Channel Videos'],
     year: 'Latest First',
     featured: false,
-    episodes: cluster_business_events_episodes,
+    episodes: clusterBusinessEventsEpisodes,
   ),
 ];
