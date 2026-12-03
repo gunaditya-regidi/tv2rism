@@ -4,7 +4,13 @@ class EpisodeItem {
   final String title;
   final String videoId;
   final String duration;
-  const EpisodeItem({required this.title, required this.videoId, required this.duration});
+  final String? description;
+  const EpisodeItem({
+    required this.title,
+    required this.videoId,
+    required this.duration,
+    this.description,
+  });
 }
 
 class WebSeriesModel {
@@ -38,6 +44,7 @@ const List<WebSeriesModel> ottSeriesList = [
       EpisodeItem(title: 'Official Digital Videos Showcase', videoId: 'Dqzejzxim9I', duration: ''),
     ],
   ),
+  ...channelClusteredSeries,
   WebSeriesModel(
     id: '1',
     title: 'AI Powered Songs',
@@ -231,14 +238,5 @@ const List<WebSeriesModel> ottSeriesList = [
     episodes: [
       EpisodeItem(title: 'Episode 1', videoId: 'NMrqMKxIMdA', duration: ''),
     ],
-  ),
-  WebSeriesModel(
-    id: '13',
-    title: 'TV2RISM Digital Videos — Full Channel Library (416 Videos)',
-    description: 'Complete archive of all 416 videos from @tv2rismdigitalvideos on YouTube — including AI Tourism films, devotional specials, interviews, events, awards, and documentaries.',
-    genre: ['Originals', 'Tourism', 'AI Songs', 'Devotional', 'Cultural', 'Channel Videos'],
-    year: '2017-2027',
-    featured: false,
-    episodes: channelAllVideos,
   ),
 ];

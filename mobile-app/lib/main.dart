@@ -468,9 +468,14 @@ class _VideoPlayerSheetState extends State<_VideoPlayerSheet> {
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: HeritageColors.textDark),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  widget.description,
-                  style: const TextStyle(fontSize: 13, height: 1.5, color: HeritageColors.textMuted),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 150),
+                  child: SingleChildScrollView(
+                    child: Text(
+                      widget.description,
+                      style: const TextStyle(fontSize: 13, height: 1.5, color: HeritageColors.textMuted),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
@@ -749,7 +754,7 @@ class _OttTabScreenState extends State<OttTabScreen> {
                               context,
                               videoId: ep.videoId,
                               title: ep.title,
-                              description: series.description,
+                              description: (ep.description != null && ep.description!.isNotEmpty) ? ep.description! : series.description,
                               seriesTitle: series.title,
                             ),
                             child: Container(
@@ -1334,61 +1339,98 @@ class ContactTabScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 16),
       children: [
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: HeritageColors.gold, width: 2),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Get In Touch', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: HeritageColors.textDark)),
-              const SizedBox(height: 6),
-              const Text(
-                'TV2RISM AI • Digital Videos AI Labs • Visakha Travel & Tourism Foundation (VTTF)',
-                style: TextStyle(fontSize: 13, color: HeritageColors.textMuted),
-              ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: () => launchUrl(Uri.parse('tel:9848418582')),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: HeritageColors.rust,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
-                      side: const BorderSide(color: HeritageColors.brightGold),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: HeritageColors.gold, width: 2),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Get In Touch', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: HeritageColors.textDark)),
+                const SizedBox(height: 6),
+                const Text(
+                  'TV2RISM AI • Digital Videos AI Labs • Visakha Travel & Tourism Foundation (VTTF)',
+                  style: TextStyle(fontSize: 13, color: HeritageColors.textMuted),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: () => launchUrl(Uri.parse('tel:9848418582')),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: HeritageColors.rust,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                        side: const BorderSide(color: HeritageColors.brightGold),
+                      ),
                     ),
+                    icon: const Icon(Icons.call, color: HeritageColors.brightGold),
+                    label: const Text('Call +91 98484 18582', style: TextStyle(fontWeight: FontWeight.w800)),
                   ),
-                  icon: const Icon(Icons.call, color: HeritageColors.brightGold),
-                  label: const Text('Call +91 98484 18582', style: TextStyle(fontWeight: FontWeight.w800)),
                 ),
-              ),
-              const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () => launchUrl(Uri.parse('https://wa.me/919848418582'), mode: LaunchMode.externalApplication),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: const BorderSide(color: HeritageColors.gold, width: 1.5),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        // Full-width landscape banner under the phone number
+        Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            border: Border.symmetric(
+              horizontal: BorderSide(color: HeritageColors.gold, width: 2),
+            ),
+          ),
+          child: AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Image.asset(
+              'assets/images/intro_banner.jpg',
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: HeritageColors.gold, width: 2),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => launchUrl(Uri.parse('https://wa.me/919848418582'), mode: LaunchMode.externalApplication),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      side: const BorderSide(color: HeritageColors.gold, width: 1.5),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                    ),
+                    icon: const Icon(Icons.chat, color: Colors.green),
+                    label: const Text('WhatsApp TV2RISM AI', style: TextStyle(fontWeight: FontWeight.w800, color: HeritageColors.textDark)),
                   ),
-                  icon: const Icon(Icons.chat, color: Colors.green),
-                  label: const Text('WhatsApp TV2RISM AI', style: TextStyle(fontWeight: FontWeight.w800, color: HeritageColors.textDark)),
                 ),
-              ),
-              const Divider(height: 28),
-              const Text('Email: talentcomputers2013@gmail.com', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 4),
-              const Text('Location: Visakhapatnam, Andhra Pradesh, India', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-            ],
+                const Divider(height: 28),
+                const Text('Email: talentcomputers2013@gmail.com', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 4),
+                const Text('Location: Visakhapatnam, Andhra Pradesh, India', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              ],
+            ),
           ),
         ),
       ],
