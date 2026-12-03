@@ -171,16 +171,9 @@ class IntroOnboardingScreen extends StatelessWidget {
       icon: Icons.live_tv_rounded,
     ),
     (
-      badge: 'Discover Andhra & India',
-      title: '4K Originals & Divine Darshans',
-      subtitle: 'Experience Visakhapatnam, Araku Valley, Borra Caves, and sacred South Indian temples.',
-      bg: 'assets/images/bg_hero.jpg',
-      icon: Icons.auto_awesome,
-    ),
-    (
       badge: '25+ Years • 8-Time State Awardee',
-      title: 'VTTF CSR & Heritage Legacy',
-      subtitle: 'Join “Krishnam Vande Jagadgurum” and explore 25+ years of state-honored storytelling.',
+      title: '4K Originals, Shorts & VTTF CSR',
+      subtitle: 'Watch 416+ channel videos, YouTube Shorts, and explore “Krishnam Vande Jagadgurum”.',
       bg: 'assets/images/bg_temple.jpg',
       icon: Icons.emoji_events,
     ),
@@ -204,11 +197,11 @@ class IntroOnboardingScreen extends StatelessWidget {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  Row(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
@@ -235,91 +228,124 @@ class IntroOnboardingScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Spacer(),
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [HeritageColors.gold, HeritageColors.rust]),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: HeritageColors.brightGold, width: 2),
+                ),
+                const Spacer(),
+                // Full-width landscape banner above the icon for both slides
+                Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    border: Border.symmetric(
+                      horizontal: BorderSide(color: HeritageColors.brightGold, width: 1.5),
                     ),
-                    child: Icon(slide.icon, color: Colors.white, size: 38),
+                    boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 14)],
                   ),
-                  const SizedBox(height: 18),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: HeritageColors.rust,
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: HeritageColors.brightGold),
-                    ),
-                    child: Text(
-                      slide.badge.toUpperCase(),
-                      style: const TextStyle(color: HeritageColors.brightGold, fontSize: 11, fontWeight: FontWeight.w800),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: Image.asset(
+                      'assets/images/intro_banner.jpg',
+                      width: double.infinity,
+                      fit: BoxFit.cover,
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  Text(
-                    slide.title,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900, height: 1.2),
+                ),
+                const SizedBox(height: 18),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(colors: [HeritageColors.gold, HeritageColors.rust]),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: HeritageColors.brightGold, width: 2),
+                        ),
+                        child: Icon(slide.icon, color: Colors.white, size: 34),
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: HeritageColors.rust,
+                          borderRadius: BorderRadius.circular(30),
+                          border: Border.all(color: HeritageColors.brightGold),
+                        ),
+                        child: Text(
+                          slide.badge.toUpperCase(),
+                          style: const TextStyle(color: HeritageColors.brightGold, fontSize: 11, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        slide.title,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900, height: 1.2),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        slide.subtitle,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Color(0xFFFAEFE1), fontSize: 13.5, height: 1.45),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    slide.subtitle,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Color(0xFFFAEFE1), fontSize: 14, height: 1.5),
-                  ),
-                  const Spacer(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(_slides.length, (idx) {
-                      final active = idx == currentIndex;
-                      return GestureDetector(
-                        onTap: () => onPageChanged(idx),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          height: 8,
-                          width: active ? 28 : 8,
-                          decoration: BoxDecoration(
-                            color: active ? HeritageColors.brightGold : Colors.white38,
-                            borderRadius: BorderRadius.circular(10),
+                ),
+                const Spacer(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(_slides.length, (idx) {
+                          final active = idx == currentIndex;
+                          return GestureDetector(
+                            onTap: () => onPageChanged(idx),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              height: 8,
+                              width: active ? 28 : 8,
+                              decoration: BoxDecoration(
+                                color: active ? HeritageColors.brightGold : Colors.white38,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            if (currentIndex < _slides.length - 1) {
+                              onPageChanged(currentIndex + 1);
+                            } else {
+                              onFinish();
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: HeritageColors.warmAmber,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                              side: const BorderSide(color: HeritageColors.brightGold, width: 1.5),
+                            ),
+                          ),
+                          icon: const Icon(Icons.arrow_forward_rounded, color: HeritageColors.brightGold),
+                          label: Text(
+                            currentIndex < _slides.length - 1 ? 'Next Slide' : 'Start Watching OTT',
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                           ),
                         ),
-                      );
-                    }),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        if (currentIndex < _slides.length - 1) {
-                          onPageChanged(currentIndex + 1);
-                        } else {
-                          onFinish();
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: HeritageColors.warmAmber,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                          side: const BorderSide(color: HeritageColors.brightGold, width: 1.5),
-                        ),
                       ),
-                      icon: const Icon(Icons.arrow_forward_rounded, color: HeritageColors.brightGold),
-                      label: Text(
-                        currentIndex < _slides.length - 1 ? 'Next Slide' : 'Start Watching OTT',
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-                      ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
@@ -483,7 +509,7 @@ class _OttTabScreenState extends State<OttTabScreen> {
   int _heroSlide = 0;
   Timer? _timer;
 
-  static const _genres = ['All', 'Tourism', 'Originals', 'Web Series', 'AI Songs', 'Devotional', 'Cultural'];
+  static const _genres = ['All', 'Channel Videos', 'Tourism', 'Originals', 'Web Series', 'AI Songs', 'Devotional', 'Cultural'];
 
   List<WebSeriesModel> get _featured => ottSeriesList.where((s) => s.featured).toList();
 

@@ -1,3 +1,5 @@
+import 'channel_videos_data.dart';
+
 class EpisodeItem {
   final String title;
   final String videoId;
@@ -229,5 +231,14 @@ const List<WebSeriesModel> ottSeriesList = [
     episodes: [
       EpisodeItem(title: 'Episode 1', videoId: 'NMrqMKxIMdA', duration: ''),
     ],
+  ),
+  WebSeriesModel(
+    id: '13',
+    title: 'TV2RISM Digital Videos — Full Channel Library (416 Videos)',
+    description: 'Complete archive of all 416 videos from @tv2rismdigitalvideos on YouTube — including AI Tourism films, devotional specials, interviews, events, awards, and documentaries.',
+    genre: ['Originals', 'Tourism', 'AI Songs', 'Devotional', 'Cultural', 'Channel Videos'],
+    year: '2017-2027',
+    featured: false,
+    episodes: channelAllVideos,
   ),
 ];
