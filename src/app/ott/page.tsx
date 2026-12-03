@@ -228,6 +228,16 @@ export default function OttPage() {
                   <Icon icon="tabler:brand-youtube-filled" className="w-4 h-4 text-red-600" />
                   <span>Watch on YouTube</span>
                 </a>
+
+                <a
+                  href="https://github.com/gunaditya-regidi/tv2rism/releases/download/apk-latest/TV2RISM-AI-OTT.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#3a1300] text-[#fed777] font-bold text-xs border-2 border-[#fed777] shadow-md hover:bg-[#521c01] transition-all"
+                >
+                  <Icon icon="tabler:brand-android" className="w-4 h-4 text-[#fed777]" />
+                  <span>Download Android App (.apk)</span>
+                </a>
               </div>
 
               {/* Carousel Indicators */}
