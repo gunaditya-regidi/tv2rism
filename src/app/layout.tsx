@@ -40,6 +40,14 @@ export default function RootLayout({
     <html lang='en' suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#3a1300" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/images/logo/icon-192.png" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); }); }`,
+          }}
+        />
       </head>
       <body className={`${plusJakartaSans.className} ${cinzel.variable} ${marcellus.variable} ${playfairDisplay.variable} ${plusJakartaSans.variable}`}>
         <ThemeProvider

@@ -1,0 +1,25 @@
+{
+  "name": "TV2RISM AI OTT",
+  "short_name": "TV2RISM OTT",
+  "description": "TV2RISM AI — Cinema, Culture, Devotional & AI Tourism OTT Platform",
+  "start_url": "/ott",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7eedf",
+  "theme_color": "#3a1300",
+  "icons": [
+    {
+      "src": "/images/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
