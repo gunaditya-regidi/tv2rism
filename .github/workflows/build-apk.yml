@@ -36,6 +36,7 @@ jobs:
         working-directory: mobile-app
         run: |
           flutter create --org in.tv2rismai --project-name tv2rism_ott --platforms android .
+          rm -f test/widget_test.dart
           sed -i 's/android:label="tv2rism_ott"/android:label="TV2RISM AI OTT"/' android/app/src/main/AndroidManifest.xml
           grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || \
             sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
