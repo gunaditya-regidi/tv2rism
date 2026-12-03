@@ -51,13 +51,11 @@ const Header: React.FC = () => {
   const navItems = [
     { label: 'Home', href: '/' },
     { label: 'Divine Utsav 2027', href: '/thanks-visakha-divine-utsav-2027' },
-    { label: 'Explore India', href: '/#explore-india' },
-    { label: 'Tourism Videos', href: '/#tourism-videos' },
+    { label: 'CSR Activities', href: '/krishnam-vande-jagadgurum' },
+    { label: 'Press Gallery', href: '/press-gallery' },
     { label: 'TV2RISM OTT', href: '/ott' },
     { label: 'AI Labs', href: '/#services' },
-    { label: 'Archives', href: '/#archives' },
     { label: 'About Us', href: '/#about' },
-    { label: 'Contact', href: '/contact' },
   ]
 
   const isItemActive = (href: string) => {
@@ -72,7 +70,7 @@ const Header: React.FC = () => {
   }
 
   return (
-    <header className={`site-header ${sticky ? 'sticky-scrolled' : ''}`}>
+    <>
       {/* 1. Top Bar */}
       <div className="header-topbar">
         <div className="topbar-container">
@@ -94,8 +92,9 @@ const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Main Navbar */}
-      <nav className="header-navbar">
+      <header className={`site-header ${sticky ? 'sticky-scrolled' : ''}`}>
+        {/* 2. Floating Main Navbar */}
+        <nav className="header-navbar">
         <div className="navbar-container">
           
           {/* Brand Logo & Title */}
@@ -152,7 +151,7 @@ const Header: React.FC = () => {
           {/* Action CTA */}
           <div className="header-actions">
             <Link href="/contact" className="btn-header-cta">
-              <span>Contact Us</span>
+              <span>Get In Touch</span>
               <Icon icon="tabler:arrow-right" className="w-4 h-4" />
             </Link>
           </div>
@@ -221,6 +220,7 @@ const Header: React.FC = () => {
         </div>
       </div>
     </header>
+    </>
   )
 }
 

@@ -312,6 +312,21 @@ const Footer: FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/krishnam-vande-jagadgurum" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> CSR Activities (Krishnam Vande)
+                </Link>
+              </li>
+              <li>
+                <Link href="/press-gallery" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Press Gallery &amp; Archives
+                </Link>
+              </li>
+              <li>
+                <Link href="/thanks-visakha-divine-utsav-2027" className="footer-nav-link">
+                  <span className="footer-link-bullet">✦</span> Divine Utsav 2027
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="footer-nav-link">
                   <span className="footer-link-bullet">✦</span> Contact Us
                 </Link>

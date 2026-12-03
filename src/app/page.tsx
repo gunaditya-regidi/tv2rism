@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Icon } from '@iconify/react'
 import { servicesData, aiLabStats, industriesData } from '@/app/api/data'
+import { allArchivesGallery, spiritualHeritageItems } from '@/data/vttfGallery'
 
 export default function Home() {
   const [slotGroup, setSlotGroup] = useState(0)
@@ -16,323 +17,7 @@ export default function Home() {
     categoryLabel?: string
   } | null>(null)
 
-  const galleryItems = [
-    {
-      id: 'g-ap-award-2025',
-      src: '/images/press-new/nigha-aajtak-ap-award-2025-chandrababu-naidu.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'AP State Award 2025',
-      titleEn: 'AP State Tourism Award 2025 - Presented by Hon’ble CM Nara Chandrababu Naidu',
-      titleTe: 'ముఖ్యమంత్రి శ్రీ నారా చంద్రబాబు నాయుడు గారి చేతుల మీదుగా రాష్ట్ర పర్యాటక పురస్కారం 2025',
-      descEn: 'Felicitation of Dr. Mani Bhushan by CM Sri Nara Chandrababu Naidu and Tourism Minister Kandula Durgesh at Tummalapalli Kalakshetram, Vijayawada for the tourism film "Bheemili".'
-    },
-    {
-      id: 'g-ttd-deepapooja',
-      src: '/images/divine-utsav/ttd-maha-lakshmi-deepapooja-vuda-park.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: '8th Anniversary Launch',
-      titleEn: 'Brochure Launch at TTD Maha Lakshmi Deepapooja (VUDA Park, Vizag)',
-      titleTe: 'టీటీడీ మహాలక్ష్మి దీపపూజ వేదికపై బ్రోచర్ ఆవిష్కరణ (వుడా పార్క్, విశాఖ)',
-      descEn: 'Joint launch by Dr. Hema Rao, Veeru Mama, Dr. Mani Bhushan & Artists in partnership with TTD and Hyway Ventures.'
-    },
-    {
-      id: 'g-greater-today',
-      src: '/images/press-new/greater-today-daspalla-raghavendra-rao.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Greater Today Daily',
-      titleEn: 'Greater Today: "థాంక్స్ విశాఖ డివైన్ ఉత్సవ్ పోస్టర్ విడుదల"',
-      titleTe: 'హోటల్ దసపల్లా ఎండీ రాఘవేంద్రరావు చేతుల మీదుగా పోస్టర్ విడుదల',
-      descEn: 'Hotel Daspalla MD Raghavendra Rao and Dr. Mani Bhushan launching the historic Divine Utsav poster.'
-    },
-    {
-      id: 'g-sudinam-swami',
-      src: '/images/press-new/sudinam-sarada-peetham-swaroopanandendra.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Sudinam Daily',
-      titleEn: 'Sudinam: Digital Brochure Launch by Sarada Peetham Pontiff Swaroopanandendra Saraswati',
-      titleTe: 'శ్రీ శారదాపీఠం అధిపతి శ్రీ స్వరూపానందేంద్ర సరస్వతి చేతుల మీదుగా బ్రోచర్ ఆవిష్కరణ',
-      descEn: 'His Holiness Sri Sri Sri Swaroopanandendra Saraswati Mahaswamiji blessing and launching TV2RISM digital brochure.'
-    },
-    {
-      id: 'g-visakha-today-4th',
-      src: '/images/press-new/visakha-today-4th-anniversary.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Visakha Today Daily',
-      titleEn: 'Visakha Today: "అంగరంగ వైభవంగా థాంక్స్ విశాఖ డివైన్ ఉత్సవ్"',
-      titleTe: 'విశాఖ టుడే: ఘనంగా 4వ వార్షికోత్సవ వేడుకలు (దసపల్లా వేదిక)',
-      descEn: 'Grand coverage of the 4th anniversary celebrations and state tourism felicitations.'
-    },
-    {
-      id: 'g-local-times-3rd',
-      src: '/images/press-new/local-times-3rd-anniversary.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Local Times Daily',
-      titleEn: 'Local Times: "టీవీ టూరిజం మూడవ వార్షికోత్సవం - మణి భూషణ్ విశాఖ డివైన్ ఉత్సవ్ 2022"',
-      titleTe: 'లోకల్ టైమ్స్: 3వ వార్షికోత్సవం ప్రత్యేక కథనం (2022)',
-      descEn: 'Extensive press report highlighting digital tourism leadership and social contributions.'
-    },
-    {
-      id: 'g-visakha-samacharam-3rd',
-      src: '/images/press-new/visakha-samacharam-3rd-anniversary.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Visakha Samacharam',
-      titleEn: 'Visakha Samacharam: "వైభవంగా టీవీ టూరిజం మూడవ వార్షికోత్సవం"',
-      titleTe: 'విశాఖ సమాచారం: పర్యాటక రంగ అభివృద్ధికి కృషి',
-      descEn: 'Statewide media reporting on TV2RISM 3rd anniversary conclave.'
-    },
-    {
-      id: 'g-5th-anniversary',
-      src: '/images/celebration-new/i-love-tv2rism-5th-anniversary.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: '5th Anniversary',
-      titleEn: '5th Anniversary Celebrations: "I ❤️ TV2RISM" Milestone Convocation',
-      titleTe: '5వ వార్షికోత్సవ వేడుక: "ఐ లవ్ టీవీ2రిజం" ప్రస్థానం',
-      descEn: 'Celebration with team members, filmmakers, and cultural leaders across Andhra Pradesh.'
-    },
-    {
-      id: 'g-brahma-kumaris',
-      src: '/images/celebration-new/brahma-kumaris-award-stage.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'Stage Felicitation',
-      titleEn: 'National Seva Samman Award with Brahma Kumaris Leadership',
-      titleTe: 'బ్రహ్మకుమారీస్ ప్రముఖుల సమక్షంలో పురస్కార ప్రదానం',
-      descEn: 'Felicitation of social contributors, artists, and tourism champions.'
-    },
-    {
-      id: 'g-golden-trophy',
-      src: '/images/celebration-new/golden-trophy-felicitation.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'Trophy Presentation',
-      titleEn: 'Grand Awards Festival Golden Trophy Presentation',
-      titleTe: 'స్వర్ణ ట్రోఫీ పురస్కార ప్రదాన మహోత్సవం',
-      descEn: 'Honoring lifelong dedication to culture, tourism media, and public service.'
-    },
-    {
-      id: 'g-prime-tv2',
-      src: '/images/celebration-new/prime-tv2-launch-balloons.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Brand Launch',
-      titleEn: 'Prime TV 2 & TV2RISM Digital Broadcast Channel Launch',
-      titleTe: 'ప్రైమ్ టీవీ 2 & టీవీ2రిజం డిజిటల్ ఛానల్ ఆవిష్కరణ',
-      descEn: 'Inauguration of multi-language digital tourism and cultural broadcasting.'
-    },
-    {
-      id: 'g-krishnam-vande',
-      src: '/images/krishnam-vande/krishnam-vande-campaign-banner-full.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Spiritual Movement',
-      titleEn: '“Krishnam Vande Jagadgurum” - Free Krishna Idol to Every Home (VTTF)',
-      titleTe: '“కృష్ణం వందే జగద్గురుమ్” – ప్రతి ఇంటికీ ఉచితంగా శ్రీకృష్ణ ప్రతిమ!',
-      descEn: 'VTTF founder Dr. Mani Bhushan & Vice President Sri Aditya Bhushan launching the historic devotional movement. Contact: 9848418582.'
-    },
-    {
-      id: 'g-milestones',
-      src: '/images/celebration/journey-milestones-poster.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: '8th Anniversary',
-      titleEn: 'TV2RISM 8-Year Successful Journey (2019-2027) & Milestones',
-      titleTe: 'టీవీ2రిజం 8 సంవత్సరాల విజయ ప్రస్థానం (2019 - 2027) & మైలురాళ్ళు',
-      descEn: 'Commemorating 8 years of tourism media leadership and the legacy of 2023, 2024, 2025 Vizag anniversary convocations.'
-    },
-    {
-      id: 'g-awards-fest',
-      src: '/images/celebration/grand-awards-festival-banner.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Seva Samman 2027',
-      titleEn: 'Grand Awards Festival - National Seva Samman Award 2027',
-      titleTe: 'గ్రాండ్ అవార్డ్స్ ఫెస్టివల్ - నేషనల్ సేవా సమ్మాన్ అవార్డ్స్ 2027',
-      descEn: 'Conducting on Jan 1, 2027 on the eve of New Year. Recognizing extraordinary contributions to society and tourism. Contact: 9848418582.'
-    },
-    {
-      id: 'g-launch-stephanie',
-      src: '/images/celebration/official-launch-stephanie.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Official Launch',
-      titleEn: 'Official Launch with International Artist Stephanie Renee dos Santos',
-      titleTe: 'అంతర్జాతీయ కళాకారిణి స్టేఫినీ రెనీ డోస్ శాంతోస్ సమక్షంలో లాంచ్',
-      descEn: 'Official launch ceremony at TV2RISM AI Admin Office, MVP Colony Sector-1, Visakhapatnam.'
-    },
-    {
-      id: 'g-vvip-pass',
-      src: '/images/celebration/vvip-entry-pass-2027.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Official Pass',
-      titleEn: 'VVIP Entry Pass - Admits One (1 January 2027)',
-      titleTe: 'వి.వి.ఐ.పి ఎంట్రీ పాస్ - నూతన సంవత్సర వేడుకలు (1-1-2027)',
-      descEn: 'Official invitation and admission pass for state dignitaries, awardees, and festival participants.'
-    },
-    {
-      id: 'g-srujana',
-      src: '/images/celebration/miss-universe-india-dr-srujana.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Guest of Honour',
-      titleEn: 'Dr. Srujana (Forever Miss Universe India Winner) & Dr. Mani Bhushan',
-      titleTe: 'మిస్ యూనివర్స్ ఇండియా డా. సృజన దేవి & డా. మణి భూషణ్ సంయుక్త సందేశం',
-      descEn: 'Guest of Honour announcement uniting hands to promote Vizag and India tourism worldwide.'
-    },
-    {
-      id: 'g-officials',
-      src: '/images/celebration/officials-brochure-launch.jpg',
-      category: 'anniversary' as const,
-      categoryLabel: 'Brochure Release',
-      titleEn: 'District Tourism & APTDC Officials Unveiling Award Brochure',
-      titleTe: 'జిల్లా పర్యాటక శాఖ & ఏపీటీడీసీ అధికారులు బ్రోచర్ ఆవిష్కరణ',
-      descEn: 'Official unveiling of the National Seva Samman Award 2027 brochure by government and tourism leaders.'
-    },
-    {
-      id: 'g-news-leader',
-      src: '/images/celebration/news-leader-seva-samman.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Press Clipping',
-      titleEn: 'News Leader Daily: "విశాఖలో నేషనల్ సేవా సమ్మాన్ అవార్డ్స్-2027 కు శ్రీకారం"',
-      titleTe: 'న్యూస్‌లీడర్ దినపత్రిక: నేషనల్ సేవా సమ్మాన్ అవార్డ్స్-2027',
-      descEn: 'Wide coverage of the upcoming 8th anniversary celebrations and brochure release by APTDC officials.'
-    },
-    {
-      id: 'g-mbc-news',
-      src: '/images/celebration/mbc-premium-news-launch.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Press Clipping',
-      titleEn: 'MBC Premium News: "టీవీ2రిజం ఏఐ 8వ వార్షికోత్సవ బ్రోచర్‌ను ఘనంగా ఆవిష్కరించిన అధికారులు"',
-      titleTe: 'ఎం.బి.సి ప్రీమియం న్యూస్: అధికారులు ఘనంగా బ్రోచర్ ఆవిష్కరణ',
-      descEn: 'Front page coverage highlighting national recognition for local talent and brands.'
-    },
-    {
-      id: 'g-eenadu',
-      src: '/images/archive/press-eenadu-mani-bhushan.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Eenadu Daily',
-      titleEn: 'Eenadu Daily: "మణి భూషణ్ కు బెస్ట్ టూరిజం సర్వీస్ అవార్డు"',
-      titleTe: 'ఈనాడు దినపత్రిక: బెస్ట్ టూరిజం సర్వీస్ అవార్డు',
-      descEn: 'Eenadu report on Dr. Mani Bhushan receiving the state best tourism service honor.'
-    },
-    {
-      id: 'g-vijayabhanu',
-      src: '/images/archive/press-vijayabhanu-virtual-tour.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Vijayabhanu Daily',
-      titleEn: 'Vijayabhanu Daily: "వర్చువల్ టూర్ చిత్రాల రూపకర్త"',
-      titleTe: 'విజయభాను దినపత్రిక: వర్చువల్ టూర్ రూపకర్త',
-      descEn: 'Pioneering early 360 virtual tours of pilgrim destinations and sacred temples across Andhra.'
-    },
-    {
-      id: 'g-prajasakti',
-      src: '/images/archive/press-prajasakti-siri-muvva.jpg',
-      category: 'press' as const,
-      categoryLabel: 'Prajasakti Daily',
-      titleEn: 'Prajasakti Daily: "సిరి సిరి మువ్వ & సాంస్కృతిక వేడుకలు"',
-      titleTe: 'ప్రజాశక్తి దినపత్రిక: సిరి సిరి మువ్వ వేడుకలు',
-      descEn: 'Celebrating indigenous Telugu art forms, classical dance, and grassroots talents.'
-    },
-    {
-      id: 'g-ap-award-stage-2019',
-      src: '/images/archive/ap-tourism-award-2019-stage.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'State Award 2019',
-      titleEn: 'AP State Tourism Excellence Award 2019 - Stage Ceremony',
-      titleTe: 'ఆంధ్రప్రదేశ్ రాష్ట్ర పర్యాటక పురస్కారం 2019 వేదిక',
-      descEn: 'Presented by Government of Andhra Pradesh at Bhavani Island, Vijayawada.'
-    },
-    {
-      id: 'g-ap-award-2003',
-      src: '/images/archive/ap-state-award-2003.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'State Award 2003',
-      titleEn: 'First AP State Tourism Award (2003) - Gold Trophy',
-      titleTe: 'మొదటి రాష్ట్ర పర్యాటక అవార్డు (2003) - స్వర్ణ ట్రోఫీ',
-      descEn: 'Recognized by AP Tourism for pioneering audio-visual media in regional tourism.'
-    },
-    {
-      id: 'g-ap-award-2005',
-      src: '/images/archive/ap-state-award-2005.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'State Award 2005',
-      titleEn: 'AP State Tourism Award (2005) - Documentary Excellence',
-      titleTe: 'రాష్ట్ర పర్యాటక అవార్డు (2005) - డాక్యుమెంటరీ ప్రతిభ',
-      descEn: 'Awarded for regional cultural documentation and heritage showcases.'
-    },
-    {
-      id: 'g-ap-award-2006',
-      src: '/images/archive/ap-state-award-2006.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'State Award 2006',
-      titleEn: 'AP State Tourism Award (2006) - Destination Media',
-      titleTe: 'రాష్ట్ర పర్యాటక అవార్డు (2006) - డిజిటల్ మీడియా',
-      descEn: 'Honoring breakthrough digital tourist guides and video content.'
-    },
-    {
-      id: 'g-ap-award-2019',
-      src: '/images/archive/ap-state-award-2019.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'State Award 2019',
-      titleEn: 'AP State Tourism Award (2019) - 4th State Honor',
-      titleTe: '4వ రాష్ట్ర పర్యాటక పురస్కారం (2019)',
-      descEn: 'Marking 4 prestigious state-level tourism honors awarded to Dr. Mani Bhushan.'
-    },
-    {
-      id: 'g-sanghamitra',
-      src: '/images/archive/sanghamitra-award-presentation.jpg',
-      category: 'awards' as const,
-      categoryLabel: 'Civic Award',
-      titleEn: 'Sanghamitra Puraskaram presented by Sri Dronamraju Srinivasa Rao',
-      titleTe: 'శ్రీ ద్రోణంరాజు శ్రీనివాసరావు చేతుల మీదుగా సంఘమిత్ర పురస్కారం',
-      descEn: 'VMRDA Chairman felicitating Dr. Mani Bhushan for sustained contributions to Visakhapatnam.'
-    },
-    {
-      id: 'g-film-sabarimala',
-      src: '/images/archive/film-chusara-visakha-sabarimala.jpg',
-      category: 'films' as const,
-      categoryLabel: 'Devotional Film',
-      titleEn: 'Chusara Visakha to Sabarimala - Iconic Pilgrimage Documentary',
-      titleTe: 'చూసారా విశాఖ నుంచి శబరిమల యాత్ర - ప్రసిద్ధ భక్తి డాక్యుమెంటరీ',
-      descEn: 'Acclaimed devotional journey film capturing the sacred route from Vizag to Sabarimala.'
-    },
-    {
-      id: 'g-film-beach',
-      src: '/images/archive/film-beach-road-shoot.jpg',
-      category: 'films' as const,
-      categoryLabel: 'Cinematography',
-      titleEn: 'Visakha Beach Road 4K Cinematic Drone & Film Production',
-      titleTe: 'విశాఖపట్నం బీచ్ రోడ్ 4K సినిమాటోగ్రఫీ & డ్రోన్ షూట్',
-      descEn: 'Professional cinematography of RK Beach, Rishikonda, and Vizag coastline.'
-    },
-    {
-      id: 'g-film-manatown',
-      src: '/images/archive/film-mana-town-lo-launch.jpg',
-      category: 'films' as const,
-      categoryLabel: 'TV Series',
-      titleEn: '"Mana Town Lo" Regional Tourism & Talent Series Launch',
-      titleTe: '"మన టౌన్ లో" పర్యాటక కార్యక్రమం ప్రారంభోత్సవం',
-      descEn: 'Groundbreaking episodic format exploring local culture, cuisines, and attractions.'
-    },
-    {
-      id: 'g-gala-daspalla',
-      src: '/images/archive/tv2rism-anniversary-stage-daspalla.jpg',
-      category: 'galas' as const,
-      categoryLabel: 'Public Gala',
-      titleEn: 'TV2RISM Anniversary Convocations at Hotel Daspalla, Vizag',
-      titleTe: 'హోటల్ దస్పల్లాలో టీవీ2రిజం వార్షికోత్సవ సభ',
-      descEn: 'Grand annual gatherings uniting district officials, artists, and social workers.'
-    },
-    {
-      id: 'g-gala-cake',
-      src: '/images/archive/tv2rism-anniversary-cake-cutting.jpg',
-      category: 'galas' as const,
-      categoryLabel: 'Celebration',
-      titleEn: 'Anniversary Celebration with Dignitaries & Civic Leaders',
-      titleTe: 'గణ్యులు మరియు ప్రముఖుల సమక్షంలో వేడుక',
-      descEn: 'Commemorating years of uninterrupted service to tourism and community empowerment.'
-    },
-    {
-      id: 'g-podium',
-      src: '/images/archive/dr-mani-bhushan-podium.jpg',
-      category: 'galas' as const,
-      categoryLabel: 'Keynote',
-      titleEn: 'Dr. Mani Bhushan Addressing the Tourism Leadership Summit',
-      titleTe: 'పర్యాటక సదస్సులో ప్రసంగిస్తున్న డా. మణి భూషణ్',
-      descEn: 'Keynote on the integration of AI, digital filmmaking, and destination branding.'
-    }
-  ]
+  const galleryItems = allArchivesGallery
 
   const filteredGallery = galleryItems.filter(item => {
     if (galleryTab === 'all') return true
@@ -358,6 +43,89 @@ export default function Home() {
     }, 5000)
     return () => clearInterval(timer)
   }, [])
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveLightbox(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  const awardsMarqueeItems = [
+    {
+      src: '/images/awards-marquee/tv2rism-portfolio-intro.jpg',
+      categoryLabel: 'TV2RISM AI Portfolio Intro',
+      titleEn: 'Explore the TV2RISM AI Portfolio — 8th Anniversary Celebrations (1-1-2027)',
+      titleTe: 'టీవీ2రిజం ఏఐ పోర్ట్‌ఫోలియో & 8వ వార్షికోత్సవ వేడుకలు (8-Time State Awardee)',
+      descEn: 'Official website portfolio overview showcasing 8 Government of AP State Tourism Awards (2003–2026), ISO 9001:2015, MSME, NITI Aayog NGO-DARPAN & APTDC collaborations.',
+      isIntro: true
+    },
+    {
+      src: '/images/awards-marquee/award-2003-ap-tourism.jpg',
+      categoryLabel: 'State Award 2003',
+      titleEn: 'AP State Tourism Award 2003 — Hon’ble CM Sri N. Chandrababu Naidu',
+      titleTe: 'ఆంధ్రప్రదేశ్ రాష్ట్ర పర్యాటక పురస్కారం 2003 — శ్రీ నారా చంద్రబాబు నాయుడు',
+      descEn: '1st State Level Tourism Award presented by Hon’ble Chief Minister Sri N. Chandrababu Naidu in Hyderabad (2003).',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2005-ap-tourism.jpg',
+      categoryLabel: 'State Award 2005',
+      titleEn: 'AP State Tourism Award 2005 — Department of Tourism Excellence',
+      titleTe: 'ఆంధ్రప్రదేశ్ రాష్ట్ర పర్యాటక పురస్కారం 2005 — డా. వై.ఎస్. రాజశేఖర రెడ్డి ప్రభుత్వం',
+      descEn: '2nd State Level Tourism Award presented during the State Tourism Excellence ceremony in Hyderabad (2005).',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2006-ap-tourism.jpg',
+      categoryLabel: 'State Award 2006',
+      titleEn: 'World Tourism Day Award for Excellence 2006 — Govt. of Andhra Pradesh',
+      titleTe: 'ప్రపంచ పర్యాటక దినోత్సవ ఎక్సలెన్స్ అవార్డు 2006 — ఆంధ్రప్రదేశ్ ప్రభుత్వం',
+      descEn: '3rd State Level Award presented on World Tourism Day, 27 September 2006 by Dept. of Tourism, Govt. of AP.',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2019-ap-tourism.jpg',
+      categoryLabel: 'State Award 2019',
+      titleEn: 'AP State Tourism Excellence Award 2019 — Tummalapalli Kalakshetram',
+      titleTe: 'ఆంధ్రప్రదేశ్ రాష్ట్ర పర్యాటక ఎక్సలెన్స్ అవార్డు 2019 — విజయవాడ',
+      descEn: '4th State Level Honor for "Best Film on AP Tourism" (TV2RISM Visakhapatnam) at Tummalapalli Kalakshetram, Vijayawada (27 Sep 2019).',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2023-ap-tourism.jpg',
+      categoryLabel: 'State Award 2023',
+      titleEn: 'AP State Annual Tourism Excellence Award 2023 — World Tourism Day',
+      titleTe: 'ఆంధ్రప్రదేశ్ రాష్ట్ర వార్షిక పర్యాటక ఎక్సలెన్స్ అవార్డు 2023',
+      descEn: '5th State Level Award presented by Hon’ble Tourism Minister Smt. R.K. Roja & AP Tourism Authority at Tummalapalli Kalakshetram, Vijayawada (2023).',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2024-ap-tourism.jpg',
+      categoryLabel: 'State Award 2024',
+      titleEn: 'Andhra Pradesh Tourism Excellence Award 2024 — Hon’ble Minister Sri Kandula Durgesh',
+      titleTe: 'ఆంధ్రప్రదేశ్ పర్యాటక ఎక్సలెన్స్ అవార్డు 2024 — మంత్రి శ్రీ కందుల దుర్గేష్',
+      descEn: '6th State Level Award presented by Hon’ble Tourism & Culture Minister Sri Kandula Durgesh and APTDC leadership (2024).',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2025-ap-tourism.jpg',
+      categoryLabel: 'State Award 2025',
+      titleEn: 'World Tourism Day 2025 State Award — Hon’ble CM Sri N. Chandrababu Naidu',
+      titleTe: 'ప్రపంచ పర్యాటక దినోత్సవం 2025 రాష్ట్ర పురస్కారం — ముఖ్యమంత్రి శ్రీ చంద్రబాబు నాయుడు',
+      descEn: '7th State Level Award presented by Hon’ble Chief Minister Sri N. Chandrababu Naidu & Minister Sri Kandula Durgesh (2025).',
+      isIntro: false
+    },
+    {
+      src: '/images/awards-marquee/award-2026-ap-tourism.jpg',
+      categoryLabel: 'State Award 2026',
+      titleEn: 'Andhra Pradesh Tourism Excellence Award 2026 — 8th State Award Milestone',
+      titleTe: 'ఆంధ్రప్రదేశ్ పర్యాటక ఎక్సలెన్స్ అవార్డు 2026 — 8వ రాష్ట్ర స్థాయి పురస్కారం',
+      descEn: '8th State Level Tourism Excellence Award recognizing 25+ years of tourism filmmaking, AI innovation & VTTF service (2026).',
+      isIntro: false
+    }
+  ]
 
   const mediaPartners = [
     { name: 'RED DIGITAL CINEMA', icon: 'tabler:camera-movie' },
@@ -443,7 +211,7 @@ export default function Home() {
           font-family: var(--font-body);
           color: #381306;
           background-color: #f7eedf;
-          overflow-x: hidden;
+          overflow-x: clip;
         }
 
         .site-container {
@@ -965,6 +733,141 @@ export default function Home() {
         .marquee-dot {
           color: #caa051;
           font-size: 0.65rem;
+        }
+
+        /* ==========================================================================
+           3B. AWARDS & PORTFOLIO INTRO IMAGE MARQUEE (Just Below Hero Section)
+           ========================================================================== */
+        .awards-showcase-section {
+          width: 100%;
+          background: linear-gradient(180deg, #3c1402 0%, #240b01 50%, #381303 100%);
+          border-top: 2.5px solid #caa051;
+          border-bottom: 2px solid #caa051;
+          padding: 22px 0 26px 0;
+          overflow: hidden;
+          position: relative;
+          z-index: 6;
+        }
+
+        .awards-showcase-header {
+          max-width: 1200px;
+          margin: 0 auto 14px auto;
+          padding: 0 16px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .awards-showcase-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: var(--font-brand);
+          font-size: 0.85rem;
+          font-weight: 800;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: #fed777;
+        }
+
+        .award-marquee-card {
+          position: relative;
+          flex-shrink: 0;
+          width: 285px;
+          background: #fdfaf3;
+          border: 2px solid #caa051;
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+          cursor: pointer;
+          text-align: left;
+          padding: 0;
+          transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .award-marquee-card.is-intro {
+          width: 370px;
+          border: 2.5px solid #fed777;
+          box-shadow: 0 12px 32px rgba(254, 215, 119, 0.25), 0 10px 26px rgba(0, 0, 0, 0.5);
+        }
+
+        .award-marquee-card:hover {
+          transform: translateY(-4px) scale(1.02);
+          border-color: #fed777;
+          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 18px rgba(254, 215, 119, 0.45);
+        }
+
+        .award-marquee-img-box {
+          position: relative;
+          width: 100%;
+          height: 195px;
+          background: #1b0801;
+          overflow: hidden;
+        }
+
+        .award-marquee-year-pill {
+          position: absolute;
+          top: 9px;
+          left: 9px;
+          z-index: 3;
+          background: linear-gradient(90deg, #802502 0%, #5a1801 100%);
+          color: #fed777;
+          font-size: 0.68rem;
+          font-weight: 800;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+          padding: 3px 10px;
+          border-radius: 50px;
+          border: 1px solid #fed777;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .award-marquee-zoom-overlay {
+          position: absolute;
+          inset: 0;
+          background: rgba(32, 7, 0, 0.42);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transition: opacity 0.25s ease;
+          z-index: 2;
+        }
+
+        .award-marquee-card:hover .award-marquee-zoom-overlay {
+          opacity: 1;
+        }
+
+        .award-marquee-caption {
+          padding: 9px 12px;
+          background: linear-gradient(180deg, #fdfaf3 0%, #f6ebd5 100%);
+          border-top: 1.5px solid #e4cca8;
+        }
+
+        .award-marquee-caption-title {
+          font-family: var(--font-heading);
+          font-size: 0.80rem;
+          font-weight: 700;
+          color: #381306;
+          line-height: 1.28;
+          display: -webkit-box;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        @media (max-width: 640px) {
+          .award-marquee-card {
+            width: 240px;
+          }
+          .award-marquee-card.is-intro {
+            width: 300px;
+          }
+          .award-marquee-img-box {
+            height: 165px;
+          }
         }
 
         /* ==========================================================================
@@ -1803,32 +1706,34 @@ export default function Home() {
 
         .state-award-card {
           background: #ffffff;
-          border: 1px solid #e2cbaf;
+          border: 1.5px solid #e2cbaf;
           border-radius: 14px;
           overflow: hidden;
           box-shadow: 0 4px 12px rgba(60, 20, 2, 0.06);
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
           text-align: center;
+          cursor: pointer;
+          padding: 0;
         }
 
         .state-award-card:hover {
           transform: translateY(-4px);
-          box-shadow: 0 8px 20px rgba(60, 20, 2, 0.12);
+          box-shadow: 0 8px 20px rgba(60, 20, 2, 0.14);
           border-color: #caa051;
         }
 
         .state-award-img-wrap {
           position: relative;
           width: 100%;
-          height: 140px;
+          height: 165px;
           overflow: hidden;
-          background: #2b1104;
+          background: #1e0901;
         }
 
         .state-award-img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
           transition: transform 0.35s ease;
         }
 
@@ -1891,15 +1796,15 @@ export default function Home() {
         .press-card-img-wrap {
           position: relative;
           width: 100%;
-          height: 180px;
+          height: 200px;
           overflow: hidden;
-          background: #2b1104;
+          background: #1e0901;
         }
 
         .press-card-img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
           transition: transform 0.4s ease;
         }
 
@@ -2099,7 +2004,53 @@ export default function Home() {
       </section>
 
       {/* ==========================================================================
-         2. MEDIA MARQUEE SECTION
+         2A. AWARDS & PORTFOLIO INTRO IMAGE MARQUEE (Just Below Hero Section)
+         ========================================================================== */}
+      <section className="awards-showcase-section" aria-label="TV2RISM AI Portfolio & 8-Time State Awards Showcase">
+        <div className="awards-showcase-header">
+          <div className="awards-showcase-badge">
+            <Icon icon="tabler:trophy-filled" className="text-[#fed777] text-lg" />
+            <span>TV2RISM AI Portfolio &amp; 8-Time State Awardee (2003 – 2026)</span>
+          </div>
+        </div>
+
+        <div className="awards-marquee-track">
+          {awardsMarqueeItems.concat(awardsMarqueeItems).map((item, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveLightbox(item)}
+              className={`award-marquee-card ${item.isIntro ? 'is-intro' : ''}`}
+              title={`Click to enlarge: ${item.titleEn}`}
+            >
+              <div className="award-marquee-img-box">
+                <span className="award-marquee-year-pill">
+                  {item.categoryLabel}
+                </span>
+                <Image
+                  src={item.src}
+                  alt={item.titleEn}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+                <div className="award-marquee-zoom-overlay">
+                  <span className="inline-flex items-center gap-1.5 bg-[#fed777] text-[#381306] text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-lg border border-white">
+                    <Icon icon="tabler:maximize" className="w-3.5 h-3.5" />
+                    View Image
+                  </span>
+                </div>
+              </div>
+              <div className="award-marquee-caption">
+                <div className="award-marquee-caption-title">{item.titleEn}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ==========================================================================
+         2B. MEDIA MARQUEE SECTION
          ========================================================================== */}
       <div className="media-marquee-wrap">
         <div className="animate-marquee marquee-inner">
@@ -2209,6 +2160,63 @@ export default function Home() {
 
           </div>
 
+          {/* Official Recognition & Historic Milestones Strip */}
+          <div style={{ marginTop: '34px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '16px' }}>
+            {[
+              {
+                src: '/images/vttf-gallery/vttf-gallery-34.jpg',
+                categoryLabel: 'State Leadership',
+                titleEn: 'Presenting TV2RISM Publication to Hon’ble CM Sri N. Chandrababu Naidu',
+                titleTe: 'ముఖ్యమంత్రి శ్రీ నారా చంద్రబాబు నాయుడు గారితో భేటీ',
+                descEn: 'Showcasing Andhra Pradesh tourism initiatives and media publications with Hon’ble CM Sri N. Chandrababu Naidu.'
+              },
+              {
+                src: '/images/vttf-gallery/vttf-gallery-28.jpg',
+                categoryLabel: 'Official Certificate',
+                titleEn: 'Govt. of AP Certificate of Excellence — Best Film on A.P. Tourism',
+                titleTe: 'ఆంధ్రప్రదేశ్ ప్రభుత్వ ఉత్తమ పర్యాటక చిత్రం ప్రశంసా పత్రం',
+                descEn: 'Official Department of Tourism certificate awarded to TV2RISM on World Tourism Day 2026.'
+              },
+              {
+                src: '/images/vttf-gallery/vttf-gallery-29.jpg',
+                categoryLabel: 'Official Trophy',
+                titleEn: 'AP Tourism Excellence Trophy — AI Tourism (Araku Insights)',
+                titleTe: 'ఏపీ పర్యాటక ఎక్సలెన్స్ ట్రోఫీ — ఏఐ టూరిజం (అరకు ఇన్‌సైట్స్)',
+                descEn: 'Official golden map trophy presented for AI Tourism - Araku Insights Tourism (2026).'
+              },
+              {
+                src: '/images/vttf-gallery/vttf-gallery-16.jpg',
+                categoryLabel: 'National Honor',
+                titleEn: 'Icon of India National Award Conferred on Dr. Mani Bhushan',
+                titleTe: 'డా. మణిభూషణ్‌కు ‘ఐకాన్ ఆఫ్ ఇండియా’ జాతీయ పురస్కారం',
+                descEn: 'Greater Today press feature celebrating the Icon of India award (August 2026).'
+              }
+            ].map((highlight, hIdx) => (
+              <button
+                key={hIdx}
+                type="button"
+                onClick={() => setActiveLightbox(highlight)}
+                className="state-award-card group"
+                title={`Click to enlarge: ${highlight.titleEn}`}
+              >
+                <div className="state-award-img-wrap">
+                  <Image
+                    src={highlight.src}
+                    alt={highlight.titleEn}
+                    width={400}
+                    height={250}
+                    unoptimized
+                    className="state-award-img"
+                  />
+                </div>
+                <div className="state-award-meta">
+                  <span className="state-award-year" style={{ fontSize: '0.72rem' }}>{highlight.categoryLabel}</span>
+                  <div className="state-award-label">{highlight.titleEn}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+
           {/* 8 Times State Level Awardee Ribbon */}
           <div className="state-awards-ribbon">
             <div className="state-awards-header">
@@ -2220,69 +2228,38 @@ export default function Home() {
             </div>
 
             <div className="state-awards-grid">
-              <div className="state-award-card">
-                <div className="state-award-img-wrap">
-                  <Image 
-                    src="/images/archive/ap-state-award-2003.jpg" 
-                    alt="AP State Tourism Award 2003" 
-                    width={300} 
-                    height={180} 
-                    className="state-award-img" 
-                  />
-                </div>
-                <div className="state-award-meta">
-                  <span className="state-award-year">2003</span>
-                  <div className="state-award-label">Presented by Chief Minister Sri N. Chandrababu Naidu</div>
-                </div>
-              </div>
-
-              <div className="state-award-card">
-                <div className="state-award-img-wrap">
-                  <Image 
-                    src="/images/archive/ap-state-award-2005.jpg" 
-                    alt="AP State Tourism Award 2005" 
-                    width={300} 
-                    height={180} 
-                    className="state-award-img" 
-                  />
-                </div>
-                <div className="state-award-meta">
-                  <span className="state-award-year">2005</span>
-                  <div className="state-award-label">Presented by Chief Minister Dr. Y. S. Rajasekhara Reddy</div>
-                </div>
-              </div>
-
-              <div className="state-award-card">
-                <div className="state-award-img-wrap">
-                  <Image 
-                    src="/images/archive/ap-state-award-2006.jpg" 
-                    alt="AP State Tourism Award 2006" 
-                    width={300} 
-                    height={180} 
-                    className="state-award-img" 
-                  />
-                </div>
-                <div className="state-award-meta">
-                  <span className="state-award-year">2006</span>
-                  <div className="state-award-label">Best Tourism Promotional Film Maker Award</div>
-                </div>
-              </div>
-
-              <div className="state-award-card">
-                <div className="state-award-img-wrap">
-                  <Image 
-                    src="/images/archive/ap-state-award-2019.jpg" 
-                    alt="AP State Tourism Excellence Award 2019" 
-                    width={300} 
-                    height={180} 
-                    className="state-award-img" 
-                  />
-                </div>
-                <div className="state-award-meta">
-                  <span className="state-award-year">2019</span>
-                  <div className="state-award-label">AP State Tourism Excellence Award (Bhavani Island)</div>
-                </div>
-              </div>
+              {awardsMarqueeItems
+                .filter((item) => !item.isIntro)
+                .map((award, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveLightbox(award)}
+                    className="state-award-card group"
+                    title={`Click to enlarge: ${award.titleEn}`}
+                  >
+                    <div className="state-award-img-wrap">
+                      <Image 
+                        src={award.src} 
+                        alt={award.titleEn} 
+                        width={400} 
+                        height={260} 
+                        unoptimized
+                        className="state-award-img" 
+                      />
+                      <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="inline-flex items-center gap-1 bg-[#fed777] text-[#381306] text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+                          <Icon icon="tabler:zoom-in" className="w-3.5 h-3.5" />
+                          View Photo
+                        </span>
+                      </div>
+                    </div>
+                    <div className="state-award-meta">
+                      <span className="state-award-year">{award.categoryLabel.replace('State Award ', '')}</span>
+                      <div className="state-award-label">{award.titleEn}</div>
+                    </div>
+                  </button>
+                ))}
             </div>
           </div>
 
@@ -2317,13 +2294,14 @@ export default function Home() {
               <Link href="/services/ai-solutions" className="resort-card group">
                 <div className="resort-card-img-wrap">
                   <Image 
-                    src="/images/archive/vttf-4-state-awards-profile.jpg" 
-                    alt="AI Solutions" 
+                    src="/images/vttf-gallery/vttf-gallery-29.jpg" 
+                    alt="AI Solutions & AI Tourism" 
                     width={300} 
                     height={160} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                    unoptimized
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/45 to-transparent" />
                   <Icon icon="tabler:brain" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">Artificial Intelligence</div>
@@ -2332,13 +2310,14 @@ export default function Home() {
               <Link href="/services/film-making" className="resort-card group">
                 <div className="resort-card-img-wrap">
                   <Image 
-                    src="/images/archive/film-beach-road-shoot.jpg" 
-                    alt="Film Making" 
+                    src="/images/vttf-gallery/vttf-gallery-74.jpg" 
+                    alt="Film Making - Chusara Bheemili" 
                     width={300} 
                     height={160} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                    unoptimized
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/45 to-transparent" />
                   <Icon icon="tabler:movie" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">Film Making</div>
@@ -2347,13 +2326,14 @@ export default function Home() {
               <Link href="/services/digital-marketing" className="resort-card group">
                 <div className="resort-card-img-wrap">
                   <Image 
-                    src="/images/archive/film-mana-town-lo-launch.jpg" 
-                    alt="Digital Marketing" 
+                    src="/images/vttf-gallery/vttf-gallery-50.jpg" 
+                    alt="Digital Marketing & AI Soft" 
                     width={300} 
                     height={160} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                    unoptimized
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/45 to-transparent" />
                   <Icon icon="tabler:speakerphone" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">Digital Marketing</div>
@@ -2362,13 +2342,14 @@ export default function Home() {
               <Link href="/ott" className="resort-card group">
                 <div className="resort-card-img-wrap">
                   <Image 
-                    src="/images/archive/film-chusara-visakha-sabarimala.jpg" 
-                    alt="TV2RISM OTT" 
+                    src="/images/vttf-gallery/vttf-gallery-80.jpg" 
+                    alt="TV2RISM OTT Network" 
                     width={300} 
                     height={160} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" 
+                    unoptimized
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#200700] via-[#200700]/45 to-transparent" />
                   <Icon icon="tabler:device-tv" className="relative z-10 resort-card-icon-overlay" />
                 </div>
                 <div className="resort-card-label">TV2RISM OTT</div>
@@ -2599,25 +2580,62 @@ export default function Home() {
           {/* Header */}
           <div className="circuits-header" style={{ marginBottom: '28px', textAlign: 'center' }}>
             <span style={{ fontSize: '0.82rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#b34805', backgroundColor: '#faeed8', padding: '5px 18px', borderRadius: '50px', border: '1.5px solid #caa051' }}>
-              పత్రికా ప్రకటన • Official Press Release
+              Press Release • పత్రికా ప్రకటన
             </span>
             <div className="circuits-title-row" style={{ marginTop: '14px' }}>
               <span className="flourish-line"></span>
-              <h2 className="circuits-title" style={{ fontSize: 'clamp(1.5rem, 3.2vw, 2.3rem)', color: '#200700', textAlign: 'center' }}>
-                విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ ఆధ్వర్యంలో మహత్తర ఆధ్యాత్మిక ఉద్యమం
+              <h2 className="circuits-title" style={{ fontSize: 'clamp(1.45rem, 3vw, 2.2rem)', color: '#200700', textAlign: 'center' }}>
+                “Krishnam Vande Jagadgurum” — Historic Spiritual Movement (VTTF)
               </h2>
               <span className="flourish-line right"></span>
             </div>
-            <p style={{ fontFamily: 'var(--font-brand)', fontSize: '1.25rem', fontWeight: 800, color: '#8f4e15', marginTop: '8px' }}>
+            <p style={{ fontFamily: 'var(--font-brand)', fontSize: '1.15rem', fontWeight: 800, color: '#682902', marginTop: '8px' }}>
+              Free Lord Krishna Idol for Every Home! | విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ (VTTF)
+            </p>
+            <p style={{ fontSize: '1.05rem', fontWeight: 700, color: '#8f4e15', marginTop: '4px' }}>
               “కృష్ణం వందే జగద్గురుమ్” – ప్రతి ఇంటికీ ఉచితంగా శ్రీకృష్ణ ప్రతిమ!
             </p>
+
+            {/* Primary Button to Dedicated Page */}
+            <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '12px' }}>
+              <Link
+                href="/krishnam-vande-jagadgurum"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  background: 'linear-gradient(135deg, #7a2c03 0%, #b34805 55%, #7a2c03 100%)',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  fontSize: '1rem',
+                  padding: '13px 30px',
+                  borderRadius: '50px',
+                  border: '2px solid #fed777',
+                  textDecoration: 'none',
+                  boxShadow: '0 8px 24px rgba(122, 44, 3, 0.4)'
+                }}
+              >
+                <Icon icon="tabler:sparkles" className="w-5 h-5 text-[#fed777]" />
+                <span>Explore Full Page &amp; Request Free Krishna Idol (English &amp; తెలుగు)</span>
+                <Icon icon="tabler:arrow-right" className="w-5 h-5 text-[#fed777]" />
+              </Link>
+            </div>
           </div>
 
           {/* Banner Image */}
-          <div style={{ maxWidth: '1050px', margin: '0 auto 36px auto', borderRadius: '20px', overflow: 'hidden', border: '3.5px solid #caa051', boxShadow: '0 16px 45px rgba(80, 25, 3, 0.22)' }}>
+          <div 
+            onClick={() => setActiveLightbox({
+              src: '/images/krishnam-vande/krishnam-vande-campaign-banner-full.jpg',
+              categoryLabel: 'VTTF Spiritual Movement',
+              titleEn: '“Krishnam Vande Jagadgurum” — Free Lord Krishna Idol Distribution Campaign',
+              titleTe: '“కృష్ణం వందే జగద్గురుమ్” – ప్రతి ఇంటికీ ఉచితంగా శ్రీకృష్ణ ప్రతిమ!',
+              descEn: 'Official campaign banner unveiled by VTTF Founder President Dr. R. Mani Bhushan & Vice President Sri Aditya Bhushan. Contact: 9848418582.'
+            })}
+            style={{ maxWidth: '1050px', margin: '0 auto 24px auto', borderRadius: '20px', overflow: 'hidden', border: '3.5px solid #caa051', boxShadow: '0 16px 45px rgba(80, 25, 3, 0.22)', cursor: 'pointer' }}
+          >
             <Image
               src="/images/krishnam-vande/krishnam-vande-campaign-banner-full.jpg"
-              alt="కృష్ణం వందే జగద్గురుమ్ - ప్రతి ఇంటికీ ఉచితంగా శ్రీకృష్ణ ప్రతిమ"
+              alt="Krishnam Vande Jagadgurum - Free Krishna Idol to Every Home"
               width={1200}
               height={400}
               style={{ width: '100%', height: 'auto', display: 'block' }}
@@ -2625,44 +2643,102 @@ export default function Home() {
             />
           </div>
 
-          {/* Article Card Content */}
-          <div style={{ maxWidth: '980px', margin: '0 auto', backgroundColor: '#ffffff', borderRadius: '24px', padding: '36px 32px', border: '1.5px solid #ebd8be', boxShadow: '0 8px 28px rgba(70, 25, 4, 0.08)' }}>
+          {/* 3-Card Spiritual Highlights Strip (Previously & Newly Uploaded Images) */}
+          <div style={{ maxWidth: '1050px', margin: '0 auto 30px auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+            {[
+              {
+                src: '/images/krishnam-vande/krishnam-vande-jagadgurum-banner.jpg',
+                categoryLabel: 'VTTF Movement Poster',
+                titleEn: 'Free Krishna Idol to Every Home — Heritage Poster',
+                titleTe: 'ప్రతి ఇంటిలో శ్రీకృష్ణ ప్రతిమ — ప్రచార పోస్టర్',
+                descEn: 'VTTF spiritual drive bringing Lord Krishna idols and Bhagavad Gita inspiration to every family.'
+              },
+              {
+                src: '/images/vttf-gallery/vttf-gallery-67.jpg',
+                categoryLabel: 'Krishnashtami Special',
+                titleEn: 'Krishnashtami — "The Divine Sound of Lord Sri Krishna" Release',
+                titleTe: 'కృష్ణాష్టమి సంబరాల్లో ‘ది డివైన్ సౌండ్ ఆఫ్ లార్డ్ శ్రీకృష్ణ’ ఎపిసోడ్ రిలీజ్',
+                descEn: 'Special Krishnashtami episode celebration led by Dr. R. Mani Bhushan in Visakhapatnam.'
+              },
+              {
+                src: '/images/vttf-gallery/vttf-gallery-80.jpg',
+                categoryLabel: 'Devotional AI Song',
+                titleEn: 'Simhachalam "Chandanotsavam AI Song" Devotional Release',
+                titleTe: 'సింహాచల చందనోత్సవంపై ఏఐ భక్తి గీతం విడుదల',
+                descEn: 'Devotional AI music tribute celebrating Andhra Pradesh sacred temple heritage.'
+              }
+            ].map((card, i) => (
+              <div
+                key={i}
+                onClick={() => setActiveLightbox(card)}
+                style={{ backgroundColor: '#fdfaf3', borderRadius: '16px', overflow: 'hidden', border: '2px solid #caa051', boxShadow: '0 8px 22px rgba(60, 20, 2, 0.14)', cursor: 'pointer' }}
+              >
+                <div style={{ position: 'relative', width: '100%', height: '165px', backgroundColor: '#1e0901' }}>
+                  <Image src={card.src} alt={card.titleEn} fill unoptimized style={{ objectFit: 'contain' }} />
+                </div>
+                <div style={{ padding: '10px 14px' }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#381306', lineHeight: 1.3 }}>{card.titleEn}</div>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#802502', marginTop: '2px' }}>{card.titleTe}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bilingual Article Card Content (English + Telugu) */}
+          <div style={{ maxWidth: '1020px', margin: '0 auto', backgroundColor: '#ffffff', borderRadius: '24px', padding: '34px 30px', border: '1.5px solid #ebd8be', boxShadow: '0 8px 28px rgba(70, 25, 4, 0.08)' }}>
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', color: '#8f4e15', fontWeight: 700, fontSize: '0.95rem' }}>
-              <Icon icon="tabler:map-pin" className="w-5 h-5 text-[#b34805]" />
-              <span>విశాఖపట్నం (Visakhapatnam)</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '16px', color: '#8f4e15', fontWeight: 700, fontSize: '0.95rem' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Icon icon="tabler:map-pin" className="w-5 h-5 text-[#b34805]" />
+                <span>Visakhapatnam • విశాఖపట్నం</span>
+              </span>
+              <Link href="/krishnam-vande-jagadgurum" style={{ fontSize: '0.85rem', fontWeight: 800, color: '#802502', textDecoration: 'underline' }}>
+                Read Full Bilingual Page &amp; Register →
+              </Link>
             </div>
 
-            <p style={{ fontSize: '1.02rem', lineHeight: '1.8', color: '#381306', marginBottom: '20px' }}>
-              విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ (VTTF) ఆధ్వర్యంలో చేపడుతున్న మహత్తర ఆధ్యాత్మిక ఉద్యమం <strong>“కృష్ణం వందే జగద్గురుమ్”</strong> కార్యక్రమానికి సంబంధించిన ప్రచార పోస్టర్ను ఫౌండేషన్ వ్యవస్థాపక అధ్యక్షులు <strong>డాక్టర్ మణి భూషణ్</strong> మరియు ఉపాధ్యక్షులు <strong>శ్రీ ఆదిత్య భూషణ్</strong> ఘనంగా ఆవిష్కరించారు.
-            </p>
-
-            <div style={{ backgroundColor: '#fcf6ec', borderLeft: '4px solid #caa051', padding: '22px 24px', borderRadius: '0 16px 16px 0', marginBottom: '24px' }}>
-              <h4 style={{ fontFamily: 'var(--font-brand)', fontSize: '1.08rem', fontWeight: 800, color: '#802502', marginBottom: '10px' }}>
-                ఈ సందర్భంగా డాక్టర్ మణి భూషణ్ మాట్లాడుతూ...
-              </h4>
-              <p style={{ fontSize: '0.98rem', lineHeight: '1.8', color: '#4a2107', fontStyle: 'italic', margin: 0 }}>
-                &ldquo;శ్రీకృష్ణుడు మానవ జీవితానికి సర్వస్వం. భగవద్గీత ద్వారా మానవాళికి అందించిన ఆయన సందేశాలు జీవన జ్యోతి, శ్రేయస్సు, నైతిక విలువలు, ఆత్మవిశ్వాసం, ప్రేమ, బాధ్యత, ధర్మం మరియు కర్తవ్య నిర్వహణకు మార్గదర్శకాలు. శ్రీకృష్ణ తత్వం ప్రతి మనిషిలో సానుకూల ఆలోచనలను, ధైర్యాన్ని, జీవితంపై నమ్మకాన్ని పెంపొందిస్తుంది.<br/><br/>
-                శ్రీకృష్ణుడు కేవలం ఒక దైవ స్వరూపం మాత్రమే కాదు; ఆయన బోధనలు ప్రతి మనిషికి జీవన మార్గదర్శకం. ఆయన ప్రతిమ ప్రతి ఇంటిలో ఉండటం ద్వారా ఆధ్యాత్మిక చింతన, సానుకూల శక్తి, ఆత్మవిశ్వాసం, ప్రేమ, ప్రశాంతత మరియు సంతోషకరమైన జీవనానికి స్ఫూర్తి కలగాలని మా ఆకాంక్ష.<br/><br/>
-                అందుకే ప్రతి ఇంటిలో శ్రీకృష్ణుడి ప్రతిమను ఉచితంగా అందించాలనే గొప్ప సంకల్పంతో విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ ఈ మహత్తర కార్యక్రమాన్ని ప్రారంభిస్తోంది. ఇది కేవలం ప్రతిమల పంపిణీ కార్యక్రమం కాదు. ప్రతి కుటుంబంలో భక్తి, ధర్మం, మానవతా విలువలు మరియు శ్రీకృష్ణుని జీవన సందేశాలను విస్తరించే ఒక చారిత్రాత్మక ఆధ్యాత్మిక ఉద్యమం.<br/><br/>
-                ఈ పవిత్ర కార్యక్రమంలో ప్రతి ఒక్కరూ భాగస్వాములై, తమ వంతు సహకారం అందించి, శ్రీకృష్ణ ప్రేమను ప్రతి ఇంటికీ చేరవేయాలని మనస్ఫూర్తిగా కోరుతున్నాము.&rdquo;
+            {/* English Summary & Quote */}
+            <div style={{ marginBottom: '22px', paddingBottom: '20px', borderBottom: '1.5px dashed #ebd8be' }}>
+              <p style={{ fontSize: '1rem', lineHeight: '1.75', color: '#381306', marginBottom: '14px' }}>
+                Under the auspices of the <strong>Visakha Travel and Tourism Foundation (VTTF)</strong>, the promotional poster for the historic spiritual movement <strong>“Krishnam Vande Jagadgurum”</strong> was ceremoniously unveiled by Founder &amp; President <strong>Dr. R. Mani Bhushan</strong> and Vice President <strong>Sri Aditya Bhushan</strong>.
+              </p>
+              <div style={{ backgroundColor: '#fcf6ec', borderLeft: '4px solid #caa051', padding: '18px 20px', borderRadius: '0 14px 14px 0', marginBottom: '14px' }}>
+                <h4 style={{ fontFamily: 'var(--font-brand)', fontSize: '1rem', fontWeight: 800, color: '#802502', marginBottom: '8px' }}>
+                  Dr. Mani Bhushan’s Message (English):
+                </h4>
+                <p style={{ fontSize: '0.94rem', lineHeight: '1.72', color: '#4a2107', fontStyle: 'italic', margin: 0 }}>
+                  &ldquo;Lord Sri Krishna is the essence of human life. His teachings in the <strong>Bhagavad Gita</strong> illuminate prosperity, moral values, self-confidence, love, responsibility, Dharma, and duty. Our heartfelt resolve is to provide a <strong>Lord Krishna idol free of cost to every home</strong>—not merely as idol distribution, but as a historic spiritual movement spreading devotion, peace, positive energy, and family harmony.&rdquo;
+                </p>
+              </div>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.7', color: '#381306', margin: 0 }}>
+                Vice President <strong>Sri Aditya Bhushan</strong> affirmed VTTF’s commitment to taking Sri Krishna’s divine message of peace and Dharma to every doorstep.
               </p>
             </div>
 
-            <p style={{ fontSize: '1.02rem', lineHeight: '1.8', color: '#381306', marginBottom: '24px' }}>
-              ఈ సందర్భంగా ఉపాధ్యక్షులు <strong>శ్రీ ఆదిత్య భూషణ్</strong> మాట్లాడుతూ, ఈ ఉద్యమాన్ని ప్రజల్లోకి విస్తృతంగా తీసుకెళ్లి, ప్రతి కుటుంబానికి శ్రీకృష్ణుని దివ్య సందేశాన్ని చేరవేయడానికి తమ ఫౌండేషన్ కృషి చేస్తుందని పేర్కొన్నారు.
+            {/* Telugu Original Press Release */}
+            <p style={{ fontSize: '1rem', lineHeight: '1.8', color: '#381306', marginBottom: '16px' }}>
+              విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ (VTTF) ఆధ్వర్యంలో చేపడుతున్న మహత్తర ఆధ్యాత్మిక ఉద్యమం <strong>“కృష్ణం వందే జగద్గురుమ్”</strong> కార్యక్రమానికి సంబంధించిన ప్రచార పోస్టర్‌ను ఫౌండేషన్ వ్యవస్థాపక అధ్యక్షులు <strong>డాక్టర్ మణి భూషణ్</strong> మరియు ఉపాధ్యక్షులు <strong>శ్రీ ఆదిత్య భూషణ్</strong> ఘనంగా ఆవిష్కరించారు.
             </p>
 
-            {/* Slogan Banner */}
-            <div style={{ background: 'linear-gradient(135deg, #7a2c03 0%, #b34805 50%, #7a2c03 100%)', borderRadius: '16px', padding: '22px', color: '#ffffff', textAlign: 'center', border: '2px solid #fed777', boxShadow: '0 6px 20px rgba(122, 44, 3, 0.3)', marginBottom: '28px' }}>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fed777', letterSpacing: '0.5px', marginBottom: '6px' }}>
-                మన సంకల్పం – ప్రతి ఇంటిలో శ్రీకృష్ణుడు!
+            <div style={{ backgroundColor: '#fcf6ec', borderLeft: '4px solid #caa051', padding: '18px 20px', borderRadius: '0 14px 14px 0', marginBottom: '20px' }}>
+              <h4 style={{ fontFamily: 'var(--font-brand)', fontSize: '1.05rem', fontWeight: 800, color: '#802502', marginBottom: '8px' }}>
+                ఈ సందర్భంగా డాక్టర్ మణి భూషణ్ మాట్లాడుతూ...
+              </h4>
+              <p style={{ fontSize: '0.95rem', lineHeight: '1.8', color: '#4a2107', fontStyle: 'italic', margin: 0 }}>
+                &ldquo;శ్రీకృష్ణుడు మానవ జీవితానికి సర్వస్వం. భగవద్గీత ద్వారా మానవాళికి అందించిన ఆయన సందేశాలు జీవన జ్యోతి, శ్రేయస్సు, నైతిక విలువలు, ఆత్మవిశ్వాసం, ప్రేమ, బాధ్యత, ధర్మం మరియు కర్తవ్య నిర్వహణకు మార్గదర్శకాలు. ప్రతి ఇంటిలో శ్రీకృష్ణుడి ప్రతిమను ఉచితంగా అందించాలనే గొప్ప సంకల్పంతో విశాఖ ట్రావెల్ అండ్ టూరిజం ఫౌండేషన్ ఈ మహత్తర కార్యక్రమాన్ని ప్రారంభిస్తోంది.&rdquo;
+              </p>
+            </div>
+
+            {/* Bilingual Slogan Banner */}
+            <div style={{ background: 'linear-gradient(135deg, #7a2c03 0%, #b34805 50%, #7a2c03 100%)', borderRadius: '16px', padding: '22px', color: '#ffffff', textAlign: 'center', border: '2px solid #fed777', boxShadow: '0 6px 20px rgba(122, 44, 3, 0.3)', marginBottom: '26px' }}>
+              <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fed777', letterSpacing: '0.5px', marginBottom: '4px' }}>
+                Our Resolve – Lord Krishna in Every Home! | మన సంకల్పం – ప్రతి ఇంటిలో శ్రీకృష్ణుడు!
               </div>
-              <div style={{ fontSize: '1.35rem', fontWeight: 900, letterSpacing: '1px' }}>
-                మన నినాదం – కృష్ణం వందే జగద్గురుమ్!
+              <div style={{ fontSize: '1.25rem', fontWeight: 900, letterSpacing: '0.8px' }}>
+                Our Slogan – Krishnam Vande Jagadgurum! | మన నినాదం – కృష్ణం వందే జగద్గురుమ్!
               </div>
-              <div style={{ fontSize: '0.92rem', color: '#faefe1', marginTop: '6px', opacity: 0.95 }}>
-                శ్రీకృష్ణ ప్రేమను పంచుదాం... ధర్మమార్గంలో నడుద్దాం... ప్రతి ఇంటిని ఆధ్యాత్మిక వెలుగులతో నింపుదాం!
+              <div style={{ fontSize: '0.9rem', color: '#faefe1', marginTop: '6px', opacity: 0.95 }}>
+                Let us share Krishna’s love &amp; walk the path of Dharma • శ్రీకృష్ణ ప్రేమను పంచుదాం, ధర్మమార్గంలో నడుద్దాం!
               </div>
             </div>
 
@@ -2670,24 +2746,34 @@ export default function Home() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', borderTop: '1px solid #ecd8bd', paddingTop: '20px' }}>
               <div>
                 <span style={{ fontSize: '0.85rem', color: '#8f4e15', fontWeight: 700, textTransform: 'uppercase' }}>
-                  శ్రీకృష్ణ ప్రతిమ ఉచిత పంపిణీ కార్యక్రమంలో భాగస్వాములు కండి
+                  Join the Free Sri Krishna Idol Distribution Movement • ప్రతిమ పంపిణీలో భాగస్వాములు కండి
                 </span>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#381306', marginTop: '2px' }}>
+                <div style={{ fontSize: '1.18rem', fontWeight: 800, color: '#381306', marginTop: '2px' }}>
                   VISAKHA TRAVEL AND TOURISM FOUNDATION (VTTF)
                 </div>
               </div>
 
-              <a
-                href="tel:9848418582"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)', color: '#ffffff', fontWeight: 800, fontSize: '1.02rem', padding: '12px 28px', borderRadius: '50px', border: '1.5px solid #fed777', textDecoration: 'none', boxShadow: '0 4px 16px rgba(125, 53, 0, 0.35)' }}
-              >
-                <Icon icon="tabler:phone-call" className="w-5 h-5 text-[#fed777]" />
-                <span>📞 సంప్రదించండి: 9848418582</span>
-              </a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                <Link
+                  href="/krishnam-vande-jagadgurum"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#fdf2db', color: '#381306', fontWeight: 800, fontSize: '0.96rem', padding: '12px 24px', borderRadius: '50px', border: '2px solid #caa051', textDecoration: 'none', boxShadow: '0 4px 12px rgba(125, 53, 0, 0.15)' }}
+                >
+                  <Icon icon="tabler:arrow-up-right" className="w-5 h-5 text-[#802502]" />
+                  <span>Open Full Page</span>
+                </Link>
+
+                <a
+                  href="tel:9848418582"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)', color: '#ffffff', fontWeight: 800, fontSize: '0.96rem', padding: '12px 24px', borderRadius: '50px', border: '1.5px solid #fed777', textDecoration: 'none', boxShadow: '0 4px 16px rgba(125, 53, 0, 0.35)' }}
+                >
+                  <Icon icon="tabler:phone-call" className="w-5 h-5 text-[#fed777]" />
+                  <span>Call / Contact: 9848418582</span>
+                </a>
+              </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '1.15rem', fontWeight: 800, color: '#802502', letterSpacing: '0.5px' }}>
-              హరి ఓం! జై శ్రీకృష్ణ! 🙏🌸
+            <div style={{ textAlign: 'center', marginTop: '22px', fontSize: '1.12rem', fontWeight: 800, color: '#802502', letterSpacing: '0.5px' }}>
+              Hari Om! Jai Sri Krishna! • హరి ఓం! జై శ్రీకృష్ణ! 🙏🌸
             </div>
 
           </div>
@@ -2709,17 +2795,40 @@ export default function Home() {
             <p className="circuits-subtitle">
               Over two decades of state honors, national galas, press acclaim, and 8th anniversary milestones
             </p>
+            <div style={{ marginTop: '14px' }}>
+              <Link
+                href="/press-gallery"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'linear-gradient(180deg, #b86205 0%, #893d01 100%)',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  fontSize: '0.88rem',
+                  padding: '9px 22px',
+                  borderRadius: '50px',
+                  border: '1.5px solid #fed777',
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 12px rgba(125, 53, 0, 0.25)'
+                }}
+              >
+                <Icon icon="tabler:news" className="w-4 h-4 text-[#fed777]" />
+                <span>Open Full Press Gallery &amp; Spiritual Archives Page</span>
+                <Icon icon="tabler:arrow-right" className="w-4 h-4 text-[#fed777]" />
+              </Link>
+            </div>
           </div>
 
           {/* Interactive Gallery Category Filter Tabs */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
             {[
-              { id: 'all' as const, label: 'All Highlights (24)' },
-              { id: 'anniversary' as const, label: '🏆 8th Anniversary 2027' },
-              { id: 'awards' as const, label: '🏅 AP State Tourism Awards' },
-              { id: 'press' as const, label: '📰 Press & News Coverage' },
-              { id: 'films' as const, label: '🎬 Documentaries & Shoots' },
-              { id: 'galas' as const, label: '🏛️ Public Summits & Galas' },
+              { id: 'all' as const, label: `All Archives (${galleryItems.length})` },
+              { id: 'anniversary' as const, label: '🏆 8th Anniversary & VTTF' },
+              { id: 'awards' as const, label: '🏅 AP State & Excellence Awards' },
+              { id: 'press' as const, label: '📰 Press & News Clippings' },
+              { id: 'films' as const, label: '🎬 Documentaries, Songs & Series' },
+              { id: 'galas' as const, label: '🏛️ Summits & Dignitaries' },
             ].map(tab => (
               <button
                 key={tab.id}
@@ -2759,6 +2868,8 @@ export default function Home() {
                     alt={item.titleEn} 
                     width={450} 
                     height={260} 
+                    unoptimized
+                    loading="lazy"
                     className="press-card-img group-hover:scale-105 transition-transform duration-500" 
                   />
                   <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -2943,6 +3054,73 @@ export default function Home() {
       </section>
 
       {/* ==========================================================================
+         10. SPIRITUAL & TEMPLE HERITAGE GALLERY (Before Footer)
+         ========================================================================== */}
+      <section
+        id="spiritual-temple-gallery"
+        style={{
+          background: 'linear-gradient(180deg, rgba(253, 247, 235, 0.48) 0%, rgba(247, 236, 218, 0.58) 100%), url("/images/backgrounds/bg-divine-temple-gopuram.jpg") center/cover no-repeat',
+          padding: '70px 0',
+          borderTop: '2px solid #caa051',
+          borderBottom: '2px solid #caa051'
+        }}
+      >
+        <div className="site-container">
+          <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 34px auto', backgroundColor: 'rgba(253, 250, 243, 0.92)', padding: '22px 24px', borderRadius: '20px', border: '1.5px solid #caa051', boxShadow: '0 8px 24px rgba(60, 20, 2, 0.12)' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#fdf1dd', border: '1px solid #dcb26c', padding: '5px 16px', borderRadius: '50px', color: '#7b3803', fontWeight: 800, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
+              <Icon icon="tabler:photo-star" className="w-4 h-4 text-[#b87c0a]" />
+              <span>Spiritual &amp; Temple Heritage Gallery • ఆధ్యాత్మిక మరియు ఆలయ చిత్రమాలిక</span>
+            </span>
+            <h2 className="circuits-title" style={{ marginTop: '10px', marginBottom: '6px' }}>
+              Devotional Launches, Pilgrimages &amp; Krishna Specials
+            </h2>
+            <p className="circuits-subtitle" style={{ margin: 0 }}>
+              Featuring Krishnashtami specials, Simhachalam Chandanotsavam AI Song, Namo Vasavi &amp; Tirumala Darshan initiatives. Click any photo to enlarge.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
+            {spiritualHeritageItems.map((photo, idx) => (
+              <div
+                key={idx}
+                onClick={() => setActiveLightbox(photo)}
+                className="press-card group"
+                style={{ cursor: 'pointer', border: '2px solid #caa051' }}
+                title={`Click to view: ${photo.titleEn}`}
+              >
+                <div className="press-card-img-wrap relative overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.titleEn}
+                    width={450}
+                    height={260}
+                    unoptimized
+                    loading="lazy"
+                    className="press-card-img group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="px-3 py-1 rounded-full bg-[#fed777] text-[#381306] text-xs font-extrabold flex items-center gap-1 shadow-lg">
+                      <Icon icon="tabler:zoom-in" className="w-4 h-4" />
+                      View Full Photo
+                    </span>
+                  </div>
+                </div>
+                <div className="press-card-content">
+                  <span className="press-card-publication">{photo.categoryLabel}</span>
+                  <h4 className="press-card-title" style={{ fontSize: '0.94rem' }}>{photo.titleEn}</h4>
+                  {photo.titleTe && (
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#802502', fontStyle: 'italic' }}>
+                      {photo.titleTe}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================================================
          FLOATING ACTION BUTTON: THANKS VISAKHA DIVINE UTSAV 2027 (BIG & FLASHING EVERY 3 SECONDS)
          ========================================================================== */}
       <aside aria-label="Thanks Visakha Divine Utsav 2027 Announcement">
@@ -2978,11 +3156,11 @@ export default function Home() {
       {/* Lightbox Modal for Full-Res Image Viewing */}
       {activeLightbox && (
         <div 
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setActiveLightbox(null)}
         >
           <div 
-            className="relative max-w-4xl w-full bg-[#fdfaf3] rounded-2xl border-4 border-[#caa051] overflow-hidden shadow-2xl"
+            className="relative max-w-5xl w-full bg-[#fdfaf3] rounded-2xl border-4 border-[#caa051] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
